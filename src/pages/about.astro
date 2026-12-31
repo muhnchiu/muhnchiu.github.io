@@ -1,198 +1,331 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ColumnCover from '../components/ColumnCover.astro';
 import AboutFrame from '../components/AboutFrame.astro';
+import { radarCatalog } from '../data/radar';
+import { loadTopics, topicGroups } from '../data/topics';
 
-const focusAreas = [
-  { label: '模型与算力', name: 'AI 模型', description: '关注模型能力、推理、本地 AI 与模型生态的变化。' },
-  { label: '智能体编排', name: '智能体系统', description: '关注工具调用、记忆、Skills 与自主执行如何形成可靠的协作方式。' },
-  { label: '工程与工具', name: '开发工具', description: '关注 AI Coding、开发效率与新一代软件工程工作流。' },
-  { label: '桌面与效率', name: '软件', description: '关注真正改变工作方式的软件，而不只是追逐新品。' },
-  { label: '知识与检索', name: '知识系统', description: '关注信息组织，以及人与 AI 共同工作的方式。' },
+const [dispatches, researchEntries, activeTopics] = await Promise.all([
+  getCollection('radar', ({ data }) => data.publish),
+  getCollection('research', ({ data }) => data.publish),
+  loadTopics(),
+]);
+
+const metrics = [
+  { value: String(radarCatalog.length).padStart(2, '0'), label: '观测视角' },
+  { value: String(activeTopics.length).padStart(2, '0'), label: '核心议题' },
+  { value: String(dispatches.length).padStart(2, '0'), label: '公开晨报' },
+  { value: String(researchEntries.length).padStart(2, '0'), label: '深度研究' },
 ];
 
-const workingPrinciples = [
-  { number: '01', title: '先建立系统，再增加工具', body: '工具越多并不意味着效率越高。我更在意它们能否形成稳定、可维护的工作流。' },
-  { number: '02', title: '自动收集，人工判断', body: '雷达可以自动运行，研究可以辅助生成，但什么值得留下，仍然需要人的判断。' },
-  { number: '03', title: '让知识持续演进', body: '重要内容不该在一次阅读后消失；它应该能够被重新发现、关联、修正，并继续研究。' },
+const contrastRows = [
+  {
+    is: '五路采集、跨日去重、抓取一手正文后的高密度晨报与深度研究。',
+    not: '按时间堆砌链接的 RSS 聚合站或标题党快讯流。',
+  },
+  {
+    is: '面向真实工程工作流的行动分级，明确标注需处理、建议试用与观察。',
+    not: '追求日更篇数、热度覆盖率与情绪表达的资讯号。',
+  },
+  {
+    is: '与个人知识库联动、按核心议题持续修订演进的活档案。',
+    not: '发完即沉底、彼此孤立的一次性文章归档。',
+  },
 ];
 
-const horizonWorkflow = [
-  { time: '08:05', label: '每日晨报', title: '信号采集与合成', description: '五路采集去重与正文精抓，合成当日唯一晨报。' },
-  { time: '08:40', label: '深度研究', title: '一手源核验研究', description: '从晨报与富化档案中筛出长期课题，核验一手源。' },
-  { time: '每小时', label: '门禁发布', title: '静默自动同步', description: '过门禁与哈希校验后，每小时静默同步公开站。' },
-  { time: '长期', label: '子午图谱', title: '议题关联演进', description: '以 4 大主域 × 8 核心议题持续关联与演进。' },
+const flowNodes = [
+  { num: '01', title: '五路信源', line1: 'AI · 开发 · 安全', line2: '软件与 Skills 采集' },
+  { num: '02', title: '去重富化', line1: '14 天跨日去重', line2: '并发抓取一手正文' },
+  { num: '03', title: '合成深研', line1: '每日唯一晨报', line2: '长期课题核验深研' },
+  { num: '04', title: '知识沉淀', line1: 'Obsidian 双链关联', line2: '4 大主域 × 8 议题' },
+  { num: '05', title: '门禁发布', line1: '契约与脱敏校验', line2: '静态构建自动上线', live: true },
 ];
 
-const principles = [
-  { label: '信号 > 数量', statement: '信号比数量重要。' },
-  { label: '信源 > 断言', statement: '事实必须知道从哪里来。' },
-  { label: '系统 > 工具', statement: '系统比单个工具重要。' },
-  { label: '判断 > 自动', statement: '自动化不能替代判断。' },
-  { label: '演进 > 归档', statement: '知识应该持续演进，而不是只被收藏。' },
+const runStages = [
+  {
+    time: '08:05',
+    label: '每日晨报',
+    title: '五路采集与合成',
+    description: '扫描 AI、开发、安全、软件、Skills 五个视角，经 14 天跨日去重与一手正文抓取，过滤低信号噪声，合成当日唯一晨报。',
+  },
+  {
+    time: '08:40',
+    label: '深度研究',
+    title: '一手源核验研究',
+    description: '从当日晨报与富化档案中筛选长期课题，交叉核验官方文档、仓库源码与论文数据，生成带架构图与置信度标注的研究文档。',
+  },
+  {
+    time: '持续同步',
+    label: '知识沉淀',
+    title: '双链图谱关联',
+    description: '晨报与研究同步落盘个人 Obsidian 知识库，映射到 4 大主域与 8 个核心议题，让单日信号与历史判断形成上下文连接。',
+  },
+  {
+    time: '自动门禁',
+    label: '静态发布',
+    title: '契约与脱敏校验',
+    description: '公开内容必须通过结构契约、敏感信息检查与哈希一致性门禁，再经静态构建自动发布至公开站点。',
+  },
+];
+
+const domainCoverage = topicGroups.map((group) => ({
+  ...group,
+  topics: activeTopics.filter((topic) => topic.group === group.id),
+}));
+
+const editorialStandards = [
+  { num: '01', label: '信源优先', detail: '不只凭 RSS 标题或二手转述下结论；优先抓取官方发布说明、仓库源码、安全公告与论文一手正文。' },
+  { num: '02', label: '归属明确', detail: '基准分数、性能数据与论文主张明确标注“官方宣称”“作者自测”或“实测结果”，不凭空补全未证实参数。' },
+  { num: '03', label: '行动导向', detail: '信息密度优先于篇幅；每条核心信号都给出明确处置建议，把精力留给真正影响工作流的变化。' },
+  { num: '04', label: '人机协同', detail: '多模型工作流负责采集、去重、结构化与初稿整理，议题边界、内容标准与发布门禁始终由人把关。' },
+  { num: '05', label: '持续演进', detail: '研究不是一次性博客，而是活档案；随新证据补充修订，并明示演进状态与置信度等级。' },
+];
+
+const actionLegend = [
+  { cls: 'signal-action', label: '需处理', desc: '涉及安全漏洞、破坏性变更或紧急修复，建议优先排查。' },
+  { cls: 'signal-test', label: '建议试用', desc: '新工具、能力包或工程方案具备即刻上手价值。' },
+  { cls: 'signal-watch', label: '观察', desc: '方向重要但尚处早期，纳入持续跟踪列表。' },
+  { cls: 'signal-read', label: '阅读', desc: '值得了解的背景资料、深度长文或方法论参考。' },
+];
+
+const statusLegend = [
+  { label: '持续演进', desc: '议题仍快速变化，正文会随一手新证据持续修订。' },
+  { label: '相对稳定', desc: '核心结论已基本成型，仅在关键节点补充记录。' },
+  { label: '已归档', desc: '停止更新，保留作为历史技术脉络参考。' },
+];
+
+const exploreCards = [
+  { href: '/radar/', kicker: '每日观测', title: '雷达', desc: '查看当日合成晨报与五路信号切片。' },
+  { href: '/research/', kicker: '深度分析', title: '研究', desc: '阅读经过一手源核验的长篇专题笔记。' },
+  { href: '/topics/', kicker: '长期脉络', title: '议题', desc: '按 4 大主域追踪 8 个核心议题演进。' },
+  { href: '/stack/', kicker: '环境即代码', title: '工具', desc: '浏览主力工作栈与可重建软件清单。' },
 ];
 ---
 
-<Base title="关于｜Meridian Chart" description="关于 Meridian Chart 以及它背后的个人技术观察与研究图谱系统，记录 AI、软件、开发工具、智能体与知识系统的长期探索。">
+<Base title="关于｜Meridian Chart" description="关于 Meridian Chart（子午图谱）的定位、自动化情报架构、观测版图与编辑准则。">
   <AboutFrame>
-  <div class="about-page collection-index container">
-    <ColumnCover title="关于" eyebrow="关于与原则" description="关于我，也关于这套持续演进的技术观察与工作系统。" instrument="about" />
-    <section class="about-lead" aria-label="简介">
-      <p class="hero-lede">在技术、产品与设计之间，<br />持续构建自己的观察与工作系统。</p>
-      <p class="hero-body">我长期关注 AI、软件、开发工具与智能体系统，也关心这些技术最终如何进入真实的产品与工作流。Meridian Chart（子午图谱）是这个过程留下的公开记录：扫描变化，校准方向，沉淀判断，再把真正有价值的东西带回实践。</p>
-    </section>
-    <nav class="about-index" aria-label="关于页面章节"><a href="#identity-heading">身份</a><a href="#why-heading">缘起</a><a href="#focus-heading">关注</a><a href="#work-heading">方法</a><a href="#principles-heading">原则</a><a href="#explore-heading">探索</a></nav>
+    <div class="about-page collection-index container">
+      <ColumnCover
+        title="关于"
+        eyebrow="关于与方法论"
+        description="Meridian Chart（子午图谱）如何把每日技术噪声转化为可核验的长期判断。"
+        instrument="about"
+      />
 
-    <section class="identity-section about-section" aria-labelledby="identity-heading">
-      <p class="eyebrow">01 · 身份与视角</p>
-      <div class="identity-content">
-        <h2 id="identity-heading">设计 <span>×</span> 产品 <span>×</span> 技术</h2>
-        <div class="identity-copy">
-          <p>从视觉设计出发，逐渐进入产品、技术与 AI 工作流。</p>
-          <p>现在更感兴趣的，不是某一个单独工具，而是如何把工具组织成真正有效的系统。</p>
+      <dl class="about-metrics field-metrics" aria-label="站点观测概况">
+        {metrics.map((metric) => (
+          <div>
+            <dd>{metric.value}</dd>
+            <dt>{metric.label}</dt>
+          </div>
+        ))}
+      </dl>
+
+      <nav class="about-index" aria-label="关于页面章节">
+        <a href="#positioning-heading"><span>01</span> 定位与命名</a>
+        <a href="#architecture-heading"><span>02</span> 运行架构</a>
+        <a href="#coverage-heading"><span>03</span> 观测版图</a>
+        <a href="#editorial-heading"><span>04</span> 编辑准则</a>
+        <a href="#maintainer-heading"><span>05</span> 维护者与入口</a>
+      </nav>
+
+      <section class="about-section" aria-labelledby="positioning-heading">
+        <div class="section-head">
+          <p class="eyebrow">01 · 定位与命名</p>
+          <h2 id="positioning-heading">子午线用来校准方向</h2>
         </div>
-      </div>
-    </section>
-
-    <section class="why-section about-section" aria-labelledby="why-heading">
-      <div class="section-head"><p class="eyebrow">02 · 缘起</p><h2 id="why-heading">为什么做 Meridian Chart</h2></div>
-      <div class="why-content">
-        <p class="why-intro">每天都有大量模型、工具、论文、漏洞和产品变化。真正困难的，不是知道发生了什么。</p>
-        <div class="why-questions" aria-label="Meridian Chart 持续追问的问题">
-          <p>什么值得关注？</p><p>什么值得深入？</p><p>什么会真正影响自己的工作？</p>
+        <div class="positioning-grid">
+          <div class="positioning-copy">
+            <p class="positioning-lead">Meridian Chart（子午图谱）是一套持续运行的技术情报与研究图谱系统。</p>
+            <p>地理学中，子午线是测量经度、校准方向的基准线。面对每天密集的模型发布、工具迭代与安全公告，真正稀缺的不是信息入口，而是稳定可靠的坐标系与核验习惯。</p>
+            <p>缩写 <strong>MC.</strong> 既是 Meridian Chart 的字首标记，也是站点维护者的个人印记。它用来把零散的每日动态沉淀为可回看、可关联、可修订的结构化图谱。</p>
+          </div>
+          <div class="contrast-card" role="list" aria-label="站点定位对照">
+            {contrastRows.map((row) => (
+              <div class="contrast-row" role="listitem">
+                <p><span class="contrast-tag is">它是</span><span>{row.is}</span></p>
+                <p><span class="contrast-tag not">不是</span><span>{row.not}</span></p>
+              </div>
+            ))}
+          </div>
         </div>
-        <p class="why-answer">Meridian Chart 因此被建立。它不是新闻聚合器，也不是 AI 自动转载站；它更像一个持续运行的个人技术情报与研究图谱系统。</p>
-      </div>
-      <ol class="thinking-flow" aria-label="Meridian Chart 的工作过程">
-        {['扫描', '筛选', '研究', '关联', '沉淀'].map((step, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{step}</strong></li>)}
-      </ol>
-    </section>
+      </section>
 
-    <section class="focus-section about-section" aria-labelledby="focus-heading">
-      <div class="section-head"><p class="eyebrow">03 · 长期关注</p><h2 id="focus-heading">持续关注</h2></div>
-      <div class="focus-list">
-        {focusAreas.map((area, index) => <article class="focus-row">
-          <span class="focus-number">{String(index + 1).padStart(2, '0')}</span>
-          <div><p class="focus-label">{area.label}</p><h3>{area.name}</h3></div>
-          <p>{area.description}</p>
-        </article>)}
-      </div>
-    </section>
+      <section class="about-section" aria-labelledby="architecture-heading">
+        <div class="section-head">
+          <p class="eyebrow">02 · 运行架构</p>
+          <h2 id="architecture-heading">从信号到图谱的闭环</h2>
+        </div>
+        <p class="section-intro">整个站点由自动化流水线持续供给，并通过严格的内容门禁与脱敏规则维持公开质量。</p>
 
-    <section class="work-section about-section" aria-labelledby="work-heading">
-      <div class="section-head"><p class="eyebrow">04 · 工作方式</p><h2 id="work-heading">我的工作方式</h2></div>
-      <div class="work-grid">
-        {workingPrinciples.map((principle) => <article>
-          <span>{principle.number}</span><h3>{principle.title}</h3><p>{principle.body}</p>
-        </article>)}
-      </div>
-    </section>
+        <figure class="arch-diagram" aria-label="Meridian Chart 数据流架构图">
+          <div class="arch-diagram-scroll">
+            <svg viewBox="0 0 960 168" role="img" aria-label="从五路信源、去重富化、合成深研、知识沉淀到门禁发布的数据流">
+              {flowNodes.map((node, index) => {
+                const x = 16 + index * 190;
+                const arrowX1 = x + 168;
+                const arrowX2 = arrowX1 + 22;
+                return (
+                  <g>
+                    <rect
+                      x={x}
+                      y="28"
+                      width="168"
+                      height="112"
+                      rx="4"
+                      fill="var(--obs-bg)"
+                      stroke={node.live ? 'var(--obs-gold)' : 'var(--obs-line-strong)'}
+                      stroke-width={node.live ? '1.5' : '1'}
+                    />
+                    <text x={x + 16} y="54" fill="var(--obs-gold)" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="11" font-weight="600">{node.num}</text>
+                    {node.live && <circle cx={x + 148} cy="50" r="4" fill="var(--status-live)" />}
+                    <text x={x + 16} y="82" fill="var(--obs-text)" font-family="Geist, PingFang SC, sans-serif" font-size="15" font-weight="600">{node.title}</text>
+                    <text x={x + 16} y="105" fill="var(--obs-muted)" font-family="Geist, PingFang SC, sans-serif" font-size="11">{node.line1}</text>
+                    <text x={x + 16} y="123" fill="var(--obs-muted)" font-family="Geist, PingFang SC, sans-serif" font-size="11">{node.line2}</text>
+                    {index < flowNodes.length - 1 && (
+                      <g fill="none" stroke="var(--obs-gold)" stroke-width="1.5">
+                        <line x1={arrowX1} y1="84" x2={arrowX2 - 2} y2="84" />
+                        <polyline points={`${arrowX2 - 7},79 ${arrowX2 - 1},84 ${arrowX2 - 7},89`} stroke-linejoin="round" />
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+          <figcaption>图 · 每日情报合成、一手核验深研、知识库双向沉淀与门禁发布的完整链路</figcaption>
+        </figure>
 
-    <section class="runs-section about-section" aria-labelledby="runs-heading">
-      <div class="section-head"><p class="eyebrow">05 · 系统运行</p><h2 id="runs-heading">一个持续运行的系统</h2></div>
-      <p class="section-intro">自动化负责持续运行，判断负责决定什么值得留下。</p>
-      <ol class="run-flow" aria-label="Meridian Chart 的公开工作流程">
-        {horizonWorkflow.map((step) => <li>
-          <span class="run-time">{step.time}</span><span class="run-label">{step.label}</span>
-          <h3>{step.title}</h3><p>{step.description}</p>
-        </li>)}
-      </ol>
-    </section>
+        <ol class="run-flow" aria-label="四个核心运行阶段">
+          {runStages.map((stage) => (
+            <li>
+              <div class="run-meta">
+                <span class="run-time">{stage.time}</span>
+                <span class="run-label">{stage.label}</span>
+              </div>
+              <h3>{stage.title}</h3>
+              <p>{stage.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-    <section class="principles-section about-section" aria-labelledby="principles-heading">
-      <div class="section-head"><p class="eyebrow">06 · 原则</p><h2 id="principles-heading">一些原则</h2></div>
-      <div class="principles-list">
-        {principles.map((principle) => <div><span>{principle.label}</span><p>{principle.statement}</p></div>)}
-      </div>
-    </section>
+      <section class="about-section" aria-labelledby="coverage-heading">
+        <div class="section-head">
+          <p class="eyebrow">03 · 观测版图</p>
+          <h2 id="coverage-heading">4 大主域 × 8 个核心议题</h2>
+        </div>
+        <p class="section-intro">以下版图与全站议题注册表实时联动；点击任意议题或雷达视角，可直接查看对应的晨报切片与研究档案。</p>
 
-    <nav class="explore-section about-section" aria-labelledby="explore-heading">
-      <div class="section-head"><p class="eyebrow">07 · 继续探索</p><h2 id="explore-heading">继续探索</h2></div>
-      <p class="section-intro">想知道最近在关注什么，可以从雷达开始；想看经过整理的判断，去研究；想看这些技术如何进入我的工作，看看工具。</p>
-      <div class="explore-primary">
-        <a href="/research/"><span>深度研究</span><strong>研究</strong><p>从信号出发，深入理解技术与变化。</p><span aria-hidden="true">↗</span></a>
-        <a href="/stack/"><span>工具与方法</span><strong>工具</strong><p>把工具组织成可以持续维护的工作流。</p><span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="explore-secondary"><a href="/radar/">雷达 · 每日观测 <span aria-hidden="true">↗</span></a><a href="/topics/">议题 · 核心议题 <span aria-hidden="true">↗</span></a></div>
-    </nav>
-  </div>
+        <div class="coverage-domains">
+          {domainCoverage.map((group) => (
+            <section class="domain-card" aria-labelledby={`about-domain-${group.id}`}>
+              <div class="domain-head">
+                <div>
+                  <p class="eyebrow">{group.eyebrow}</p>
+                  <h3 id={`about-domain-${group.id}`}>{group.name}</h3>
+                </div>
+                <span>{String(group.topics.length).padStart(2, '0')} 个议题</span>
+              </div>
+              <div class="coverage-topics">
+                {group.topics.map((topic) => (
+                  <a href={`/topics/${topic.slug}/`}>
+                    <div>
+                      <strong>{topic.name}</strong>
+                      <p>{topic.description}</p>
+                    </div>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div class="coverage-radars" aria-label="日常扫描视角">
+          <p class="coverage-radars-label">日常扫描视角（{radarCatalog.length} 路雷达）</p>
+          <div class="coverage-radars-list">
+            {radarCatalog.map((radar) => (
+              <a href={`/radar/${radar.id}/`}>
+                <strong>{radar.label}</strong>
+                <span>{radar.description}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="editorial-heading">
+        <div class="section-head">
+          <p class="eyebrow">04 · 编辑准则</p>
+          <h2 id="editorial-heading">事实纪律与全站标记图例</h2>
+        </div>
+        <div class="editorial-layout">
+          <ol class="standards-list" aria-label="编辑准则清单">
+            {editorialStandards.map((item) => (
+              <li>
+                <span class="standard-num">{item.num}</span>
+                <div>
+                  <h3>{item.label}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <aside class="legend-card" aria-label="全站标签图例">
+            <div class="legend-block">
+              <p class="eyebrow">信号行动分级</p>
+              <ul class="legend-list">
+                {actionLegend.map((item) => (
+                  <li>
+                    <em class={item.cls}>{item.label}</em>
+                    <span>{item.desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="legend-block">
+              <p class="eyebrow">研究演进状态</p>
+              <ul class="legend-list">
+                {statusLegend.map((item) => (
+                  <li>
+                    <span class="status-chip">{item.label}</span>
+                    <span>{item.desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="about-section about-ending" aria-labelledby="maintainer-heading">
+        <div class="section-head">
+          <p class="eyebrow">05 · 维护者与入口</p>
+          <h2 id="maintainer-heading">AI 工作流 × 个人知识系统</h2>
+        </div>
+
+        <div class="maintainer-card">
+          <div class="maintainer-copy">
+            <p class="maintainer-lead">Meridian Chart 由 <strong>muhnchiu</strong> 维护，是一个围绕 AI 工作流与个人知识系统长期演进的公开实验。</p>
+            <p>站点将多模型自动化流程、本地双链知识库与可重建环境串成闭环，仅公开发布经过核验与脱敏的技术观察与研究记录。</p>
+          </div>
+          <a class="github-link" href="https://github.com/muhnchiu" target="_blank" rel="noopener noreferrer">GitHub · @muhnchiu ↗</a>
+        </div>
+
+        <nav class="explore-grid" aria-label="站内核心栏目">
+          {exploreCards.map((card) => (
+            <a href={card.href}>
+              <span class="explore-kicker">{card.kicker}</span>
+              <span class="explore-arrow" aria-hidden="true">↗</span>
+              <strong>{card.title}</strong>
+              <p>{card.desc}</p>
+            </a>
+          ))}
+        </nav>
+      </section>
+    </div>
   </AboutFrame>
 </Base>
-
-<style>
-.about-page { max-width: 1200px; }
-.about-lead { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--obs-line); }
-.hero-lede { font-family: var(--font-display); font-size: clamp(1.24rem, 2.1vw, 1.58rem); line-height: 1.65; }
-.hero-body { max-width: 560px; color: var(--text-secondary); font-size: .92rem; line-height: 1.9; }
-.about-section { padding-top: 78px; }
-.section-head { margin-bottom: 29px; }
-.section-head h2 { margin-top: 8px; font-family: var(--font-display); font-size: clamp(1.75rem, 2.8vw, 2.28rem); font-weight: 400; line-height: 1.32; letter-spacing: -.03em; }
-.section-intro { max-width: 670px; color: var(--text-secondary); font-size: .87rem; line-height: 1.85; }
-.identity-section { padding-bottom: 74px; border-bottom: 1px solid var(--border-subtle); }
-.identity-content { display: grid; grid-template-columns: 1.15fr 1fr; gap: 70px; align-items: start; margin-top: 20px; }
-.identity-content h2 { font-family: var(--font-display); font-size: clamp(1.82rem, 3.4vw, 2.78rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.4; }
-.identity-content h2 span { color: var(--accent-text); font-family: var(--font-mono); font-size: .6em; }
-.identity-copy { display: grid; gap: 13px; max-width: 470px; color: var(--text-secondary); font-size: .88rem; line-height: 1.85; }
-.why-section { padding-top: 92px; padding-bottom: 14px; }
-.why-content { display: grid; grid-template-columns: 1fr 1.15fr; gap: 23px 70px; align-items: start; }
-.why-intro { max-width: 420px; font-size: .93rem; line-height: 1.95; }
-.why-questions { grid-row: span 2; padding-left: 28px; border-left: 1px solid var(--accent-tech-border); font-family: var(--font-display); font-size: clamp(1.15rem, 2.25vw, 1.58rem); line-height: 1.75; }
-.why-answer { max-width: 440px; color: var(--text-secondary); font-size: .86rem; line-height: 1.85; }
-.thinking-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 43px; border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-subtle); list-style: none; }
-.thinking-flow li { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 21px 8px 22px 0; }
-.thinking-flow li:not(:last-child)::after { content: '→'; position: absolute; right: 19px; color: var(--accent-text); font-family: var(--font-mono); font-size: .75rem; }
-.thinking-flow li span { color: var(--text-tertiary); font-family: var(--font-mono); font-size: .61rem; }
-.thinking-flow li strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 400; }
-.focus-list { border-top: 1px solid var(--border-default); }
-.focus-row { display: grid; grid-template-columns: 42px minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 17px; min-height: 94px; padding: 15px 0; border-bottom: 1px solid var(--border-subtle); }
-.focus-number,.focus-label { color: var(--text-tertiary); font-family: var(--font-mono); font-size: .58rem; letter-spacing: .035em; }
-.focus-row h3 { margin-top: 5px; font-size: 1.09rem; font-weight: 650; }
-.focus-row > p { max-width: 475px; color: var(--text-secondary); font-size: .82rem; line-height: 1.7; }
-.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
-.work-grid article { padding: 20px 0 0; border-top: 1px solid var(--border-default); }
-.work-grid article > span { color: var(--accent-text); font-family: var(--font-mono); font-size: .68rem; }
-.work-grid h3 { margin-top: 20px; font-family: var(--font-display); font-size: 1.28rem; font-weight: 400; line-height: 1.4; }
-.work-grid p { margin-top: 13px; max-width: 285px; color: color-mix(in srgb, var(--text-primary) 24%, var(--text-secondary)); font-size: .84rem; line-height: 1.85; }
-.runs-section { margin-top: 92px; padding-top: 92px; padding-bottom: 82px; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-.run-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 33px; list-style: none; }
-.run-flow li { position: relative; min-width: 0; padding: 18px 18px 0 0; border-top: 1px solid var(--border-default); }
-.run-flow li::before { content: ''; position: absolute; top: -4px; left: 0; z-index: 1; width: 7px; height: 7px; border: 1px solid var(--accent-tech); border-radius: 50%; background: var(--bg-base); }
-.run-flow li:not(:last-child)::after { content: '→'; position: absolute; top: -11px; right: 12px; color: var(--accent-text); background: var(--bg-base); padding: 0 5px; font-family: var(--font-mono); font-size: .76rem; }
-.run-time,.run-label { display: block; font-family: var(--font-mono); }
-.run-time { font-size: .95rem; }.run-label { margin-top: 7px; color: var(--accent-text); font-size: .63rem; letter-spacing: .06em; }
-.run-flow h3 { margin-top: 19px; font-family: var(--font-display); font-size: 1.08rem; font-weight: 400; }
-.run-flow p { margin-top: 7px; max-width: 195px; color: var(--text-secondary); font-size: .76rem; line-height: 1.65; }
-.principles-section { padding-top: 92px; padding-bottom: 14px; }
-.principles-list { border-top: 1px solid var(--border-default); }
-.principles-list > div { display: grid; grid-template-columns: minmax(190px, .8fr) 1.2fr; align-items: baseline; gap: 30px; padding: 17px 0; border-bottom: 1px solid var(--border-subtle); }
-.principles-list span { color: var(--accent-text); font-family: var(--font-mono); font-size: .65rem; letter-spacing: .05em; }
-.principles-list p { font-family: var(--font-display); font-size: clamp(1.05rem, 1.9vw, 1.32rem); }
-.explore-section { margin-top: 81px; padding-bottom: 8px; border-top: 1px solid var(--border-subtle); }
-.explore-primary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 33px; }
-.explore-primary a { display: grid; grid-template-columns: 1fr auto; gap: 10px; min-height: 119px; padding: 20px 0 17px; border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-subtle); }
-.explore-primary a > span:first-child { grid-column: 1 / -1; color: var(--text-tertiary); font-family: var(--font-mono); font-size: .64rem; letter-spacing: .06em; }
-.explore-primary strong { font-family: var(--font-display); font-size: 1.44rem; font-weight: 400; }.explore-primary a > span:last-child { color: var(--accent-text); font-family: var(--font-mono); }
-.explore-secondary { display: flex; gap: 26px; margin-top: 22px; }.explore-secondary a { color: var(--text-secondary); font-size: .78rem; }.explore-secondary span { color: var(--accent-text); }
-@media (max-width: 850px) {
-  .about-lead,.identity-content,.why-content { grid-template-columns: 1fr; gap: 20px; }
-  .why-questions { grid-row: auto; }
-  .run-flow { grid-template-columns: 1fr; gap: 0; }
-  .run-flow li { padding: 0 0 27px 26px; border-top: 0; border-left: 1px solid var(--border-default); }
-  .run-flow li:last-child { padding-bottom: 0; }
-  .run-flow li::before { top: 3px; left: -4px; }
-  .run-flow li:not(:last-child)::after { content: '↓'; top: auto; right: auto; bottom: 5px; left: 3px; padding: 0 3px; }
-}
-@media (max-width: 600px) {
-  .about-page { padding-top: 20px; padding-bottom: 72px; }
-  .about-lead { padding: 24px 0; gap: 16px; }.hero-lede { font-size: 1.2rem; }.hero-body { font-size: .88rem; }
-  .about-section { padding-top: 59px; }.identity-section { padding-bottom: 58px; }.identity-content h2 { font-size: 1.93rem; }
-  .why-section { padding-top: 70px; padding-bottom: 10px; }
-  .why-questions { padding-left: 17px; font-size: 1.14rem; }.thinking-flow { grid-template-columns: 1fr; margin-top: 29px; }.thinking-flow li { padding: 8px 0; }.thinking-flow li:not(:last-child)::after { content: '↓'; right: 4px; }
-  .focus-row { grid-template-columns: 25px 1fr; gap: 5px 11px; min-height: 0; padding: 17px 0; }.focus-row > p { grid-column: 2; }
-  .work-grid { grid-template-columns: 1fr; gap: 29px; }.work-grid article { padding-top: 14px; }.work-grid h3 { margin-top: 10px; }.work-grid p { max-width: none; margin-top: 7px; }
-  .runs-section { margin-top: 70px; padding-top: 70px; padding-bottom: 63px; }.run-flow { margin-top: 26px; }.run-flow h3 { margin-top: 11px; }.run-flow p { max-width: none; }
-  .principles-section { padding-top: 70px; padding-bottom: 10px; }
-  .principles-list > div { grid-template-columns: 1fr; gap: 5px; padding: 15px 0; }.principles-list p { font-size: 1.14rem; }
-  .explore-section { margin-top: 61px; }.explore-primary { grid-template-columns: 1fr; gap: 0; }.explore-primary a { min-height: 97px; }.explore-secondary { flex-wrap: wrap; }
-}
-</style>
