@@ -128,10 +128,10 @@
       "configManagement": "unknown"
     },
     {
-      "name": "Horizon",
+      "name": "Meridian Chart",
       "category": "Knowledge",
       "type": "service",
-      "description": "Personal knowledge base",
+      "description": "Personal technology intelligence & research chart",
       "installManagement": "curated",
       "configManagement": "unknown"
     },

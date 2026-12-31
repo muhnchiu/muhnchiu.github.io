@@ -1,5 +1,4 @@
-.about-field { --font-mono:'IBM Plex Mono',monospace; --about-serif:'Fraunces','Noto Serif TC',serif; --font-display:var(--about-serif); color:var(--obs-text); }
-html[lang='zh-Hans'] .about-field { --about-serif:'Fraunces','Noto Serif SC','Noto Serif TC',serif; }
+.about-field { --font-mono:'IBM Plex Mono','Geist Mono',monospace; --about-serif:'Fraunces','Noto Serif SC',Georgia,serif; --font-display:var(--about-serif); color:var(--obs-text); }
 .about-masthead { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-top:28px; padding-bottom:22px; border-bottom:1px solid var(--obs-line); }.about-masthead > a { display:flex; align-items:center; gap:18px; color:var(--obs-gold); font:800 2rem 'Fraunces',serif; }.about-masthead a span,.about-masthead > span { color:var(--obs-muted); font:.72rem var(--font-mono); letter-spacing:.04em; }
 .about-field .about-page { padding-top:40px; padding-bottom:80px; }
 .about-cover { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:56px; align-items:center; }

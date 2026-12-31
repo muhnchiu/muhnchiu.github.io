@@ -8,7 +8,7 @@
 .search-form button:hover { background:var(--obs-hover); }
 .search-field-frame .search-page .type-filters { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; padding-bottom:24px; border-bottom:1px solid var(--obs-line); }
 .search-field-frame .search-page .type-filters button { padding:8px 18px; border:1px solid var(--obs-line); background:transparent; color:var(--obs-muted); font:.82rem var(--font-sans); cursor:pointer; }
-.search-field-frame .search-page .type-filters button[aria-pressed='true'] { background:var(--obs-gold); border-color:var(--obs-gold); color:var(--obs-bg); }.type-filters button:hover { border-color:var(--obs-gold); }
+.search-field-frame .search-page .type-filters button[aria-pressed='true'] { background:var(--obs-gold); border-color:var(--obs-gold); color:var(--obs-on-accent); }.type-filters button:hover { border-color:var(--obs-gold); }
 .search-field-frame .search-page :is(.search-home,.search-results) { margin-top:36px; }
 .search-field-frame .search-page .eyebrow { color:var(--obs-gold); font:.72rem/1.6 var(--font-sans); letter-spacing:.035em; }
 .search-field-frame .search-page :is(.section-heading h2,.results-heading h2) { margin-top:8px; font:600 1.6rem/1.7 var(--field-serif); }

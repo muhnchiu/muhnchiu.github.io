@@ -7,15 +7,15 @@ const navItems = [
   { label: '方略', href: '/stack' },
   { label: '自省', href: '/about' },
 ];
-const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\/$/, '');
+const activePath = Astro.url.pathname.replace(/\/$/, '');
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="/" class="logo">
-      <span class="logo-text">HORIZON</span>
-      <span class="logo-dot"></span>
-      <span class="logo-live">LIVE</span>
+    <a href="/" class="logo" aria-label="Meridian Chart 首页">
+      <span class="mc-monogram">MC<span class="mc-dot">.</span></span>
+      <span class="logo-text">MERIDIAN CHART</span>
+      <span class="logo-live"><span class="logo-dot"></span>LIVE</span>
     </a>
     <nav class="nav" aria-label="主导航">
       {navItems.map(item => (
@@ -29,11 +29,6 @@ const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\
       </nav>
     </details>
     <div class="header-tools" aria-label="站点工具">
-      <nav class="language-switch" aria-label="文字版本">
-        <a href="/" data-language="zh-Hant" aria-label="繁体中文"><span data-no-convert>繁</span></a>
-        <span aria-hidden="true">/</span>
-        <a href="/zh-hans/" data-language="zh-Hans" aria-label="简体中文"><span data-no-convert>简</span></a>
-      </nav>
       <a class="icon-button" href="/search/" aria-label="搜索">
         <FieldIcon name="search" />
       </a>
@@ -74,8 +69,7 @@ const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\
   const syncThemeControl = () => {
     const preference = getPreference();
     themeChoices.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference)));
-    const label = themeRoot.lang === 'zh-Hant' ? '切換主題' : '切换主题';
-    themeTrigger?.setAttribute('aria-label', `${label}：${themeChoices.find((button) => button.dataset.themeChoice === preference)?.textContent ?? ''}`);
+    themeTrigger?.setAttribute('aria-label', `切换主题：${themeChoices.find((button) => button.dataset.themeChoice === preference)?.textContent ?? ''}`);
   };
   const applyTheme = (preference: string) => {
     themeRoot.dataset.themePreference = preference;
@@ -95,7 +89,7 @@ const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\
   themeChoices.forEach((button) => button.addEventListener('click', () => {
     const preference = button.dataset.themeChoice;
     if (!preference) return;
-    try { localStorage.setItem('horizon-theme', preference); } catch { /* Theme still works for this page. */ }
+    try { localStorage.setItem('mc-theme', preference); } catch { /* Theme still works for this page. */ }
     applyTheme(preference);
     closeThemeOptions();
     themeTrigger?.focus();
@@ -122,16 +116,7 @@ const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\
     event.preventDefault();
     const input = document.querySelector<HTMLInputElement>('#site-search-input');
     if (input) input.focus();
-    else window.location.assign(document.documentElement.lang === 'zh-Hans' ? '/zh-hans/search/' : '/search/');
-  });
-
-  document.querySelectorAll<HTMLAnchorElement>('.language-switch a[data-language]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      if (!window.location.search && !window.location.hash) return;
-      event.preventDefault();
-      window.location.assign(`${link.pathname}${window.location.search}${window.location.hash}`);
-    });
+    else window.location.assign('/search/');
   });
 </script>
 
@@ -157,15 +142,29 @@ const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\
 .logo {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.mc-monogram {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.mc-dot {
+  color: var(--accent-tech);
 }
 
 .logo-text {
-  font-family: var(--font-ui);
-  font-size: 1rem;
-  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
 }
 
 .logo-dot {
@@ -173,14 +172,18 @@ const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\
   height: 6px;
   border-radius: 50%;
   background: var(--status-live);
-  box-shadow: 0 0 6px var(--status-live-soft);
-  animation: pulse 2s ease-in-out infinite;
 }
 
 .logo-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
   color: var(--text-tertiary);
 }
 
@@ -190,9 +193,6 @@ const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\
 }
 
 .header-tools { display: flex; align-items: center; gap: 9px; margin-left: 22px; }
-.language-switch { display: flex; align-items: center; gap: 5px; margin-right: 5px; padding-right: 12px; border-right: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: .7rem; color: var(--text-tertiary); }
-.language-switch a { color: var(--text-tertiary); }
-.language-switch a:hover, .language-switch a[aria-current="page"] { color: var(--text-primary); font-weight: 700; }
 .icon-button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; background: transparent; border: 0; color: var(--text-primary); cursor: pointer; }
 .icon-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .theme-control { position: relative; flex: none; }
@@ -236,5 +236,8 @@ const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\
   }
   .header-slogan { display: none; }
   .header-tools { margin-left: 8px; }
+}
+@media (max-width: 640px) {
+  .logo-text, .logo-live { display: none; }
 }
 </style>

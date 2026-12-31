@@ -65,32 +65,35 @@ events:
 4. **安全护栏化的加载期量化与双协议 Agent 服务面**：针对 Show HN 社区对共享层粗暴量化的质疑，作者在 `v0.1.0` 当日即改为默认保持原始 checkpoint 精度（`--quant` 改为显式开启），并在 4-bit 重置量化下默认保护 `lm_head`、路由器、宽残差混合权重、`.mtp.` 层与路由专家不降精度。同时在服务层内置 OpenAI（`/v1/chat/completions`、`/v1/responses`、`/v1/completions`）与 Anthropic（`/v1/messages`、`/v1/messages/count_tokens`）双协议端点，支持 4×16K 并发共享前缀的 GPU blit 状态克隆（`--cc 4`）、原生 float ViT + 3D MRoPE 视觉输入（Qwen4/Qwen3.5）、PEFT LoRA（`src/lora.rs`），以及面向 `claude`、`codex`、`opencode`、`hermes`、`xerxes` 的一键启动器。
 
 ```mermaid
-flowchart LR
-  subgraph Storage["磁盘与权重层 (零预载)"]
+flowchart TD
+  subgraph L1["01 磁盘与权重层 (零预载)"]
+    direction LR
     ST["MLX SafeTensors / .rax (只读 mmap)"]
     ENG["DeepSeek Engram 表 (零 mmap pread)"]
     SSD["IRXKV001 SSD 前缀缓存 (CRC32C / 可选 AES-GCM)"]
   end
 
-  subgraph Sched["Rust 调度与缓存控制 (surgecore)"]
+  subgraph L2["02 Rust 调度与缓存控制 (surgecore)"]
+    direction LR
     BOOT["冷启动仅扫文件头 (0 B 载荷 RAM)"]
-    ROUTE["Metal 路由 Pass (~0.8 ms 选出 top_k 专家)"]
-    SLRU["Ghost-LFU-SLRU GPU 专家池 (硬上限 / 保护热专家)"]
-    SPEC["投机验证 (DFlash2 / DSpark / MTP, 淘汰尖峰回退)"]
+    ROUTE["Metal 路由 Pass (~0.8 ms 选 top_k)"]
+    SLRU["Ghost-LFU-SLRU GPU 专家池 (热专家保护)"]
   end
 
-  subgraph Metal["Apple Silicon GPU 执行 (Metal 4.1 NAX / 3.2 回退)"]
+  subgraph L3["03 Apple Silicon GPU (Metal 4.1 / 3.2)"]
+    direction LR
     ATTN["注意力 + 共享 FFN 并行计算"]
-    MOE["MoE 专家计算 (Hit 直接算 / Miss 异步预取重叠)"]
-    API["OpenAI & Anthropic SSE 服务 + Agent CLI 启动器"]
+    MOE["MoE 专家计算 (Miss 异步重叠)"]
+    SPEC["投机验证 (DFlash2 / DSpark / MTP)"]
+    API["OpenAI & Anthropic SSE + Agent CLI 启动器"]
   end
 
-  SSD --> BOOT
-  BOOT -->|"前缀命中: 延迟恢复完整状态"| ATTN
+  SSD -->|"头校验"| BOOT
+  BOOT -->|"前缀命中延迟恢复"| ATTN
   ST --> ROUTE
   ROUTE -->|"缓存命中"| SLRU
-  ROUTE -->|"缓存未命中: 后台异步拉取"| MOE
   SLRU --> MOE
+  ROUTE -->|"缓存未命中: 后台异步拉取"| MOE
   ENG --> MOE
   ATTN --> MOE
   MOE --> SPEC

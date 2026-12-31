@@ -7,4 +7,4 @@ import {categorySlug,researchPage} from '../../../../../lib/research-pagination.
 export async function getStaticPaths(){const all=await loadResearchIndex();return [...new Set(all.flatMap(e=>e.data.category))].flatMap(category=>Array.from({length:researchPage(all,category).totalPages-1},(_,i)=>({params:{category:categorySlug(category),page:String(i+2)},props:{all,category,page:i+2}})));}
 const {all,category,page}=Astro.props;
 ---
-<Base title={`${category}研究 · 第${page}页｜洞见 — Horizon`}><ResearchFrame><ResearchIndex {all} {category} {page}/></ResearchFrame></Base>
+<Base title={`${category}研究 · 第${page}页｜洞见 — Meridian Chart`}><ResearchFrame><ResearchIndex {all} {category} {page}/></ResearchFrame></Base>

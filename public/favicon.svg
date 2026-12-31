@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="6" fill="#16181D"/>
-  <text x="16" y="22" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">H</text>
+  <rect width="32" height="32" rx="6" fill="#111827"/>
+  <text x="14.5" y="21" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">MC</text>
+  <circle cx="26.5" cy="20" r="2.2" fill="#60A5FA"/>
 </svg>

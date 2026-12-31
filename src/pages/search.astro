@@ -9,13 +9,13 @@ const suggestedSlugs = ['agent-systems', 'local-ai', 'ai-coding', 'rag-knowledge
 const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => topic.slug === slug)).filter((topic) => topic !== undefined);
 ---
 
-<Base title="搜索 | Horizon" description="在 Horizon 的技术情报、深度研究、长期议题与公开工作栈之间检索信号、判断与工具。" noindex>
+<Base title="搜索 | Meridian Chart" description="在 Meridian Chart 的技术情报、深度研究、长期议题与公开工作栈之间检索信号、判断与工具。" noindex>
   <SearchFrame>
   <div class="search-page collection-index container">
     <ColumnCover title="搜索" eyebrow="SEARCH / 观测索引" description="在雷达、洞见、脉络与方略之间，找回值得留下的信号与判断。" />
 
     <form class="search-form" role="search" action="/search/" method="get">
-      <label for="site-search-input">搜索 Horizon</label>
+      <label for="site-search-input">搜索 Meridian Chart</label>
       <input id="site-search-input" name="q" type="search" placeholder="搜索模型、工具、议题或研究……" autocomplete="off" spellcheck="false" />
       <button type="submit" aria-label="提交搜索"><FieldIcon name="search" /><span>检索</span></button>
     </form>
@@ -62,15 +62,12 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
   const noResults = document.querySelector<HTMLElement>('#no-results');
   const loading = document.querySelector<HTMLElement>('#index-loading');
   const error = document.querySelector<HTMLElement>('#index-error');
-  const traditional = document.documentElement.lang === 'zh-Hant';
-  const labels = traditional
-    ? { result: '的搜尋結果', item: '項', radar: '雷達', research: '洞見', topic: '脈絡', stack: '方略', core: '核心', environment: '環境', radarCount: '篇情報', researchCount: '篇研究' }
-    : { result: '的搜索结果', item: '项', radar: '雷达', research: '洞见', topic: '脉络', stack: '方略', core: '核心', environment: '环境', radarCount: '篇雷达', researchCount: '篇研究' };
-  const locale = (value: LocalizedText) => traditional ? value.hant : value.hans;
+  const labels = { result: '的搜索结果', item: '项', radar: '雷达', research: '洞见', topic: '脉络', stack: '方略', core: '核心', environment: '环境', radarCount: '篇雷达', researchCount: '篇研究' };
+  const locale = (value: LocalizedText) => value.hans;
   let documents: SearchDocument[] = [];
   let loaded = false;
   let filter: SearchFilter = 'all';
-  if (form) form.action = traditional ? '/search/' : '/zh-hans/search/';
+  if (form) form.action = '/search/';
 
   function readState() {
     const parameters = new URLSearchParams(location.search);
@@ -102,7 +99,7 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
   function renderResult(item: SearchDocument, query: string): HTMLAnchorElement {
     const link = document.createElement('a');
     link.className = 'result-row';
-    link.href = `${traditional ? '' : '/zh-hans'}${item.url}`;
+    link.href = item.url;
 
     const side = document.createElement('div');
     side.className = 'result-side';
@@ -120,10 +117,10 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
     const body = document.createElement('div');
     body.className = 'result-body';
     const title = document.createElement('h3');
-    highlight(title, locale(item.title), traditional ? item.title.hans : item.title.hant, query);
+    highlight(title, locale(item.title), item.title.hant, query);
     body.append(title);
     const description = document.createElement('p');
-    highlight(description, locale(item.description), traditional ? item.description.hans : item.description.hant, query);
+    highlight(description, locale(item.description), item.description.hant, query);
     body.append(description);
 
     const metadata = document.createElement('div');

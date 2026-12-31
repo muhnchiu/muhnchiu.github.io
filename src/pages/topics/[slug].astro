@@ -18,7 +18,7 @@ const isEmpty = topic.radarCount === 0 && topic.researchCount === 0;
 const groupName = topicGroups.find((group) => group.id === topic.group)?.name;
 ---
 
-<Base title={`${topic.name}｜Horizon ${topic.canonical ? '长期议题' : '历史主题记录'}`} description={topic.description}>
+<Base title={`${topic.name}｜Meridian Chart ${topic.canonical ? '长期议题' : '历史主题记录'}`} description={topic.description}>
   <TopicsFrame>
   <article class="topic-detail container">
     <header class="topic-hero">

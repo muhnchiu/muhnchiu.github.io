@@ -34,7 +34,7 @@ const canonicalTopics = topicSlugs.filter(isCanonicalTopic);
 const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
 ---
 
-<Base title={`${entry.data.title} — Horizon`} description={entry.data.subtitle} type="article">
+<Base title={`${entry.data.title} — Meridian Chart`} description={entry.data.subtitle} type="article">
   <ResearchFrame>
   <article class="research-detail container">
     <header class="research-header">
@@ -124,26 +124,15 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
 <script>
   const figures = [...document.querySelectorAll<HTMLElement>('.horizon-mermaid')];
   if (figures.length > 0) {
-    const isHant = document.documentElement.lang === 'zh-Hant';
-    const labels = isHant
-      ? {
-          diagramHint: 'DIAGRAM · 可左右滑動',
-          zoomOpen: '放大檢視 ⤢',
-          lightboxTitle: '架構圖檢視',
-          fit: '適配',
-          close: '關閉 ✕',
-          zoomOutLabel: '縮小',
-          zoomInLabel: '放大',
-        }
-      : {
-          diagramHint: 'DIAGRAM · 可左右滑动',
-          zoomOpen: '放大查看 ⤢',
-          lightboxTitle: '架构图视图',
-          fit: '适配',
-          close: '关闭 ✕',
-          zoomOutLabel: '缩小',
-          zoomInLabel: '放大',
-        };
+    const labels = {
+      diagramHint: 'DIAGRAM · 可左右滑动',
+      zoomOpen: '放大查看 ⤢',
+      lightboxTitle: 'MERIDIAN CHART · 架构图高清视图',
+      fit: '适配',
+      close: '关闭 ✕',
+      zoomOutLabel: '缩小',
+      zoomInLabel: '放大',
+    };
 
     const items = figures.map((fig) => ({
       fig,
@@ -279,42 +268,45 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
           startOnLoad: false,
           securityLevel: 'strict',
           theme: 'base',
+          flowchart: { curve: 'basis', htmlLabels: true, nodeSpacing: 36, rankSpacing: 46, padding: 14 },
           themeVariables: isDark
             ? {
-                background: '#242321',
-                primaryColor: '#302d28',
-                primaryTextColor: '#ddd2bb',
-                primaryBorderColor: '#bfa16a',
-                secondaryColor: '#35372f',
-                secondaryTextColor: '#ddd2bb',
-                secondaryBorderColor: '#929a7b',
-                tertiaryColor: '#2a2824',
-                tertiaryTextColor: '#ddd2bb',
-                tertiaryBorderColor: '#514a3e',
-                lineColor: '#bfa16a',
-                textColor: '#ddd2bb',
-                edgeLabelBackground: '#242321',
-                clusterBkg: '#2a2824',
-                clusterBorder: '#514a3e',
-                fontFamily: '"Geist", "Noto Serif SC", "Noto Serif TC", sans-serif',
+                background: '#0E1116',
+                primaryColor: '#1E293B',
+                primaryTextColor: '#F8FAFC',
+                primaryBorderColor: '#60A5FA',
+                secondaryColor: '#162032',
+                secondaryTextColor: '#F1F5F9',
+                secondaryBorderColor: '#475569',
+                tertiaryColor: '#111827',
+                tertiaryTextColor: '#E2E8F0',
+                tertiaryBorderColor: '#334155',
+                lineColor: '#94A3B8',
+                textColor: '#F1F5F9',
+                edgeLabelBackground: '#111827',
+                clusterBkg: '#161B22',
+                clusterBorder: '#334155',
+                fontSize: '14px',
+                fontFamily: '"Geist", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
               }
             : {
-                background: '#f1eadb',
-                primaryColor: '#e7decb',
-                primaryTextColor: '#38352f',
-                primaryBorderColor: '#896e40',
-                secondaryColor: '#e2dbc9',
-                secondaryTextColor: '#38352f',
-                secondaryBorderColor: '#677052',
-                tertiaryColor: '#f7f2e7',
-                tertiaryTextColor: '#38352f',
-                tertiaryBorderColor: '#cbbfa8',
-                lineColor: '#896e40',
-                textColor: '#38352f',
-                edgeLabelBackground: '#f1eadb',
-                clusterBkg: '#ebe3d3',
-                clusterBorder: '#cbbfa8',
-                fontFamily: '"Geist", "Noto Serif SC", "Noto Serif TC", sans-serif',
+                background: '#FFFFFF',
+                primaryColor: '#FFFFFF',
+                primaryTextColor: '#0F172A',
+                primaryBorderColor: '#1D4ED8',
+                secondaryColor: '#F8FAFC',
+                secondaryTextColor: '#0F172A',
+                secondaryBorderColor: '#64748B',
+                tertiaryColor: '#EFF6FF',
+                tertiaryTextColor: '#0F172A',
+                tertiaryBorderColor: '#93C5FD',
+                lineColor: '#334155',
+                textColor: '#0F172A',
+                edgeLabelBackground: '#FFFFFF',
+                clusterBkg: '#F8FAFC',
+                clusterBorder: '#CBD5E1',
+                fontSize: '14px',
+                fontFamily: '"Geist", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
               },
         });
 
@@ -337,15 +329,14 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
               item.vbH = vbH;
               item.origId = svgEl.id || svgId;
               svgEl.style.maxWidth = 'none';
-              if (Number.isFinite(vbW) && vbW > 640) {
-                const displayW = Math.round(Math.min(vbW, Math.max(680, vbW * 0.68)));
+              if (Number.isFinite(vbW) && vbW > 900) {
+                const displayW = Math.round(Math.min(vbW, Math.max(720, vbW * 0.72)));
                 svgEl.style.width = `${displayW}px`;
                 svgEl.style.minWidth = `${displayW}px`;
                 svgEl.style.height = 'auto';
               } else if (Number.isFinite(vbW) && vbW > 0) {
-                svgEl.style.width = '100%';
-                svgEl.style.maxWidth = `${Math.round(vbW)}px`;
-                svgEl.style.minWidth = '0';
+                svgEl.style.width = `min(100%, ${Math.round(vbW)}px)`;
+                svgEl.style.minWidth = `${Math.min(480, Math.round(vbW))}px`;
                 svgEl.style.height = 'auto';
               }
               item.svgHtml = svgEl.outerHTML;

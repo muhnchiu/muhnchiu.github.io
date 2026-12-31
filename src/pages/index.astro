@@ -1,7 +1,6 @@
 ---
 import '@fontsource/fraunces/latin-800.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/noto-serif-tc/600.css';
 import '@fontsource/noto-serif-sc/600.css';
 import Base from '../layouts/Base.astro';
 import ObservatoryHome from '../components/ObservatoryHome.astro';
@@ -9,6 +8,6 @@ import '../styles/observatory.css';
 import { loadHomeData } from '../data/home';
 const home = await loadHomeData();
 ---
-<Base title="Horizon — Technology Intelligence & Research" description="独立技术观测站。每日扫描技术变化，从短暂的信号走向长期研究。">
+<Base title="Meridian Chart — 独立技术图谱与研究观测站" description="每日扫描技术变化，校准判断方向，将短暂信号沉淀为长期研究图谱。">
   <ObservatoryHome {home} />
 </Base>

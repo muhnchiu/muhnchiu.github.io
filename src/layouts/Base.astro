@@ -2,8 +2,10 @@
 import FieldExperience from '../components/FieldExperience.astro';
 import '../styles/field-system.css';
 import '../styles/observatory-motion.css';
-import '@fontsource/iansui/400.css';
-import '@fontsource/lxgw-wenkai-tc/400.css';
+import '@fontsource/fraunces/latin-600.css';
+import '@fontsource/fraunces/latin-800.css';
+import '@fontsource/noto-serif-sc/600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/geist/latin-400.css';
 import '@fontsource/geist/latin-500.css';
 import '@fontsource/geist/latin-600.css';
@@ -15,7 +17,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 const site = {
-  name: 'HORIZON',
+  name: 'MERIDIAN CHART',
   tagline: 'Technology Intelligence & Research',
   url: 'https://muhnchiu.github.io',
 };
@@ -30,8 +32,8 @@ interface Props {
 }
 
 const {
-  title = 'Horizon — Technology Intelligence & Research',
-  description = '扫描变化，理解技术，沉淀判断。',
+  title = 'Meridian Chart — 独立技术图谱与研究观测站',
+  description = '每日扫描技术变化，校准判断方向，将短暂信号沉淀为长期研究图谱。',
   canonical = new URL(Astro.url.pathname, site.url).href,
   ogImage,
   type = 'website',
@@ -40,7 +42,7 @@ const {
 ---
 
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -48,7 +50,7 @@ const {
     (() => {
       let preference = 'system';
       try {
-        const stored = localStorage.getItem('horizon-theme');
+        const stored = localStorage.getItem('mc-theme') || localStorage.getItem('horizon-theme');
         if (stored === 'light' || stored === 'dark') preference = stored;
       } catch { /* Storage may be unavailable; system remains the default. */ }
       const media = window.matchMedia('(prefers-color-scheme: dark)');

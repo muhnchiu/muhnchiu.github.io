@@ -2,11 +2,11 @@
   "name": "horizon",
   "type": "module",
   "version": "1.0.0",
-  "description": "Horizon — Technology Intelligence & Research",
+  "description": "Meridian Chart — Technology Intelligence & Research",
   "scripts": {
     "dev": "astro dev",
     "prebuild": "node scripts/verify-radar-policy-distribution.mjs && node scripts/verify-radar-contract.mjs && npm run test:contract && npm run test:phase3 && npm run test:registry",
-    "build": "astro build && node scripts/build-locales.mjs",
+    "build": "astro build",
     "test:contract": "node --test tests/radar-contract.test.mjs tests/radar-event-replay-contract.test.mjs tests/radar-observation-fixture.test.mjs tests/radar-event-identity-engine.test.mjs tests/radar-observation-identity-engine.test.mjs && node --test vendor/horizon-contracts/radar/v2/test/normalize.test.mjs vendor/horizon-contracts/radar/v2/2.1.0/test/*.test.mjs vendor/horizon-contracts/radar/v2/2.1.1/test/*.test.mjs vendor/horizon-contracts/radar/v2/2.1.2/test/*.test.mjs",
     "test:phase3": "node --test tests/radar-validator.test.mjs",
     "test:registry": "node --test tests/radar-registry.test.mjs tests/radar-registry-atomic.test.mjs tests/radar-registry-lock-identity.test.mjs tests/radar-registry-quarantine.test.mjs tests/radar-production-registry.test.mjs",

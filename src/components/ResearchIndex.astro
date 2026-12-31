@@ -73,9 +73,8 @@ const lastUpdate = all.length ? new Date(Math.max(...all.map(entry => entry.data
   import { researchPageHref } from '../lib/research-pagination.mjs';
   const legacyCategory = new URLSearchParams(location.search).get('category');
   if (legacyCategory) {
-    const localized = document.documentElement.lang === 'zh-Hans' ? '/zh-hans' : '';
     const names = [...document.querySelectorAll<HTMLElement>('.filter-cat')].map(link => link.dataset.category);
-    if (names.includes(legacyCategory)) location.replace(localized + researchPageHref(legacyCategory));
+    if (names.includes(legacyCategory)) location.replace(researchPageHref(legacyCategory));
   }
 </script>
 

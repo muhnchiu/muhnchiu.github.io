@@ -33,7 +33,7 @@ const coreDescriptions: Record<string, string> = {
   gh: '在命令行中处理 GitHub 工作流。',
   lazygit: '用轻量界面完成日常 Git 操作。',
   Obsidian: '连接笔记、研究与长期知识积累。',
-  Horizon: '整理技术情报与深度研究的公开界面。',
+  'Meridian Chart': '整理技术情报与深度研究的公开图谱界面。',
   Tailscale: '连接个人设备的私有网络。',
 };
 
@@ -42,7 +42,7 @@ const coreGroups = [
   { id: 'coding', name: '编程', label: 'CODING', names: ['VS Code Insiders', 'Git', 'gh', 'lazygit'] },
   { id: 'terminal', name: '终端', label: 'TERMINAL', names: ['Ghostty', 'Starship', 'fzf', 'zoxide'] },
   { id: 'environment', name: '环境管理', label: 'ENVIRONMENT', names: ['Homebrew', 'chezmoi', 'mise'] },
-  { id: 'knowledge', name: '知识', label: 'KNOWLEDGE', names: ['Obsidian', 'Horizon'] },
+  { id: 'knowledge', name: '知识', label: 'KNOWLEDGE', names: ['Obsidian', 'Meridian Chart'] },
   { id: 'network', name: '网络', label: 'NETWORK', names: ['Tailscale'] },
 ];
 const groupedCore = coreGroups.map((group) => ({
@@ -53,7 +53,7 @@ const groupedCore = coreGroups.map((group) => ({
     return tool;
   }),
 }));
-const primaryCore = new Set(['OpenClaw', 'Claude Code', 'VS Code Insiders', 'Ghostty', 'Obsidian', 'Horizon']);
+const primaryCore = new Set(['OpenClaw', 'Claude Code', 'VS Code Insiders', 'Ghostty', 'Obsidian', 'Meridian Chart']);
 if (new Set(coreGroups.flatMap((group) => group.names)).size !== stack.core.length
   || stack.core.length !== stack.summary.coreCount
   || stack.environment.length !== stack.summary.publicEnvironment
@@ -81,7 +81,7 @@ const pipeline = [
 ];
 ---
 
-<Base title="方略｜工具与工作环境 — Horizon" description="记录个人工作环境中的开发工具、AI Coding、终端与知识管理，以及通过 Homebrew、Brewfile 和 chezmoi 维护的可重建环境。">
+<Base title="方略｜工具与工作环境 — Meridian Chart" description="记录个人工作环境中的开发工具、AI Coding、终端与知识管理，以及通过 Homebrew、Brewfile 和 chezmoi 维护的可重建环境。">
   <StackFrame>
   <div class="stack-page collection-index container">
     <ColumnCover title="方略" eyebrow="STACK / 工具与方法" description="让工具进入实践，让工作环境可以持续维护与重建。" />
@@ -184,10 +184,7 @@ const pipeline = [
   const count = document.querySelector<HTMLElement>('#browser-count');
   const more = document.querySelector<HTMLButtonElement>('#show-all');
   const empty = document.querySelector<HTMLElement>('#browser-empty');
-  const traditional = document.documentElement.lang.toLowerCase() === 'zh-hant';
-  const labels = traditional
-    ? { show: '顯示', environment: '個環境項', core: '個核心工具', all: '顯示全部', collapse: '收起' }
-    : { show: '显示', environment: '个环境项', core: '个核心工具', all: '显示全部', collapse: '收起' };
+  const labels = { show: '显示', environment: '个环境项', core: '个核心工具', all: '显示全部', collapse: '收起' };
   let category = 'all';
   let expanded = false;
 

@@ -1,5 +1,4 @@
-.topics-field { --font-mono:'IBM Plex Mono',monospace; --topics-serif:'Fraunces','Noto Serif TC',serif; --font-display:var(--topics-serif); color:var(--text-primary); }
-html[lang='zh-Hans'] .topics-field { --topics-serif:'Fraunces','Noto Serif SC','Noto Serif TC',serif; }
+.topics-field { --font-mono:'IBM Plex Mono','Geist Mono',monospace; --topics-serif:'Fraunces','Noto Serif SC',Georgia,serif; --font-display:var(--topics-serif); color:var(--text-primary); }
 .topics-masthead { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-top:28px; padding-bottom:22px; border-bottom:1px solid var(--obs-line); }
 .topics-masthead > a { display:flex; align-items:center; gap:18px; color:var(--obs-gold); font:800 2rem 'Fraunces',serif; }
 .topics-masthead a span,.topics-masthead > span { color:var(--obs-muted); font:.72rem var(--font-mono); letter-spacing:.04em; }

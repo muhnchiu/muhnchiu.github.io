@@ -1,11 +1,10 @@
-.radar-field { --font-mono:'IBM Plex Mono',monospace; --radar-serif:'Fraunces','Noto Serif TC',serif; color:var(--text-primary); }
-html[lang='zh-Hans'] .radar-field { --radar-serif:'Fraunces','Noto Serif SC','Noto Serif TC',serif; }
+.radar-field { --font-mono:'IBM Plex Mono','Geist Mono',monospace; --radar-serif:'Fraunces','Noto Serif SC',Georgia,serif; color:var(--text-primary); }
 .radar-masthead { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-top:28px; padding-bottom:20px; }
 .radar-masthead > a { font:800 2rem 'Fraunces',serif; color:var(--obs-gold); display:flex; gap:18px; align-items:center; }
 .radar-masthead a span,.radar-masthead > span { font:.72rem var(--font-mono); color:var(--text-secondary); letter-spacing:.04em; }
 .radar-view-nav { display:flex; gap:8px; flex-wrap:wrap; padding-bottom:20px; border-bottom:1px solid var(--border-subtle); }
 .radar-view-nav a { padding:7px 16px; font-size:.85rem; border:1px solid transparent; }
-.radar-view-nav a[aria-current='page'] { background:var(--obs-gold); color:var(--obs-bg); font-weight:600; }
+.radar-view-nav a[aria-current='page'] { background:var(--obs-gold); color:var(--obs-on-accent); font-weight:600; }
 .radar-view-nav a:hover { border-color:var(--obs-gold); }
 .radar-field .radar-dashboard,.radar-field .category-page,.radar-field .radar-report { padding-top:40px; padding-bottom:72px; }
 .radar-field h1,.radar-field h2 { font-family:var(--radar-serif); font-weight:600; letter-spacing:.01em; line-height:1.5; }
@@ -18,7 +17,7 @@ html[lang='zh-Hans'] .radar-field { --radar-serif:'Fraunces','Noto Serif SC','No
 .radar-field .radar-card strong { color:var(--obs-gold); font-weight:400; }
 .radar-field .radar-grid { border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle); gap:0; }
 .radar-field .radar-card:hover { background:var(--obs-panel); transform:none; }
-.radar-field .highlight em,.radar-field .highlights em { background:transparent; border-radius:0; font:400 .8rem var(--font-sans); }
+.radar-field .highlight em,.radar-field .highlights em { border-radius:4px; padding:3px 9px; font:600 .78rem var(--font-sans); }
 .radar-field .highlight > span,.radar-field .highlights > a > span { color:var(--obs-gold); font-size:.9rem; }
 .radar-field .highlight strong,.radar-field .highlights strong,.radar-field .archive-list strong,.radar-field .reports strong { font-size:.95rem; line-height:1.65; }
 .radar-field .highlights small,.radar-field .archive-list time,.radar-field .archive-list span,.radar-field .active-line { font-size:.78rem; }
@@ -104,10 +103,10 @@ html body .radar-field .category-page .archive-list strong { font:600 1.05rem/1.
 @media(max-width:720px) { .category-latest { grid-template-columns:1fr; gap:24px; }html body .radar-field .category-page .category-latest .metrics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }html body .radar-field .category-page .verdict { padding:20px; }html body .radar-field .category-page .highlights a { grid-template-columns:24px minmax(0,1fr) 16px; gap:8px 12px; }html body .radar-field .category-page .highlights em { grid-column:2; grid-row:1; justify-self:start; }html body .radar-field .category-page .highlights a > div { grid-column:2; }.category-page .highlights i { grid-column:3; grid-row:1 / span 2; }html body .radar-field .category-page .archive-list a { grid-template-columns:minmax(0,1fr) 18px; gap:8px; padding:20px 0; }.category-page .archive-list time,.archive-copy { grid-column:1; }.category-page .archive-list a > span { grid-column:1; }.category-page .archive-list i { grid-column:2; grid-row:1 / span 3; } }
 html body .radar-field .category-page .section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; }
 @media(max-width:560px) { html body .radar-field .category-page .archive .section-heading { flex-direction:column; align-items:start; gap:10px; } }
-html body .radar-field .radar-report .prose .horizon-table-wrap { width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:24px 0; border:1px solid var(--obs-line); background:var(--obs-bg); }
-html body .radar-field .radar-report .prose .horizon-table-wrap > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; font-size:.86rem; line-height:1.75; overflow-wrap:break-word; word-break:normal; }
-html body .radar-field .radar-report .prose .horizon-table-wrap th { white-space:nowrap; min-width:100px; padding:10px 14px; background:var(--obs-panel); vertical-align:top; }
-html body .radar-field .radar-report .prose .horizon-table-wrap td { min-width:120px; max-width:300px; padding:10px 14px; vertical-align:top; white-space:normal; overflow-wrap:break-word; word-break:normal; }
+html body .radar-field .radar-report .prose .horizon-table-wrap { width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:24px 0; border:1px solid var(--obs-line); border-radius:8px; background:var(--obs-panel); }
+html body .radar-field .radar-report .prose .horizon-table-wrap > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; font-size:.875rem; line-height:1.68; overflow-wrap:break-word; word-break:normal; }
+html body .radar-field .radar-report .prose .horizon-table-wrap th { white-space:nowrap; min-width:100px; padding:11px 14px; background:var(--obs-subtle); border-bottom:1px solid var(--obs-line-strong); font-weight:600; vertical-align:top; }
+html body .radar-field .radar-report .prose .horizon-table-wrap td { min-width:120px; max-width:300px; padding:11px 14px; color:var(--obs-ink-2); vertical-align:top; white-space:normal; overflow-wrap:break-word; word-break:normal; }
 html body .radar-field .radar-report .prose .horizon-table-wrap td code { white-space:normal; overflow-wrap:break-word; word-break:normal; }
 html body .radar-field .radar-report .prose .horizon-table-wrap td a { overflow-wrap:anywhere; }
 html body .radar-field .radar-report .report-pager { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:48px; padding-top:28px; border-top:1px solid var(--obs-line); }

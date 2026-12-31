@@ -2,8 +2,7 @@
 .field-icon { width:18px; height:18px; flex-shrink:0; color:var(--obs-gold,var(--accent-text)); }
 .site-header .nav-link,.mobile-navigation nav a { display:flex; align-items:center; gap:7px; }
 :is(.research-masthead,.topics-masthead,.stack-masthead,.about-masthead,.search-masthead) { padding-top:28px; padding-bottom:22px; }
-:is(.research-field,.topics-field,.stack-field,.about-field,.radar-field,.search-field-frame) { --field-serif:'Fraunces','Noto Serif TC',serif; }
-html[lang='zh-Hans'] :is(.research-field,.topics-field,.stack-field,.about-field,.radar-field,.search-field-frame) { --field-serif:'Fraunces','Noto Serif SC','Noto Serif TC',serif; }
+:is(.research-field,.topics-field,.stack-field,.about-field,.radar-field,.search-field-frame) { --field-serif:'Fraunces','Noto Serif SC',Georgia,serif; }
 html .radar-field { --font-display:var(--field-serif); }
 .reading-progress { position:fixed; top:0; left:0; width:100%; height:3px; z-index:200; pointer-events:none; }.reading-progress[hidden] { display:none; }.reading-progress span { display:block; width:100%; height:100%; background:var(--obs-gold); transform:scaleX(0); transform-origin:left; }
 html body :is(.toc-item,.report-contents a).is-current { color:var(--obs-gold); font-weight:600; }
@@ -28,7 +27,7 @@ html body :is(.radar-field,.research-field,.topics-field,.stack-field,.about-fie
 html body :is(.eyebrow,.section-label,.section-index,.small-label,.edition,.art-label,.focus-label,.emblem-label) { font-family:var(--font-sans); letter-spacing:.035em; }
 html body :is(.research-card,.topic-card,.content-row,.result-row,.suggestions a,.explore-primary a,.radar-card):hover { background:var(--obs-hover); }
 html body .radar-view-nav { padding:20px 0; margin:0; }
-html body .observation-art { background:var(--obs-panel); background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,color-mix(in srgb,var(--obs-text) 2%,transparent) 4px); }
+html body .observation-art { background:var(--obs-panel); background-image:none; }
 @media(max-width:720px) { html body :is(.radar-field,.research-field,.topics-field,.stack-field,.about-field,.search-field-frame) :is(.radar-dashboard,.category-page,.radar-report,.research-index,.research-detail,.topics-index,.topic-detail,.stack-page,.about-page,.search-page) { padding-top:28px; } }
 /* Keep collection covers on the same paper with the same ink. */
 html body :is(.stack-field,.about-field,.topics-field,.research-field) .collection-index > header { background:transparent; }
