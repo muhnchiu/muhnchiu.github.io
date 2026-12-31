@@ -47,14 +47,15 @@ const spacedName = /^[A-Za-z0-9]/.test(radar.name) ? ` ${radar.name} ` : radar.n
   <RadarFrame>
     <section class="category-page channel-page collection-index container">
       <ColumnCover title={radar.label} eyebrow="雷达视角" description={radar.description} instrument="radar" />
-      <RadarViewNav active={radar.id} counts={channelTotals} total={totalAllSignals} />
 
       <section class="channel-metrics field-metrics" aria-label="视角统计">
         <div><b>{String(signals.length).padStart(2, '0')}</b><span>累计信号</span></div>
         <div><b>{String(highCount).padStart(2, '0')}</b><span>重点信号</span></div>
         <div><b>{String(actionCount).padStart(2, '0')}</b><span>需处理与试用</span></div>
-        <div><b>{latest ? latest.dateDisplay : '—'}</b><span>最新收录</span></div>
+        <div><b>{latest ? latest.dateDisplay : '—'}</b><span>最近更新</span></div>
       </section>
+
+      <RadarViewNav active={radar.id} counts={channelTotals} total={totalAllSignals} />
 
       <section class="category-section">
         <div class="collection-section-heading">

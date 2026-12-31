@@ -18,6 +18,8 @@ for (const d of dispatches) {
   for (const r of radarCatalog) channelTotals[r.id] += d.data.channelCounts[r.id];
 }
 const totalSignals = Object.values(channelTotals).reduce((a, b) => a + b, 0);
+const totalHigh = dispatches.reduce((sum, d) => sum + d.data.highSignalCount, 0);
+const totalActionable = dispatches.reduce((sum, d) => sum + d.data.actionableCount, 0);
 
 const sortedHighlights = latest
   ? latest.data.highlights.slice().sort((a, b) => signalPriority[a.signal] - signalPriority[b.signal])
@@ -46,6 +48,12 @@ const activityMax = Math.max(...sevenDayActivity.map((d) => d.count), 1);
   <RadarFrame>
     <section class="radar-dashboard collection-index container">
       <ColumnCover title="雷达" eyebrow="每日晨报" description="四路采集、跨日去重、一手精抓，每日合成为一份高密度技术晨报。" instrument="radar" />
+      <div class="radar-metrics field-metrics" aria-label="雷达统计">
+        <div><b>{String(totalSignals).padStart(2, '0')}</b><span>累计信号</span></div>
+        <div><b>{String(totalHigh).padStart(2, '0')}</b><span>重点信号</span></div>
+        <div><b>{String(totalActionable).padStart(2, '0')}</b><span>需处理与试用</span></div>
+        <div><b>{latest ? displayRadarDate(latest.data.date) : '—'}</b><span>最近更新</span></div>
+      </div>
       <RadarViewNav active="" counts={channelTotals} total={totalSignals} />
 
       <div class="dispatch-broadsheet">

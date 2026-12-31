@@ -698,10 +698,6 @@
 .pager-link strong { font: 600 0.98rem/1.5 var(--radar-serif); }
 
 /* Channel slice view (/radar/<channel>/) */
-.channel-metrics {
-  margin-top: 0;
-  border-top: 0;
-}
 .category-section { padding-top: 32px; }
 .channel-signal-list {
   border-top: 1px solid var(--obs-line-strong);

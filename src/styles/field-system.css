@@ -111,7 +111,7 @@ html body :is(.radar-view-nav a[aria-current='page'], .research-field .filter-ca
   opacity: 0.85;
 }
 html body :is(.research-card,.content-row,.result-row,.suggestions a,.explore-primary a,.radar-card):hover { background:var(--obs-hover); }
-html body .radar-view-nav { padding:20px 0; margin:0; }
+html body .radar-view-nav { padding:18px 0; margin:0; }
 html body .observation-art { background:var(--obs-panel); background-image:none; }
 @media(max-width:720px) { html body :is(.radar-field,.research-field,.stack-field,.about-field,.search-field-frame) :is(.radar-dashboard,.category-page,.radar-report,.research-index,.research-detail,.stack-page,.about-page,.search-page) { padding-top:20px; } }
 /* Keep collection covers on the same paper with the same ink. */
