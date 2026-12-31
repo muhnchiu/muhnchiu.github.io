@@ -16,7 +16,7 @@ const dateLabel = (date: Date) => date.toISOString().slice(5, 10).replace('-', '
 
 <section class="context-navigation" aria-labelledby="context-heading">
   <header class="context-heading">
-    <p class="eyebrow">{isResearch ? 'CONTEXT / RELATED SIGNALS' : 'FOLLOW THE SIGNAL'}</p>
+    <p class="eyebrow">{isResearch ? '关联脉络' : '延伸追踪'}</p>
     <h2 id="context-heading">{isResearch ? '延伸阅读' : '继续追踪'}</h2>
   </header>
 
@@ -51,7 +51,7 @@ const dateLabel = (date: Date) => date.toISOString().slice(5, 10).replace('-', '
     {research.length ? (
       <div class="relation-list">
         {research.slice(0, 3).map((item) => <a class="relation" href={item.href}>
-          <span class="meta"><time datetime={item.date.toISOString().slice(0, 10)}>{dateLabel(item.date)}</time><span>RESEARCH</span></span>
+          <span class="meta"><time datetime={item.date.toISOString().slice(0, 10)}>{dateLabel(item.date)}</time><span>深度研究</span></span>
           <strong>{item.title}</strong>
           <small class="summary">{item.summary}</small>
           <small class="reason">共同关注：{item.sharedTopics.map(getTopicLabel).join(' / ')}</small>

@@ -45,7 +45,7 @@ const activityMax = Math.max(...sevenDayActivity.map((d) => d.count), 1);
 <Base title="雷达｜每日晨报 — Meridian Chart" description="五路采集、跨日去重、一手精抓后的每日技术情报晨报。">
   <RadarFrame>
     <section class="radar-dashboard collection-index container">
-      <ColumnCover title="雷达" eyebrow="RADAR / 每日晨报" description="五路采集、跨日去重、一手精抓，每日合成为一份高密度技术晨报。" />
+      <ColumnCover title="雷达" eyebrow="每日晨报" description="五路采集、跨日去重、一手精抓，每日合成为一份高密度技术晨报。" instrument="radar" />
       <RadarViewNav active="" counts={channelTotals} total={totalSignals} />
 
       <div class="dispatch-broadsheet">
@@ -53,7 +53,7 @@ const activityMax = Math.max(...sevenDayActivity.map((d) => d.count), 1);
           {latest && latestKey ? (
             <section class="dispatch-hero-card" aria-label="最新晨报">
               <div class="dispatch-hero-meta">
-                <span class="section-label">LATEST DISPATCH · {displayRadarDate(latest.data.date)}</span>
+                <span class="section-label">最新晨报 · {displayRadarDate(latest.data.date)}</span>
                 {latest.data.sourceHealth && (
                   <span class="health-pill">源健康 {latest.data.sourceHealth.ok}/{latest.data.sourceHealth.total}</span>
                 )}
@@ -64,21 +64,21 @@ const activityMax = Math.max(...sevenDayActivity.map((d) => d.count), 1);
                 <div class="hero-counts">
                   <span><b>{latest.data.signalCount}</b>核心信号</span>
                   <span><b>{latest.data.highSignalCount}</b>重点</span>
-                  <span><b>{latest.data.actionableCount}</b>需处理 / 试用</span>
+                  <span><b>{latest.data.actionableCount}</b>需处理与试用</span>
                 </div>
                 <a class="dispatch-hero-cta" href={`/radar/${latestKey}/`}>阅读今日完整晨报 →</a>
               </div>
             </section>
           ) : (
             <section class="dispatch-hero-card">
-              <p class="empty">暂无已发布晨报，首期 Daily Dispatch 将于次日 08:05 生成。</p>
+              <p class="empty">暂无已发布晨报，首期每日晨报将于次日 08:05 生成。</p>
             </section>
           )}
 
           {sortedHighlights.length > 0 && latestKey && (
             <section class="matrix-section" aria-label="本期核心信号">
               <div class="collection-section-heading">
-                <div><p class="section-label">TODAY HIGHLIGHTS</p><h2>本期核心信号</h2></div>
+                <div><p class="section-label">今日精选</p><h2>本期核心信号</h2></div>
                 <a href={`/radar/${latestKey}/`}>完整详析 ↗</a>
               </div>
               <div class="dispatch-matrix">
@@ -106,7 +106,7 @@ const activityMax = Math.max(...sevenDayActivity.map((d) => d.count), 1);
           {latestChannelBars.length > 0 && (
             <section class="aside-card">
               <div class="aside-head">
-                <p class="section-label">CHANNEL MIX</p>
+                <p class="section-label">结构概览</p>
                 <h2>本期视角分布</h2>
               </div>
               <div class="channel-bars">
@@ -123,7 +123,7 @@ const activityMax = Math.max(...sevenDayActivity.map((d) => d.count), 1);
 
           <section class="aside-card">
             <div class="aside-head">
-              <p class="section-label">DISPATCH ARCHIVE</p>
+              <p class="section-label">历史归档</p>
               <h2>往期晨报</h2>
             </div>
             <div class="reports">
@@ -140,7 +140,7 @@ const activityMax = Math.max(...sevenDayActivity.map((d) => d.count), 1);
           {sevenDayActivity.length > 0 && (
             <section class="aside-card">
               <div class="aside-head">
-                <p class="section-label">7 DAY ACTIVITY</p>
+                <p class="section-label">近期趋势</p>
                 <h2>近七日信号</h2>
               </div>
               <div class="activity" data-motion-once>

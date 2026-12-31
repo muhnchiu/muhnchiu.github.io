@@ -11,10 +11,10 @@ type ResearchEntry = CollectionEntry<'research'>;
 type RadarChannel = RadarEntry['data']['channels'][number];
 
 export const topicGroups: Array<{ id: TopicGroup; name: string; eyebrow: string }> = [
-  { id: 'models', name: '模型与推理', eyebrow: '01 / MODELS & INFERENCE' },
-  { id: 'systems', name: '智能体与编码', eyebrow: '02 / AGENTS & CODING' },
-  { id: 'tools', name: '工程与生态', eyebrow: '03 / ENGINEERING & ECONOMICS' },
-  { id: 'security', name: '安全与边界', eyebrow: '04 / SECURITY & BOUNDARY' },
+  { id: 'models', name: '模型与推理', eyebrow: '主域 01' },
+  { id: 'systems', name: '智能体与编码', eyebrow: '主域 02' },
+  { id: 'tools', name: '工程与生态', eyebrow: '主域 03' },
+  { id: 'security', name: '安全与边界', eyebrow: '主域 04' },
 ];
 
 const registryBySlug = new Map(topicRegistry.map((topic) => [topic.slug, topic]));

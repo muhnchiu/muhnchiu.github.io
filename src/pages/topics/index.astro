@@ -11,7 +11,7 @@ const displayDate = (date?: Date) => date ? date.toISOString().slice(0, 10) : '�
 <Base title="议题｜核心议题 — Meridian Chart" description="沿着 4 大主域与 8 个核心议题，持续追踪那些正在改变技术与工作的长期变量。">
   <TopicsFrame>
   <section class="topics-index collection-index container">
-    <ColumnCover title="议题" eyebrow="TOPICS / 核心议题" description="按 4 大主域与 8 个核心议题，追踪技术变化之间的联系。" />
+    <ColumnCover title="议题" eyebrow="核心议题" description="按 4 大主域与 8 个核心议题，追踪技术变化之间的联系。" instrument="topics" />
 
     <nav class="topics-nav" aria-label="议题分类">{topicGroups.map(group => <a href={`#group-${group.id}`}>{group.name}<span>{topics.filter(topic => topic.group === group.id).length}</span></a>)}</nav>
     <div class="topic-groups">
@@ -19,7 +19,7 @@ const displayDate = (date?: Date) => date ? date.toISOString().slice(0, 10) : '�
         <section class="topic-group" aria-labelledby={`group-${group.id}`}>
           <div class="collection-section-heading">
             <div><p class="section-label">{group.eyebrow}</p><h2 id={`group-${group.id}`}>{group.name}</h2></div>
-            <span>{String(topics.filter((topic) => topic.group === group.id).length).padStart(2, '0')} / TOPICS</span>
+            <span>{String(topics.filter((topic) => topic.group === group.id).length).padStart(2, '0')} 个议题</span>
           </div>
           <div class="topic-grid">
             {topics.filter((topic) => topic.group === group.id).map((topic, index) => (
@@ -28,7 +28,7 @@ const displayDate = (date?: Date) => date ? date.toISOString().slice(0, 10) : '�
                 <div class="topic-entry-copy"><div class="topic-card-heading"><h3>{topic.name}</h3><span class="arrow" aria-hidden="true">↗</span></div>
                 <p class="topic-description">{topic.description}</p></div>
                 <div class="topic-stats">
-                  <span><b>{topic.radarCount}</b> 期雷达</span>
+                  <span><b>{topic.radarCount}</b> 期晨报</span>
                   <span><b>{topic.researchCount}</b> 篇研究</span>
                   <span>最近更新 <time>{displayDate(topic.latestActivity)}</time></span>
                 </div>

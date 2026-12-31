@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import RadarFrame from './RadarFrame.astro';
 import RadarViewNav from './RadarViewNav.astro';
+import ColumnCover from './ColumnCover.astro';
 import { displayRadarDate, formatRadarDate, radarCatalog } from '../data/radar';
 import { getTopicLabel } from '../data/topics';
 
@@ -39,28 +40,25 @@ const signals = dispatches.flatMap((entry) => {
 const highCount = signals.filter((s) => s.signal === 'critical' || s.signal === 'high').length;
 const actionCount = signals.filter((s) => s.action === 'action' || s.action === 'test').length;
 const latest = signals.at(0);
+const spacedName = /^[A-Za-z0-9]/.test(radar.name) ? ` ${radar.name} ` : radar.name;
 ---
 
 <Base title={`${radar.label} — Meridian Chart`} description={radar.description}>
   <RadarFrame>
-    <section class="category-page channel-page container">
-      <header class="category-hero">
-        <p class="eyebrow">{radar.id.toUpperCase()} VIEW / SIGNAL STREAM</p>
-        <h1>{radar.label}</h1>
-        <p class="channel-desc">{radar.description}</p>
-        <div class="active-line"><span></span>{latest ? `LATEST SIGNAL ${latest.dateDisplay} · 源自 Daily Dispatch 切片` : 'WAITING FOR DISPATCH SIGNALS'}</div>
-      </header>
+    <section class="category-page channel-page collection-index container">
+      <ColumnCover title={radar.label} eyebrow="雷达视角" description={radar.description} instrument="radar" />
       <RadarViewNav active={radar.id} counts={channelTotals} total={totalAllSignals} />
 
-      <section class="channel-metrics" aria-label="视角统计">
+      <section class="channel-metrics field-metrics" aria-label="视角统计">
         <div><b>{String(signals.length).padStart(2, '0')}</b><span>累计信号</span></div>
         <div><b>{String(highCount).padStart(2, '0')}</b><span>重点信号</span></div>
-        <div><b>{String(actionCount).padStart(2, '0')}</b><span>需处理 / 试用</span></div>
+        <div><b>{String(actionCount).padStart(2, '0')}</b><span>需处理与试用</span></div>
+        <div><b>{latest ? latest.dateDisplay : '—'}</b><span>最新收录</span></div>
       </section>
 
       <section class="category-section">
         <div class="collection-section-heading">
-          <div><p class="section-label">CURATED SIGNALS</p><h2>按时间回看{radar.name}信号</h2></div>
+          <div><p class="section-label">精选信号流</p><h2>按时间回看{spacedName}信号</h2></div>
           <span>{signals.length} 条</span>
         </div>
         {signals.length ? (

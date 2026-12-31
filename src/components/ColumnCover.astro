@@ -1,20 +1,25 @@
 ---
 import ColumnInstrument from './ColumnInstrument.astro';
 import RadarInstrument from './RadarInstrument.astro';
-interface Props { title: string; eyebrow: string; description: string; }
-const { title, eyebrow, description } = Astro.props;
-const instruments: Record<string, string> = { '雷达': 'radar', '研究': 'research', '议题': 'topics', '工具': 'stack', '关于': 'about' };
-const instrument = instruments[title];
+interface Props {
+  title: string;
+  eyebrow: string;
+  description: string;
+  instrument?: 'radar' | 'research' | 'topics' | 'stack' | 'about' | 'search';
+}
+const { title, eyebrow, description, instrument } = Astro.props;
+const instruments: Record<string, string> = { '雷达': 'radar', '研究': 'research', '议题': 'topics', '工具': 'stack', '关于': 'about', '搜索': 'search' };
+const resolvedInstrument = instrument ?? instruments[title];
 ---
-<header class:list={['column-cover', { 'has-instrument': Boolean(instrument) }]}>
+<header class:list={['column-cover', { 'has-instrument': Boolean(resolvedInstrument) }]}>
   <div class="column-cover-copy">
     <p class="column-kicker">{eyebrow}</p>
     <h1>{title}</h1>
     <p class="column-description">{description}</p>
   </div>
-  {instrument && (
+  {resolvedInstrument && (
     <div class="column-cover-visual">
-      {instrument === 'radar' ? <RadarInstrument /> : <ColumnInstrument kind={instrument} />}
+      {resolvedInstrument === 'radar' ? <RadarInstrument /> : <ColumnInstrument kind={resolvedInstrument} />}
     </div>
   )}
 </header>
@@ -30,7 +35,7 @@ const instrument = instruments[title];
   background: transparent;
 }
 .column-cover-copy { min-width: 0; }
-.column-kicker { color: var(--obs-gold); font: 500 0.74rem/1.4 var(--font-mono); letter-spacing: 0.05em; }
+.column-kicker { color: var(--obs-gold); font: 600 0.76rem/1.4 var(--font-sans); letter-spacing: 0.04em; }
 .column-cover h1 { margin: 8px 0 0; color: var(--obs-text); font: 600 clamp(1.95rem, 3.4vw, 2.75rem)/1.25 var(--field-serif); letter-spacing: 0.01em; }
 .column-description { max-width: 640px; margin: 10px 0 0; color: var(--obs-muted); font: 0.94rem/1.7 var(--font-sans); }
 .column-cover-visual { width: 140px; flex-shrink: 0; }

@@ -105,9 +105,9 @@
   /* Layout */
   --max-width: 1280px;
   --header-height: 64px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
 
   /* Transitions */
   --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -308,10 +308,9 @@ a:hover {
   margin-bottom: 20px;
 }
 .collection-section-heading .section-label {
-  font-family: var(--font-mono);
-  font-size: .65rem;
-  letter-spacing: .09em;
-  color: var(--accent-tech);
+  font: 600 0.76rem/1.4 var(--font-sans);
+  letter-spacing: 0.04em;
+  color: var(--obs-gold);
 }
 .collection-section-heading h2 {
   margin-top: 5px;

@@ -126,9 +126,9 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
   const figures = [...document.querySelectorAll<HTMLElement>('.horizon-mermaid')];
   if (figures.length > 0) {
     const labels = {
-      diagramHint: 'DIAGRAM · 可左右滑动',
+      diagramHint: '架构图 · 可左右滑动',
       zoomOpen: '放大查看 ⤢',
-      lightboxTitle: 'MERIDIAN CHART · 架构图高清视图',
+      lightboxTitle: 'Meridian Chart · 架构图高清视图',
       fit: '适配',
       close: '关闭 ✕',
       zoomOutLabel: '缩小',
@@ -363,7 +363,7 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
 </script>
 
 <style>
-.research-detail { max-width: 1200px; padding-top: 64px; padding-bottom: 96px; }
+.research-detail { max-width: 1120px; padding-top: 64px; padding-bottom: 96px; }
 .breadcrumb { font-size: .82rem; color: var(--text-tertiary); margin-bottom: 16px; }
 .breadcrumb a { color: var(--text-secondary); }
 .breadcrumb a:hover { color: var(--accent-text); }

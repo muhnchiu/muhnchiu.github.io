@@ -15,7 +15,7 @@ const activePath = Astro.url.pathname.replace(/\/$/, '');
     <a href="/" class="logo" aria-label="Meridian Chart 首页">
       <span class="mc-monogram">MC<span class="mc-dot">.</span></span>
       <span class="logo-text">MERIDIAN CHART</span>
-      <span class="logo-live"><span class="logo-dot"></span>LIVE</span>
+      <span class="logo-live"><span class="logo-dot"></span>实时</span>
     </a>
     <nav class="nav" aria-label="主导航">
       {navItems.map(item => (
@@ -181,9 +181,8 @@ const activePath = Astro.url.pathname.replace(/\/$/, '');
   padding: 2px 8px;
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font: 500 0.7rem/1 var(--font-sans);
+  letter-spacing: 0.04em;
   color: var(--text-tertiary);
 }
 

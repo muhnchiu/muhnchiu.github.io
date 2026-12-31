@@ -1,7 +1,7 @@
 ---
 import { getDomainsForTopics, getTopicLabel } from '../data/topics';
 const { home } = Astro.props;
-const actions = { action: '需处理', test: '试用', watch: '观察', read: '阅读', explore: '探索', ignore: '略过' };
+const actions = { action: '需处理', test: '建议试用', watch: '观察', read: '阅读', explore: '探索', ignore: '略过' };
 const dateLabel = (date: Date) => date.toISOString().slice(0, 10).replaceAll('-', '.');
 const featured = home.featuredResearch;
 const totalSignals = home.radarCards.reduce((sum, r) => sum + (r.signalCount ?? 0), 0);
@@ -10,16 +10,16 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
 ---
 <div class="observatory-home">
   <section class="observatory-cover container">
-    <div class="edition"><span>独立技术图谱与研究观测站 / EST. 2026</span><span>DAILY EDITION · {home.latestRadarDate ?? '等待更新'}</span></div>
+    <div class="edition"><span>独立技术图谱与研究观测站 · 始于 2026</span><span>每日晨报 · {home.latestRadarDate ?? '等待更新'}</span></div>
     <div class="cover-grid">
       <div class="cover-copy">
-        <p class="small-label">MERIDIAN CHART / 子午图谱</p>
+        <p class="small-label">子午图谱</p>
         <h1>看见变化，<br />校准方向。</h1>
         <p class="cover-description">每日扫描五类技术信号，<br />把瞬时动态沉淀为可核验的图谱、架构与长期判断。</p>
         <div class="cover-actions"><a class="primary-link" href="#brief">阅读今日精选 <span aria-hidden="true">↗</span></a><a class="text-link" href="#research">进入研究档案 →</a></div>
       </div>
       <figure data-motion-instrument class="observation-art" aria-label="子午线坐标观测图">
-        <div class="art-label"><span>FIG. 01 — MERIDIAN COORDINATE</span><span>{home.hero.activeRadarCount} RADARS</span></div>
+        <div class="art-label"><span>图 01 · 子午坐标观测</span><span>{home.hero.activeRadarCount} 路雷达</span></div>
         <svg viewBox="0 0 480 280" role="img" aria-label="高对比几何子午线网格与信号点">
           <g stroke="var(--obs-line)" stroke-width="1" fill="none">
             <line x1="32" y1="40" x2="448" y2="40" />
@@ -38,20 +38,20 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
           <polyline class="diagram-trace" points="48,184 108,162 164,174 220,126 240,140 296,102 356,118 424,78" fill="none" stroke="var(--obs-gold)" stroke-width="2.5" stroke-linejoin="round" />
           <circle cx="240" cy="140" r="5" fill="var(--obs-gold)" />
           <circle class="signal-point" cx="424" cy="78" r="5" fill="var(--status-live)" />
-          <g fill="var(--obs-muted)" font-family="IBM Plex Mono, monospace" font-size="11">
-            <text x="32" y="20">0°N</text>
-            <text x="210" y="20" fill="var(--obs-gold)">MC / 08:05</text>
-            <text x="408" y="20">SIGNAL</text>
-            <text x="32" y="272">TODAY: {totalSignals} SIGNALS · {totalHigh} HIGH · {totalAction} ACTION</text>
+          <g fill="var(--obs-muted)" font-family="Geist, PingFang SC, sans-serif" font-size="11">
+            <text x="32" y="20">基准线</text>
+            <text x="206" y="20" fill="var(--obs-gold)">每日 08:05</text>
+            <text x="424" y="20">信号</text>
+            <text x="32" y="272">本期 {totalSignals} 条信号 · {totalHigh} 条重点 · {totalAction} 条需处理</text>
           </g>
         </svg>
-        <figcaption><span class="live-mark"></span>每日晨报已更新 · 覆盖 {home.hero.activeRadarCount} 视角<span>SIGNAL → KNOWLEDGE</span></figcaption>
+        <figcaption><span class="live-mark"></span>每日晨报已更新 · 覆盖 {home.hero.activeRadarCount} 视角<span>信号 → 知识</span></figcaption>
       </figure>
     </div>
     <nav class="radar-strip" aria-label="五类雷达">{home.radarCards.map((radar, i) => <a href={`/radar/${radar.id}/`}><span class="radar-index">0{i + 1}</span><strong>{radar.name}</strong><span class="radar-total">{radar.signalCount ?? '—'} <small>信号</small></span><span aria-hidden="true">↗</span></a>)}</nav>
   </section>
   <section id="brief" class="field-section container">
-    <header class="field-heading"><div><span class="small-label">01 / DAILY SIGNALS</span><h2>今日值得看</h2></div><a href="/radar/">全部晨报 ↗</a></header>
+    <header class="field-heading"><div><span class="small-label">01 · 每日信号</span><h2>今日值得看</h2></div><a href="/radar/">全部晨报 ↗</a></header>
     {home.hero.latestTitle && (
       <a class="dispatch-banner" href={home.hero.latestHref}>
         <span class="dispatch-banner-tag">最新晨报 · {home.hero.latestRadarDate}</span>
@@ -62,13 +62,13 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
     <div class="field-signals">{home.briefs.length ? home.briefs.map((brief, i) => <a class="field-signal" href={brief.href}><span class="signal-index">0{i + 1}</span><div><span class:list={['signal-action',brief.action]}>{actions[brief.action]}</span><h3>{brief.title}</h3><p>{brief.summary || `${brief.topic ? getTopicLabel(brief.topic) : brief.radarName} · ${brief.sourceName ?? brief.radarName}`}</p><small>{brief.radarName} · {brief.sourceName ?? ''}</small></div><span class="signal-arrow" aria-hidden="true">↗</span></a>) : <p>今日暂无公开信号。</p>}</div>
   </section>
   <section id="research" class="field-section container">
-    <header class="field-heading"><div><span class="small-label">02 / RESEARCH FILES</span><h2>把信号读深一点</h2></div><a href="/research/">研究档案 ↗</a></header>
-    {featured && <a class="research-lead" href={`/research/${featured.data.slug}/`}><div class="research-spine"><span>FIELD REPORT</span><b>MC<span class="mc-dot">.</span></b><span>{dateLabel(featured.data.updated)}</span></div><div class="research-lead-copy"><p class="small-label">最新研究 / {getDomainsForTopics(featured.data.topics).slice(0,2).join(' · ') || featured.data.category.slice(0,2).join(' · ')}</p><h3>{featured.data.title}</h3><p class="research-summary">{featured.data.subtitle}</p><span class="research-read">阅读全文 <span aria-hidden="true">→</span></span></div></a>}
-    {home.recentResearch.length > 0 && <div class="research-notes">{home.recentResearch.slice(0,3).map((entry,i) => <a href={`/research/${entry.data.slug}/`}><span class="small-label">FILE / 0{i+2} · {dateLabel(entry.data.updated)}</span><h3>{entry.data.title}</h3><span class="note-link">阅读研究 ↗</span></a>)}</div>}
+    <header class="field-heading"><div><span class="small-label">02 · 深度研究</span><h2>把信号读深一点</h2></div><a href="/research/">研究档案 ↗</a></header>
+    {featured && <a class="research-lead" href={`/research/${featured.data.slug}/`}><div class="research-spine"><span>深度报告</span><b>MC<span class="mc-dot">.</span></b><span>{dateLabel(featured.data.updated)}</span></div><div class="research-lead-copy"><p class="small-label">最新研究 · {getDomainsForTopics(featured.data.topics).slice(0,2).join(' · ') || featured.data.category.slice(0,2).join(' · ')}</p><h3>{featured.data.title}</h3><p class="research-summary">{featured.data.subtitle}</p><span class="research-read">阅读全文 <span aria-hidden="true">→</span></span></div></a>}
+    {home.recentResearch.length > 0 && <div class="research-notes">{home.recentResearch.slice(0,3).map((entry,i) => <a href={`/research/${entry.data.slug}/`}><span class="small-label">研究档案 · 0{i+2} · {dateLabel(entry.data.updated)}</span><h3>{entry.data.title}</h3><span class="note-link">阅读研究 ↗</span></a>)}</div>}
   </section>
   <section class="field-section container">
-    <header class="field-heading"><div><span class="small-label">03 / LONG-TERM THREADS</span><h2>持续追踪的议题</h2></div><a href="/topics/">全部议题 ↗</a></header>
-    <div class="thread-list">{home.topics.map((topic,i) => <a href={`/topics/${topic.slug}/`}><span class="thread-number">0{i+1}</span><h3>{topic.name}</h3><span>{topic.researchCount} 篇研究 / {topic.radarCount} 期日报</span><span aria-hidden="true">↗</span></a>)}</div>
+    <header class="field-heading"><div><span class="small-label">03 · 长期议题</span><h2>持续追踪的议题</h2></div><a href="/topics/">全部议题 ↗</a></header>
+    <div class="thread-list">{home.topics.map((topic,i) => <a href={`/topics/${topic.slug}/`}><span class="thread-number">0{i+1}</span><h3>{topic.name}</h3><span>{topic.researchCount} 篇研究 · {topic.radarCount} 期晨报</span><span aria-hidden="true">↗</span></a>)}</div>
   </section>
-  <section class="field-end container"><p>工具会变，<br/><span>判断留下。</span></p><a href="/stack/">看看我的工具栈 ↗</a><span class="small-label">SCAN. CHART. BUILD.</span></section>
+  <section class="field-end container"><p>工具会变，<br/><span>判断留下。</span></p><a href="/stack/">看看我的工具栈 ↗</a><span class="small-label">扫描 · 校准 · 沉淀</span></section>
 </div>

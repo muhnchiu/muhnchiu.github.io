@@ -40,7 +40,7 @@ const health = entry.data.sourceHealth;
           <span aria-hidden="true">/</span>
           <span>{displayRadarDate(entry.data.date)}</span>
         </p>
-        <p class="eyebrow">MERIDIAN DISPATCH · {displayRadarDate(entry.data.date)}</p>
+        <p class="eyebrow">每日晨报 · {displayRadarDate(entry.data.date)}</p>
         <h1>{entry.data.title}</h1>
         <p class="dispatch-verdict">{entry.data.verdict}</p>
         {canonicalTopics.length > 0 && (
@@ -48,16 +48,16 @@ const health = entry.data.sourceHealth;
             {canonicalTopics.slice(0, 4).map((slug) => <a href={`/topics/${slug}/`}>{getTopicLabel(slug)}</a>)}
           </nav>
         )}
-        <dl class="metrics dispatch-metrics">
+        <dl class="metrics dispatch-metrics field-metrics">
           <div><dt>核心信号</dt><dd>{entry.data.signalCount}</dd></div>
-          <div><dt>重点</dt><dd>{entry.data.highSignalCount}</dd></div>
-          <div><dt>需处理 / 试用</dt><dd>{entry.data.actionableCount}</dd></div>
+          <div><dt>重点信号</dt><dd>{entry.data.highSignalCount}</dd></div>
+          <div><dt>需处理与试用</dt><dd>{entry.data.actionableCount}</dd></div>
           <div><dt>覆盖视角</dt><dd>{entry.data.channels.length}</dd></div>
         </dl>
       </header>
 
       <section class="dispatch-index" aria-label="本期信号速览">
-        <p class="section-label">SIGNAL INDEX · 点击跳转正文</p>
+        <p class="section-label">信号速览 · 点击跳转正文</p>
         <ol class="dispatch-index-list">
           {entry.data.highlights.map((item, idx) => (
             <li class="dispatch-index-row">
@@ -85,7 +85,7 @@ const health = entry.data.sourceHealth;
 
       {health && (
         <footer class="source-health-bar" aria-label="数据源状态">
-          <span>SOURCE HEALTH · {health.ok}/{health.total} 正常</span>
+          <span>数据源状态 · {health.ok}/{health.total} 正常</span>
           {health.failed.length > 0 && (
             <span class="source-health-note">异常/跳过：{health.failed.join(' · ')}</span>
           )}

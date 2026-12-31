@@ -23,14 +23,14 @@ const groupName = topicGroups.find((group) => group.id === topic.group)?.name;
   <article class="topic-detail container">
     <header class="topic-hero">
       <a class="back-link" href="/topics/">← 核心议题</a>
-      <p class="eyebrow">{topic.canonical ? `TOPIC FILE / ${groupName}${topic.status === 'watch' ? ' · 观察议题' : ''}` : 'HISTORICAL TOPIC / ARCHIVE'}</p>
+      <p class="eyebrow">{topic.canonical ? `议题档案 · ${groupName}${topic.status === 'watch' ? ' · 观察议题' : ''}` : '历史主题归档'}</p>
       <h1>{topic.name}</h1>
 
       <p class="description">{topic.description}</p>
       {!topic.canonical && <p class="historical-note">这是旧内容中的历史标记，未纳入正式长期议题。</p>}
-      <div class="overview">
-        <div><b>{topic.radarCount}</b><span>期相关日报</span></div>
-        <div><b>{topic.researchCount}</b><span>篇研究</span></div>
+      <div class="overview field-metrics cols-3">
+        <div><b>{topic.radarCount}</b><span>相关晨报</span></div>
+        <div><b>{topic.researchCount}</b><span>深度研究</span></div>
         <div><b>{displayDate(topic.latestActivity)}</b><span>最近更新</span></div>
       </div>
     </header>
@@ -40,14 +40,14 @@ const groupName = topicGroups.find((group) => group.id === topic.group)?.name;
 
     {!isEmpty && <section class="content-section" aria-labelledby="topic-research-heading">
       <header class="section-heading">
-        <div><p class="eyebrow">RESEARCH / LONG-TERM VIEW</p><h2 id="topic-research-heading">精选研究</h2></div>
+        <div><p class="eyebrow">长期判断</p><h2 id="topic-research-heading">精选研究</h2></div>
         <span>{topic.researchCount} 篇</span>
       </header>
       {topic.relatedResearch.length ? (
         <><div class="content-list">
           {topic.relatedResearch.slice(0, 3).map((entry) => (
             <a class="content-row" href={`/research/${entry.data.slug}/`}>
-              <div class="row-meta"><span>RESEARCH</span><time>{displayDate(entry.data.updated)}</time></div>
+              <div class="row-meta"><span>深度研究</span><time>{displayDate(entry.data.updated)}</time></div>
               <div class="row-copy"><h3>{entry.data.title}</h3><p>{entry.data.subtitle}</p><small>{getDomainsForTopics(entry.data.topics).join(' · ') || entry.data.category.join(' · ')}</small></div>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
@@ -61,14 +61,14 @@ const groupName = topicGroups.find((group) => group.id === topic.group)?.name;
 
     {!isEmpty && <section class="content-section" aria-labelledby="topic-radar-heading">
       <header class="section-heading">
-        <div><p class="eyebrow">RADAR / DAILY SIGNALS</p><h2 id="topic-radar-heading">近期雷达</h2></div>
+        <div><p class="eyebrow">每日信号</p><h2 id="topic-radar-heading">近期雷达</h2></div>
         <span>{topic.radarCount} 期</span>
       </header>
       {topic.relatedRadarReports.length ? (
         <><div class="content-list">
           {topic.relatedRadarReports.slice(0, 5).map((report) => (
             <a class="content-row" href={report.href}>
-              <div class="row-meta"><span>RADAR</span><time>{displayDate(report.date)}</time></div>
+              <div class="row-meta"><span>每日晨报</span><time>{displayDate(report.date)}</time></div>
               <div class="row-copy"><h3>{report.title}</h3><p>{report.verdict}</p><small>{report.radarLabel}{report.matchedHighlights.length > 0 && ` · ${report.matchedHighlights.length} 条相关重点信号`}</small></div>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
@@ -76,13 +76,13 @@ const groupName = topicGroups.find((group) => group.id === topic.group)?.name;
         </div>
         {topic.relatedRadarReports.length > 5 && <details class="archive-list"><summary>查看其余 {topic.relatedRadarReports.length - 5} 期日报</summary>{topic.relatedRadarReports.slice(5).map(report => <a class="archive-row" href={report.href}><time>{displayDate(report.date)}</time><span>{report.radarLabel} · {report.title}</span><span aria-hidden="true">→</span></a>)}</details>}</>
       ) : (
-        <p class="section-empty">这个主题尚无已发布 Radar 日报。</p>
+        <p class="section-empty">这个议题尚无已发布晨报记录。</p>
       )}
     </section>}
 
     {topic.relatedTopics.length > 0 && (
       <section class="content-section related-section" aria-labelledby="related-topics-heading">
-        <header class="section-heading"><div><p class="eyebrow">KNOWLEDGE / CONNECTIONS</p><h2 id="related-topics-heading">相关主题</h2></div></header>
+        <header class="section-heading"><div><p class="eyebrow">知识关联</p><h2 id="related-topics-heading">相关主题</h2></div></header>
         <div class="related-list">
           {topic.relatedTopics.map((related) => (
             <a href={`/topics/${related.slug}/`}><span>{related.name}</span><code>{related.slug}</code><small>共同出现 {related.coOccurrenceCount} 次　→</small></a>

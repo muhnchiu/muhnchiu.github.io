@@ -28,9 +28,9 @@ const lastUpdate = all.length ? new Date(Math.max(...all.map(entry => entry.data
 
 
   <section class="research-index collection-index container">
-    <ColumnCover title="研究" eyebrow="RESEARCH / 深度研究" description="从短暂的信号，走向值得留下的判断。" />
+    <ColumnCover title="研究" eyebrow="深度研究" description="从短暂的信号，走向值得留下的判断。" instrument="research" />
 
-    <div class="stats-bar">
+    <div class="stats-bar field-metrics">
       <div class="stat"><b>{String(totalArticles).padStart(2, '0')}</b><span>研究文章</span></div>
       <div class="stat"><b>{String(totalTopics).padStart(2, '0')}</b><span>核心议题</span></div>
       <div class="stat"><b>{String(evolvingCount).padStart(2, '0')}</b><span>持续演进</span></div>
@@ -39,7 +39,6 @@ const lastUpdate = all.length ? new Date(Math.max(...all.map(entry => entry.data
 
     {domainTabs.length > 0 && (
       <div class="category-filter"><nav class="filter-bar" aria-label="主域筛选">
-        <span class="filter-label">主域：</span>
         <a class:list={["filter-cat", {active: !category}]} href="/research/" aria-current={!category ? "page" : undefined}>全部 <small>{totalArticles}</small></a>
         {domainTabs.map((tab) => (
           <a class:list={["filter-cat", {active: category === tab.name}]} href={researchPageHref(tab.name)} data-category={tab.name} aria-current={category === tab.name ? "page" : undefined}>{tab.name} <small>{tab.count}</small></a>
@@ -49,7 +48,7 @@ const lastUpdate = all.length ? new Date(Math.max(...all.map(entry => entry.data
 
     {featured.length > 0 && (
       <section class="featured-section">
-        <div class="collection-section-heading"><div><p class="section-label">FEATURED RESEARCH</p><h2>精选研究</h2></div><span data-result-count>{featured.length} 篇</span></div>
+        <div class="collection-section-heading"><div><p class="section-label">编辑精选</p><h2>精选研究</h2></div><span data-result-count>{featured.length} 篇</span></div>
         <div class="cards-grid">
           {featured.map((entry) => <ResearchCard entry={entry} />)}
         </div>
@@ -58,7 +57,7 @@ const lastUpdate = all.length ? new Date(Math.max(...all.map(entry => entry.data
 
     {rest.length > 0 && (
       <section class="rest-section">
-        <div class="collection-section-heading"><div><p class="section-label">RESEARCH ARCHIVE</p><h2>{category ? `${category} · 研究` : "研究档案"}</h2></div><span data-result-count>共 {result.total} 篇 · 第 {page} / {result.totalPages} 页</span></div>
+        <div class="collection-section-heading"><div><p class="section-label">长期档案</p><h2>{category ? `${category} · 研究` : "研究档案"}</h2></div><span data-result-count>共 {result.total} 篇 · 第 {page} / {result.totalPages} 页</span></div>
         <div class="cards-grid">
           {rest.map((entry) => <ResearchCard entry={entry} />)}
         </div>
@@ -85,15 +84,7 @@ const lastUpdate = all.length ? new Date(Math.max(...all.map(entry => entry.data
 </script>
 
 <style>
-.stats-bar { display: flex; flex-wrap: wrap; gap: 28px 48px; margin: 0 0 38px; padding: 27px 0; border-bottom: 1px solid var(--border-subtle); }
-.stat { display: flex; flex-direction: column; gap: 4px; }
-.stat b { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 600; letter-spacing: -.03em; }
-.stat span { font-size: .72rem; color: var(--text-tertiary); }
-
-.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 44px; }
-.filter-label { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em; color: var(--text-tertiary); }
-.filter-cat { font-size: .78rem; color: var(--text-secondary); padding: 5px 12px; border: 1px solid var(--border-subtle); border-radius: 20px; background: var(--bg-surface); }
-.filter-cat:hover, .filter-cat.active { color: var(--accent-text); border-color: var(--accent-tech-border); background: var(--accent-tech-soft); }
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 0; }
 .research-card[hidden], .featured-section[hidden], .rest-section[hidden] { display: none; }
 .filtered-empty[hidden] { display: none; }
 
@@ -105,5 +96,4 @@ const lastUpdate = all.length ? new Date(Math.max(...all.map(entry => entry.data
 .empty-sub { margin-top: 8px; font-size: .88rem; color: var(--text-tertiary); }
 
 .featured-section { margin-bottom: 56px; }
-@media (max-width: 600px) { .stats-bar { gap: 22px 30px; }.stat { min-width: calc(50% - 20px); } }
 </style>
