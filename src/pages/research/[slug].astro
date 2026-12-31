@@ -4,6 +4,7 @@ import ResearchFrame from '../../components/ResearchFrame.astro';
 import Base from '../../layouts/Base.astro';
 import ContextNavigation from '../../components/ContextNavigation.astro';
 import { confidenceLabel, formatDate, readingMinutes, researchTypeLabel, statusLabel, verdictMeta } from '../../data/research';
+import { researchArtUrl, researchOgUrl } from '../../data/research-media';
 import { getDomainsForTopics, getTopicLabel, isCanonicalTopic, resolveTopicSlug } from '../../data/topics';
 import { getDeclaredSourceRadarHref, getRelatedRadars, getRelatedResearchByTopics, loadRelationContext } from '../../lib/relations';
 
@@ -35,68 +36,77 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
 const verdict = verdictMeta(entry.data.verdict, entry.body);
 const typeLabel = researchTypeLabel(entry.data.researchType) ?? '深度研究';
 const minutes = readingMinutes(entry.body);
+const artUrl = researchArtUrl(entry.data.slug);
+const ogUrl = researchOgUrl(entry.data.slug);
 ---
 
-<Base title={`${entry.data.title} — Meridian Chart`} description={entry.data.subtitle} type="article">
+<Base title={`${entry.data.title} — Meridian Chart`} description={entry.data.subtitle} ogImage={ogUrl} type="article">
   <ResearchFrame>
   <article class="research-detail container">
-    <header class="research-header">
-      <p class="breadcrumb">
-        <a href="/research/">← 全部研究</a>
-        <span class="sep">/</span>
-        <span>{domains.join(' · ') || entry.data.category.join(' · ')}</span>
-      </p>
-      <p class="dossier-kicker">{typeLabel}</p>
-      <h1>{entry.data.title}</h1>
-      <p class="subtitle">{entry.data.subtitle}</p>
-      {canonicalTopics.length > 0 && (
-        <div class="topic-tags" aria-label="主题归属">
-          {canonicalTopics.slice(0, 3).map((slug) => <span class="topic">{getTopicLabel(slug)}</span>)}
-        </div>
-      )}
-      <dl class="dossier-meta" aria-label="研报核心元数据">
-        {verdict && (
+    <header class:list={['research-header', { 'has-art': Boolean(artUrl) }]}>
+      <div class="dossier-header-main">
+        <p class="breadcrumb">
+          <a href="/research/">← 全部研究</a>
+          <span class="sep">/</span>
+          <span>{domains.join(' · ') || entry.data.category.join(' · ')}</span>
+        </p>
+        <p class="dossier-kicker">{typeLabel}</p>
+        <h1>{entry.data.title}</h1>
+        <p class="subtitle">{entry.data.subtitle}</p>
+        {canonicalTopics.length > 0 && (
+          <div class="topic-tags" aria-label="主题归属">
+            {canonicalTopics.slice(0, 3).map((slug) => <span class="topic">{getTopicLabel(slug)}</span>)}
+          </div>
+        )}
+        <dl class="dossier-meta" aria-label="研报核心元数据">
+          {verdict && (
+            <div>
+              <dt>当前结论</dt>
+              <dd><em class={`verdict-badge verdict-${verdict.tone}`}>{verdict.label}</em></dd>
+            </div>
+          )}
           <div>
-            <dt>当前结论</dt>
-            <dd><em class={`verdict-badge verdict-${verdict.tone}`}>{verdict.label}</em></dd>
+            <dt>置信度</dt>
+            <dd><span class={`conf-badge conf-${entry.data.confidence}`}>{confidenceLabel(entry.data.confidence)}</span></dd>
           </div>
-        )}
-        <div>
-          <dt>置信度</dt>
-          <dd><span class={`conf-badge conf-${entry.data.confidence}`}>{confidenceLabel(entry.data.confidence)}</span></dd>
-        </div>
-        <div>
-          <dt>演进状态</dt>
-          <dd>{statusLabel(entry.data.status)}</dd>
-        </div>
-        <div>
-          <dt>更新与篇幅</dt>
-          <dd class="dossier-mono">{updatedStr} · 约 {minutes} 分钟</dd>
-        </div>
-      </dl>
-      <details class="article-info">
-        <summary>来源与档案元数据</summary>
-        {(historicalTopics.length > 0 || entry.data.tags.length > 0) && (
-          <div class="secondary-tags" aria-label="内容标记">
-            {historicalTopics.map((slug) => <span title="历史主题标记">{slug}</span>)}
-            {entry.data.tags.map((tag) => <span>{tag}</span>)}
+          <div>
+            <dt>演进状态</dt>
+            <dd>{statusLabel(entry.data.status)}</dd>
           </div>
-        )}
-        <div class="meta-grid">
-          <div class="meta-item">
-            <span class="meta-key">创建</span>
-            <span class="meta-val">{createdStr}</span>
+          <div>
+            <dt>更新与篇幅</dt>
+            <dd class="dossier-mono">{updatedStr} · 约 {minutes} 分钟</dd>
           </div>
-          <div class="meta-item">
-            <span class="meta-key">更新</span>
-            <span class="meta-val">{isUpdated ? updatedStr : createdStr}</span>
+        </dl>
+        <details class="article-info">
+          <summary>来源与档案元数据</summary>
+          {(historicalTopics.length > 0 || entry.data.tags.length > 0) && (
+            <div class="secondary-tags" aria-label="内容标记">
+              {historicalTopics.map((slug) => <span title="历史主题标记">{slug}</span>)}
+              {entry.data.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+          )}
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-key">创建</span>
+              <span class="meta-val">{createdStr}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-key">更新</span>
+              <span class="meta-val">{isUpdated ? updatedStr : createdStr}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-key">来源</span>
+              <span class="meta-val">{sourceRadarHref ? <a href={sourceRadarHref}>{entry.data.source}</a> : entry.data.source}</span>
+            </div>
           </div>
-          <div class="meta-item">
-            <span class="meta-key">来源</span>
-            <span class="meta-val">{sourceRadarHref ? <a href={sourceRadarHref}>{entry.data.source}</a> : entry.data.source}</span>
-          </div>
-        </div>
-      </details>
+        </details>
+      </div>
+      {artUrl && (
+        <figure class="dossier-art">
+          <img src={artUrl} alt="" width="1008" height="1260" loading="eager" />
+        </figure>
+      )}
     </header>
 
     {isArchived && (

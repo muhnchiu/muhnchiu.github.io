@@ -2,6 +2,7 @@
 import ColumnCover from './ColumnCover.astro';
 import ResearchCard from './ResearchCard.astro';
 import { confidenceLabel, formatDate, readingMinutes, researchTypeLabel, statusLabel, verdictMeta } from '../data/research';
+import { researchArtUrl } from '../data/research-media';
 import { getCanonicalTopicSlugs, getTopicDefinition, getTopicName, topicGroups } from '../data/topics';
 
 import { researchPage, researchPageHref } from '../lib/research-pagination.mjs';
@@ -28,6 +29,7 @@ const leadVerdict = lead ? verdictMeta(lead.data.verdict, lead.body) : undefined
 const leadType = lead ? researchTypeLabel(lead.data.researchType) : undefined;
 const leadTopics = lead ? getCanonicalTopicSlugs(lead.data.topics).slice(0, 2) : [];
 const leadMinutes = lead ? readingMinutes(lead.body) : 0;
+const leadArt = lead ? researchArtUrl(lead.data.slug) : undefined;
 ---
 
 <section class="research-index collection-index container">
@@ -58,32 +60,63 @@ const leadMinutes = lead ? readingMinutes(lead.body) : 0;
         </div>
         <span>01 篇</span>
       </div>
-      <a class="monograph-lead" href={`/research/${lead.data.slug}/`}>
-        <div class="monograph-spine">
-          <span class="monograph-kicker">{lead.data.featured ? '精选研报' : '深度研报'}</span>
-          <b>MC<span class="mc-dot">.</span></b>
-          <div class="monograph-spine-meta">
-            <time datetime={lead.data.updated.toISOString().slice(0, 10)}>{formatDate(lead.data.updated)}</time>
-            <span>约 {leadMinutes} 分钟</span>
-          </div>
-        </div>
-        <div class="monograph-body">
-          <div class="monograph-badges">
-            <span class="monograph-domain">{(lead.domains ?? lead.data.category).slice(0, 2).join(' · ')}</span>
-            {leadType && <span class="type-badge">{leadType}</span>}
-            {leadVerdict && <em class={`verdict-badge verdict-${leadVerdict.tone}`}>{leadVerdict.label}</em>}
-            <span class={`conf-badge conf-${lead.data.confidence}`}>{confidenceLabel(lead.data.confidence)}</span>
-            <span class="monograph-status">{statusLabel(lead.data.status)}</span>
-          </div>
-          <h3>{lead.data.title}</h3>
-          <p class="monograph-summary">{lead.data.subtitle}</p>
-          <div class="monograph-foot">
-            <div class="monograph-topics">
-              {leadTopics.map((slug) => <span class="topic-static">{getTopicName(slug)}</span>)}
+      <a class:list={['monograph-lead', { 'has-art': Boolean(leadArt) }]} href={`/research/${lead.data.slug}/`}>
+        {leadArt ? (
+          <>
+            <div class="monograph-body">
+              <div class="monograph-meta-top">
+                <span class="monograph-kicker">{lead.data.featured ? '精选研报' : '深度研报'}</span>
+                <span class="monograph-top-date"><time datetime={lead.data.updated.toISOString().slice(0, 10)}>{formatDate(lead.data.updated)}</time> · 约 {leadMinutes} 分钟</span>
+              </div>
+              <div class="monograph-badges">
+                <span class="monograph-domain">{(lead.domains ?? lead.data.category).slice(0, 2).join(' · ')}</span>
+                {leadType && <span class="type-badge">{leadType}</span>}
+                {leadVerdict && <em class={`verdict-badge verdict-${leadVerdict.tone}`}>{leadVerdict.label}</em>}
+                <span class={`conf-badge conf-${lead.data.confidence}`}>{confidenceLabel(lead.data.confidence)}</span>
+                <span class="monograph-status">{statusLabel(lead.data.status)}</span>
+              </div>
+              <h3>{lead.data.title}</h3>
+              <p class="monograph-summary">{lead.data.subtitle}</p>
+              <div class="monograph-foot">
+                <div class="monograph-topics">
+                  {leadTopics.map((slug) => <span class="topic-static">{getTopicName(slug)}</span>)}
+                </div>
+                <span class="monograph-cta">阅读完整研报 <span aria-hidden="true">→</span></span>
+              </div>
             </div>
-            <span class="monograph-cta">阅读完整研报 <span aria-hidden="true">→</span></span>
-          </div>
-        </div>
+            <figure class="monograph-art">
+              <img src={leadArt} alt="" width="1008" height="1260" loading="eager" />
+            </figure>
+          </>
+        ) : (
+          <>
+            <div class="monograph-spine">
+              <span class="monograph-kicker">{lead.data.featured ? '精选研报' : '深度研报'}</span>
+              <b>MC<span class="mc-dot">.</span></b>
+              <div class="monograph-spine-meta">
+                <time datetime={lead.data.updated.toISOString().slice(0, 10)}>{formatDate(lead.data.updated)}</time>
+                <span>约 {leadMinutes} 分钟</span>
+              </div>
+            </div>
+            <div class="monograph-body">
+              <div class="monograph-badges">
+                <span class="monograph-domain">{(lead.domains ?? lead.data.category).slice(0, 2).join(' · ')}</span>
+                {leadType && <span class="type-badge">{leadType}</span>}
+                {leadVerdict && <em class={`verdict-badge verdict-${leadVerdict.tone}`}>{leadVerdict.label}</em>}
+                <span class={`conf-badge conf-${lead.data.confidence}`}>{confidenceLabel(lead.data.confidence)}</span>
+                <span class="monograph-status">{statusLabel(lead.data.status)}</span>
+              </div>
+              <h3>{lead.data.title}</h3>
+              <p class="monograph-summary">{lead.data.subtitle}</p>
+              <div class="monograph-foot">
+                <div class="monograph-topics">
+                  {leadTopics.map((slug) => <span class="topic-static">{getTopicName(slug)}</span>)}
+                </div>
+                <span class="monograph-cta">阅读完整研报 <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </>
+        )}
       </a>
     </section>
   )}

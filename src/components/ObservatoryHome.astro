@@ -1,9 +1,14 @@
 ---
 import { getDomainsForTopics, getTopicLabel } from '../data/topics';
+import { readingMinutes, verdictMeta } from '../data/research';
+import { researchArtUrl } from '../data/research-media';
 const { home } = Astro.props;
 const actions = { action: '需处理', test: '建议试用', watch: '观察', read: '阅读', explore: '探索', ignore: '略过' };
 const dateLabel = (date: Date) => date.toISOString().slice(0, 10).replaceAll('-', '.');
 const featured = home.featuredResearch;
+const featuredArt = featured ? researchArtUrl(featured.data.slug) : undefined;
+const featuredVerdict = featured ? verdictMeta(featured.data.verdict, featured.body) : undefined;
+const featuredMinutes = featured ? readingMinutes(featured.body) : 0;
 const totalSignals = home.radarCards.reduce((sum, r) => sum + (r.signalCount ?? 0), 0);
 const totalHigh = home.radarCards.reduce((sum, r) => sum + (r.highSignalCount ?? 0), 0);
 const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?? 0), 0);
@@ -63,7 +68,31 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
   </section>
   <section id="research" class="field-section container">
     <header class="field-heading"><div><span class="small-label">02 · 深度研究</span><h2>把信号读深一点</h2></div><a href="/research/">研究档案 ↗</a></header>
-    {featured && <a class="research-lead" href={`/research/${featured.data.slug}/`}><div class="research-spine"><span>深度报告</span><b>MC<span class="mc-dot">.</span></b><span>{dateLabel(featured.data.updated)}</span></div><div class="research-lead-copy"><p class="small-label">最新研究 · {getDomainsForTopics(featured.data.topics).slice(0,2).join(' · ') || featured.data.category.slice(0,2).join(' · ')}</p><h3>{featured.data.title}</h3><p class="research-summary">{featured.data.subtitle}</p><span class="research-read">阅读全文 <span aria-hidden="true">→</span></span></div></a>}
+    {featured && (
+      <a class:list={['research-lead', { 'has-art': Boolean(featuredArt) }]} href={`/research/${featured.data.slug}/`}>
+        {featuredArt ? (
+          <>
+            <div class="research-lead-copy">
+              <p class="small-label">最新研究 · {getDomainsForTopics(featured.data.topics).slice(0, 2).join(' · ') || featured.data.category.slice(0, 2).join(' · ')} · {dateLabel(featured.data.updated)} · 约 {featuredMinutes} 分钟</p>
+              <h3>{featured.data.title}</h3>
+              <p class="research-summary">{featured.data.subtitle}</p>
+              <div class="research-lead-foot">
+                {featuredVerdict && <em class:list={['research-verdict', featuredVerdict.tone]}>{featuredVerdict.label}</em>}
+                <span class="research-read">阅读全文 <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+            <div class="research-lead-art">
+              <img src={featuredArt} alt="" width="1008" height="1260" loading="lazy" />
+            </div>
+          </>
+        ) : (
+          <>
+            <div class="research-spine"><span>深度报告</span><b>MC<span class="mc-dot">.</span></b><span>{dateLabel(featured.data.updated)}</span></div>
+            <div class="research-lead-copy"><p class="small-label">最新研究 · {getDomainsForTopics(featured.data.topics).slice(0,2).join(' · ') || featured.data.category.slice(0,2).join(' · ')}</p><h3>{featured.data.title}</h3><p class="research-summary">{featured.data.subtitle}</p><span class="research-read">阅读全文 <span aria-hidden="true">→</span></span></div>
+          </>
+        )}
+      </a>
+    )}
     {home.recentResearch.length > 0 && <div class="research-notes">{home.recentResearch.slice(0,3).map((entry,i) => <a href={`/research/${entry.data.slug}/`}><span class="small-label">研究档案 · 0{i+2} · {dateLabel(entry.data.updated)}</span><h3>{entry.data.title}</h3><span class="note-link">阅读研究 ↗</span></a>)}</div>}
   </section>
   <section class="field-end container"><p>工具会变，<br/><span>判断留下。</span></p><a href="/stack/">看看我的工具栈 ↗</a><span class="small-label">扫描 · 校准 · 沉淀</span></section>

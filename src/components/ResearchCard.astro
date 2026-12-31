@@ -1,15 +1,17 @@
 ---
 import { confidenceLabel, formatDate, readingMinutes, researchTypeLabel, statusLabel, verdictMeta } from '../data/research';
+import { researchArtUrl } from '../data/research-media';
 import { getCanonicalTopicSlugs, getTopicName } from '../data/topics';
 const { entry } = Astro.props;
 const { data } = entry;
 const verdict = verdictMeta(data.verdict, entry.body);
 const typeLabel = researchTypeLabel(data.researchType);
 const minutes = readingMinutes(entry.body);
+const artUrl = researchArtUrl(data.slug);
 const topicNames = getCanonicalTopicSlugs(data.topics).slice(0, 2).map(getTopicName).join(' / ')
   || (entry.domains ?? data.category).slice(0, 2).join(' / ');
 ---
-<a href={`/research/${data.slug}/`} class="research-card" data-status={data.status} data-categories={(entry.domains ?? data.category).join('|')}>
+<a href={`/research/${data.slug}/`} class:list={['research-card', { 'has-thumb': Boolean(artUrl) }]} data-status={data.status} data-categories={(entry.domains ?? data.category).join('|')}>
   <div class="file-meta">
     <time datetime={data.updated.toISOString().slice(0, 10)}>{formatDate(data.updated)}</time>
     <span class="file-status">{statusLabel(data.status)}</span>
@@ -25,5 +27,10 @@ const topicNames = getCanonicalTopicSlugs(data.topics).slice(0, 2).map(getTopicN
     <h3>{data.title}</h3>
     <p class="file-summary">{data.subtitle}</p>
   </div>
+  {artUrl && (
+    <span class="file-thumb">
+      <img src={artUrl} alt="" width="1008" height="1260" loading="lazy" />
+    </span>
+  )}
   <span class="file-arrow" aria-hidden="true">↗</span>
 </a>
