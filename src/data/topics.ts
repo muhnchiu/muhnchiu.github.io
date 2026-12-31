@@ -68,6 +68,28 @@ export interface RelatedRadarReport {
   matchedHighlights: RadarEntry['data']['highlights'];
 }
 
+export interface MatchedTopicSignal {
+  id: string;
+  title: string;
+  summary: string;
+  radar: RadarChannel;
+  radarLabel: string;
+  signal: RadarEntry['data']['highlights'][number]['signal'];
+  action: RadarEntry['data']['highlights'][number]['action'];
+  sourceName: string;
+  sourceUrl: string;
+  date: Date;
+  dateKey: string;
+  href: string;
+}
+
+export interface TopicLatestPreview {
+  kind: 'research' | 'signal';
+  title: string;
+  date: Date;
+  href: string;
+}
+
 export interface TopicAggregate {
   slug: string;
   name: string;
@@ -76,9 +98,14 @@ export interface TopicAggregate {
   status: TopicStatus | 'historical';
   order: number;
   canonical: boolean;
+  primaryChannel: RadarChannel;
+  primaryChannelLabel: string;
   radarCount: number;
+  signalCount: number;
   researchCount: number;
   latestActivity?: Date;
+  latestPreview?: TopicLatestPreview;
+  matchedSignals: MatchedTopicSignal[];
   relatedResearch: ResearchEntry[];
   relatedRadarReports: RelatedRadarReport[];
   relatedTopics: Array<{ slug: string; name: string; coOccurrenceCount: number }>;
@@ -88,8 +115,29 @@ const channelShortLabels: Record<RadarChannel, string> = {
   model: '模型', agent: '智能体', dev: '工程', security: '安全',
 };
 
+const topicPrimaryChannel: Record<string, RadarChannel> = {
+  'frontier-models': 'model',
+  inference: 'model',
+  'model-economics': 'model',
+  'frontier-research': 'model',
+  'ai-coding': 'agent',
+  'agent-systems': 'agent',
+  'rag-knowledge': 'agent',
+  'developer-tools': 'dev',
+  'ai-security': 'security',
+  'software-supply-chain': 'security',
+};
+
+function defaultChannelForGroup(group?: TopicGroup): RadarChannel {
+  if (group === 'models') return 'model';
+  if (group === 'systems') return 'agent';
+  if (group === 'security') return 'security';
+  return 'dev';
+}
+
 export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: ResearchEntry[]): TopicAggregate[] {
   const radarByTopic = new Map<string, Map<string, RelatedRadarReport>>();
+  const signalsByTopic = new Map<string, MatchedTopicSignal[]>();
   const researchByTopic = new Map<string, Map<string, ResearchEntry>>();
   const latestActivityByTopic = new Map<string, Date>();
   const coOccurrences = new Map<string, Map<string, number>>();
@@ -128,6 +176,26 @@ export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: Res
         matchedHighlights,
       });
       radarByTopic.set(slug, reports);
+      if (matchedHighlights.length > 0) {
+        const list = signalsByTopic.get(slug) ?? [];
+        for (const h of matchedHighlights) {
+          list.push({
+            id: h.id,
+            title: h.title,
+            summary: h.summary,
+            radar: h.radar,
+            radarLabel: channelShortLabels[h.radar],
+            signal: h.signal,
+            action: h.action,
+            sourceName: h.sourceName,
+            sourceUrl: h.sourceUrl,
+            date: entry.data.date,
+            dateKey,
+            href: `/radar/${dateKey}/#${h.id}`,
+          });
+        }
+        signalsByTopic.set(slug, list);
+      }
       recordActivity(slug, entry.data.updated ?? entry.data.date);
     }
   }
@@ -147,6 +215,8 @@ export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: Res
   return [...slugs].map((slug): TopicAggregate => {
     const relatedRadarReports = [...(radarByTopic.get(slug)?.values() ?? [])]
       .sort((a, b) => b.date.getTime() - a.date.getTime());
+    const matchedSignals = [...(signalsByTopic.get(slug) ?? [])]
+      .sort((a, b) => b.date.getTime() - a.date.getTime() || a.id.localeCompare(b.id));
     const relatedResearch = [...(researchByTopic.get(slug)?.values() ?? [])]
       .sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime()
         || b.data.created.getTime() - a.data.created.getTime());
@@ -154,6 +224,25 @@ export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: Res
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([relatedSlug, coOccurrenceCount]) => ({ slug: relatedSlug, name: getTopicName(relatedSlug), coOccurrenceCount }));
     const definition = getTopicDefinition(slug);
+    const primaryChannel = topicPrimaryChannel[slug] ?? defaultChannelForGroup(definition?.group);
+    const newestResearch = relatedResearch[0];
+    const newestSignal = matchedSignals[0];
+    let latestPreview: TopicLatestPreview | undefined;
+    if (newestResearch && (!newestSignal || newestResearch.data.updated.getTime() >= newestSignal.date.getTime())) {
+      latestPreview = {
+        kind: 'research',
+        title: newestResearch.data.title,
+        date: newestResearch.data.updated,
+        href: `/research/${newestResearch.data.slug}/`,
+      };
+    } else if (newestSignal) {
+      latestPreview = {
+        kind: 'signal',
+        title: newestSignal.title,
+        date: newestSignal.date,
+        href: newestSignal.href,
+      };
+    }
     return {
       slug,
       name: definition?.name ?? slug,
@@ -162,9 +251,14 @@ export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: Res
       status: definition?.status ?? 'historical',
       order: definition?.order ?? Number.MAX_SAFE_INTEGER,
       canonical: Boolean(definition),
+      primaryChannel,
+      primaryChannelLabel: channelShortLabels[primaryChannel],
       radarCount: relatedRadarReports.length,
+      signalCount: matchedSignals.length,
       researchCount: relatedResearch.length,
       latestActivity: latestActivityByTopic.get(slug),
+      latestPreview,
+      matchedSignals,
       relatedResearch,
       relatedRadarReports,
       relatedTopics,
@@ -199,4 +293,8 @@ export async function loadTopicRoutes(): Promise<TopicAggregate[]> {
 
 export async function loadTopics(): Promise<TopicAggregate[]> {
   return (await loadTopicRoutes()).filter((topic) => topic.status === 'active' && topic.canonical);
+}
+
+export async function loadWatchTopics(): Promise<TopicAggregate[]> {
+  return (await loadTopicRoutes()).filter((topic) => topic.status === 'watch' && topic.canonical);
 }

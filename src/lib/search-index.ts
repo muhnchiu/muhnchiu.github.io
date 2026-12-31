@@ -37,18 +37,14 @@ const topicRefs = (slugs: string[]) => getCanonicalTopicSlugs(slugs).map((slug) 
 
 const stackCategories: Record<string, string> = {
   AI: 'AI', Coding: '开发', Terminal: '终端', Knowledge: '知识', Automation: '自动化',
-  Infrastructure: '基础设施', Productivity: '生产力', Creative: '创意',
-  Communication: '通信', Browser: '浏览器', Network: '网络', Utility: '工具',
-  DevOps: '运维', Runtime: '运行时', Media: '影音', Other: '其他',
+  Infrastructure: '基础设施', Productivity: '效率', DevOps: '容器与运维',
+  Runtime: '运行时', Network: '网络', Utility: '系统工具',
 };
 
 const stackGroups: Record<string, string> = {
-  AI: 'AI',
+  AI: 'AI 与知识', Knowledge: 'AI 与知识',
   Coding: '开发与终端', Terminal: '开发与终端', Runtime: '开发与终端', DevOps: '开发与终端', Infrastructure: '开发与终端',
-  Productivity: '效率与自动化', Automation: '效率与自动化', Knowledge: '效率与自动化',
-  Communication: '通信与浏览', Browser: '通信与浏览', Network: '通信与浏览',
-  Utility: '系统工具', Other: '系统工具',
-  Creative: '创作与影音', Media: '创作与影音',
+  Automation: '系统效率', Productivity: '系统效率', Utility: '系统效率', Network: '系统效率',
 };
 
 function plainText(value: string): string {
@@ -163,12 +159,15 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
     const category = stackCategories[item.category] ?? item.category;
     const groupName = stackGroups[item.category] ?? '系统工具';
     const typeLabel = item.type === 'app' ? '桌面应用' : item.type === 'cli' ? '命令行工具' : '服务';
+    const desc = 'description' in item && typeof item.description === 'string' && item.description
+      ? `${item.description}（${groupName} · ${category} · ${typeLabel}${management.length ? ` · ${management.join(' / ')}` : ''}）`
+      : `${groupName} · ${category} · ${typeLabel}${management.length ? ` · ${management.join(' / ')}` : ''}`;
     return {
       id: `stack:${item.core ? 'core' : 'environment'}:${item.name.toLowerCase()}`,
       type: 'stack',
       url: '/stack/',
       title: localize(item.name),
-      description: localize(`${groupName} · ${category} · ${typeLabel}${management.length ? ` · ${management.join(' / ')}` : ''}`),
+      description: localize(desc),
       topics: [],
       tags: [],
       category: localize(groupName),

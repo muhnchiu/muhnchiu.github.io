@@ -1,196 +1,200 @@
 {
   "summary": {
     "coreCount": 16,
-    "publicEnvironment": 92,
-    "apps": 58,
-    "cli": 34
+    "publicEnvironment": 28,
+    "apps": 15,
+    "cli": 13
   },
   "environmentManagement": {
     "homebrew": true,
     "brewfile": true,
-    "chezmoi": true,
-    "managedEntries": 124,
-    "brewFormulaCount": 45,
-    "brewCaskCount": 16,
-    "masCount": 6
+    "mise": true,
+    "chezmoi": true
   },
   "core": [
     {
-      "name": "OpenClaw",
+      "name": "Antigravity / agy CLI",
       "category": "AI",
+      "group": "ai-knowledge",
+      "type": "app",
+      "primary": true,
+      "description": "主力 AI 编程与研究编排环境，承担复杂任务规划与 CLI 自动化执行。",
+      "rationale": "主力编排 + CLI 自动化",
+      "installManagement": "curated",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "OpenClaw",
+      "category": "Automation",
+      "group": "ai-knowledge",
       "type": "service",
-      "description": "AI agent runtime and personal assistant",
+      "primary": true,
+      "description": "本机定时任务与消息网关，统一调度情报采集、邮件摘要与工作日报。",
+      "rationale": "零打扰定时中枢",
       "installManagement": "curated",
       "configManagement": "unknown"
     },
     {
       "name": "Claude Code",
       "category": "AI",
+      "group": "ai-knowledge",
       "type": "cli",
-      "description": "AI coding agent",
+      "primary": true,
+      "description": "终端侧 AI 编程与代码审查代理，配合多工具协同处理复杂仓内改动。",
+      "rationale": "终端编程协同",
       "installManagement": "curated",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "VS Code Insiders",
-      "category": "Coding",
-      "type": "app",
-      "description": "Primary code editor",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Ghostty",
-      "category": "Terminal",
-      "type": "app",
-      "description": "Primary terminal emulator",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Starship",
-      "category": "Terminal",
-      "type": "cli",
-      "description": "Shell prompt",
-      "installManagement": "homebrew",
-      "configManagement": "chezmoi"
-    },
-    {
-      "name": "fzf",
-      "category": "Terminal",
-      "type": "cli",
-      "description": "Fuzzy finder",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "zoxide",
-      "category": "Terminal",
-      "type": "cli",
-      "description": "Directory jump",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "chezmoi",
-      "category": "Coding",
-      "type": "cli",
-      "description": "Dotfiles management",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Homebrew",
-      "category": "Infrastructure",
-      "type": "service",
-      "description": "Package manager",
-      "installManagement": "curated",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "mise",
-      "category": "Runtime",
-      "type": "cli",
-      "description": "Runtime version manager",
-      "installManagement": "homebrew",
-      "configManagement": "chezmoi"
-    },
-    {
-      "name": "Git",
-      "category": "Coding",
-      "type": "cli",
-      "description": "Version control",
-      "installManagement": "homebrew",
-      "configManagement": "chezmoi"
-    },
-    {
-      "name": "gh",
-      "category": "Coding",
-      "type": "cli",
-      "description": "GitHub CLI",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "lazygit",
-      "category": "Coding",
-      "type": "cli",
-      "description": "Git TUI",
-      "installManagement": "homebrew",
       "configManagement": "unknown"
     },
     {
       "name": "Obsidian",
       "category": "Knowledge",
+      "group": "ai-knowledge",
       "type": "app",
-      "description": "Knowledge management",
+      "primary": true,
+      "description": "本地 Markdown 知识库，结合 Bases 视图沉淀项目文档、研究与工作日报。",
+      "rationale": "私有知识与长期复盘",
       "installManagement": "other",
       "configManagement": "unknown"
     },
     {
       "name": "Meridian Chart",
       "category": "Knowledge",
+      "group": "ai-knowledge",
       "type": "service",
-      "description": "Personal technology intelligence & research chart",
+      "primary": true,
+      "description": "个人技术情报与深度研究公开图谱（本站），由每日自动化管线驱动更新。",
+      "rationale": "从研判到公开输出",
       "installManagement": "curated",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "VS Code Insiders",
+      "category": "Coding",
+      "group": "coding-terminal",
+      "type": "app",
+      "primary": true,
+      "description": "日常编写、阅读与调试多仓库代码的主力编辑器。",
+      "rationale": "主力编辑器",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Ghostty",
+      "category": "Terminal",
+      "group": "coding-terminal",
+      "type": "app",
+      "primary": true,
+      "description": "GPU 加速的原生 macOS 终端，启动快、渲染锐利且配置轻量。",
+      "rationale": "替代 iTerm2 / Warp",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Starship",
+      "category": "Terminal",
+      "group": "coding-terminal",
+      "type": "cli",
+      "primary": false,
+      "description": "跨 Shell 极速提示符，与 oh-my-zsh 插件层解耦共存。",
+      "rationale": "状态清晰不拖慢 Shell",
+      "installManagement": "homebrew",
+      "configManagement": "chezmoi"
+    },
+    {
+      "name": "fzf + zoxide",
+      "category": "Terminal",
+      "group": "coding-terminal",
+      "type": "cli",
+      "primary": false,
+      "description": "命令行模糊检索与高频目录直达组合，减少重复路径导航。",
+      "rationale": "高频终端提效",
+      "installManagement": "homebrew",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Git + gh + lazygit",
+      "category": "Coding",
+      "group": "coding-terminal",
+      "type": "cli",
+      "primary": false,
+      "description": "版本控制、GitHub 命令行工作流与终端可视化 Diff/提交界面。",
+      "rationale": "全键盘代码交付",
+      "installManagement": "homebrew",
+      "configManagement": "chezmoi"
+    },
+    {
+      "name": "mise",
+      "category": "Runtime",
+      "group": "env-code",
+      "type": "cli",
+      "primary": true,
+      "description": "统一管理 Node、Python 与 Java 运行时版本，按项目目录自动切换。",
+      "rationale": "取代 nvm / pyenv / jenv",
+      "installManagement": "homebrew",
+      "configManagement": "chezmoi"
+    },
+    {
+      "name": "Homebrew",
+      "category": "Infrastructure",
+      "group": "env-code",
+      "type": "service",
+      "primary": false,
+      "description": "macOS 软件包与命令行工具基础入口，配合 Brewfile 声明装机清单。",
+      "rationale": "声明式装机基座",
+      "installManagement": "curated",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "chezmoi",
+      "category": "Coding",
+      "group": "env-code",
+      "type": "cli",
+      "primary": false,
+      "description": "跨设备同步 Shell、Git、Starship 与 mise 配置，支持新机一键还原。",
+      "rationale": "跨机 dotfiles 同步",
+      "installManagement": "homebrew",
       "configManagement": "unknown"
     },
     {
       "name": "Tailscale",
       "category": "Network",
+      "group": "network-efficiency",
       "type": "app",
-      "description": "Mesh VPN",
+      "primary": false,
+      "description": "基于 WireGuard 的零配置私有组网，直连多台 Mac 与开发设备。",
+      "rationale": "跨机安全内网",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Docker",
+      "category": "DevOps",
+      "group": "network-efficiency",
+      "type": "app",
+      "primary": false,
+      "description": "本地隔离运行数据库、缓存与容器化研发服务。",
+      "rationale": "本地环境隔离",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Shottr",
+      "category": "Productivity",
+      "group": "network-efficiency",
+      "type": "app",
+      "primary": false,
+      "description": "轻量原生 macOS 截图、快速标注与像素测距工具。",
+      "rationale": "极速标注反馈",
       "installManagement": "other",
       "configManagement": "unknown"
     }
   ],
   "environment": [
     {
-      "name": "Alfred",
-      "category": "Automation",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "AnyDesk",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Apifox",
-      "category": "Coding",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Applite",
-      "category": "Utility",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "CC Switch",
-      "category": "Automation",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Caesium",
-      "category": "Creative",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
       "name": "ChatGPT",
       "category": "AI",
       "type": "app",
+      "description": "通用检索、方案推演与桌面语音辅助对话客户端。",
       "installManagement": "other",
       "configManagement": "unknown"
     },
@@ -198,167 +202,7 @@
       "name": "Claude",
       "category": "AI",
       "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "CleanMyMac X",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Codex++",
-      "category": "AI",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "ColorSnapper2",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Contents",
-      "category": "Other",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "CopyQ",
-      "category": "Automation",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "DBX",
-      "category": "Utility",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "DaisyDisk",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "DingTalk",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "GarageBand",
-      "category": "Creative",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Google Chrome",
-      "category": "Browser",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Kaleidoscope",
-      "category": "Coding",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Kap",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Keka",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Keynote",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Lark",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Magic Battery",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Microsoft Edge",
-      "category": "Browser",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Microsoft Remote Desktop",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Microsoft Teams",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "NetEase Music",
-      "category": "Media",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Numbers",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Open Island",
-      "category": "Utility",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "OpenLogi",
-      "category": "Utility",
-      "type": "app",
+      "description": "长文分析、架构审阅与复杂文档协作桌面端。",
       "installManagement": "other",
       "configManagement": "unknown"
     },
@@ -366,195 +210,15 @@
       "name": "Orca",
       "category": "AI",
       "type": "app",
+      "description": "多 Agent 并行工作树与隔离终端协作环境。",
       "installManagement": "other",
       "configManagement": "unknown"
     },
     {
-      "name": "Pages",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "PortKiller",
-      "category": "Utility",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Postman",
-      "category": "Utility",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Proxyman",
-      "category": "Utility",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Rectangle",
-      "category": "Automation",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Safari",
-      "category": "Browser",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "SecureFX",
-      "category": "Utility",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Shottr",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Stats",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Sublime Text",
-      "category": "Coding",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "SwitchHosts",
-      "category": "Automation",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "TencentMeeting",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Termius",
-      "category": "Other",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "ToDesk",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Transmit",
-      "category": "Utility",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "VS Code",
-      "category": "Coding",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Warp",
-      "category": "Terminal",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "WeChat",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Windows App",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "iMovie",
-      "category": "Creative",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "iTerm",
-      "category": "Terminal",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "iTerm Browser Plugin",
-      "category": "Terminal",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "MarkText",
-      "category": "Knowledge",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "WeChat DevTools",
-      "category": "Coding",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "WPS Office",
-      "category": "Productivity",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "WeCom",
-      "category": "Communication",
-      "type": "app",
-      "installManagement": "other",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Azure CLI",
-      "category": "Infrastructure",
+      "name": "opencode",
+      "category": "AI",
       "type": "cli",
+      "description": "开源终端编码代理，便于跨模型快速对比与验证。",
       "installManagement": "homebrew",
       "configManagement": "unknown"
     },
@@ -562,27 +226,7 @@
       "name": "bat",
       "category": "Terminal",
       "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "cmake",
-      "category": "Coding",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "curl",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "difftastic",
-      "category": "Coding",
-      "type": "cli",
+      "description": "带语法高亮、行号与 Git 变更标识的 cat 替代品。",
       "installManagement": "homebrew",
       "configManagement": "unknown"
     },
@@ -590,6 +234,7 @@
       "name": "eza",
       "category": "Terminal",
       "type": "cli",
+      "description": "支持图标、Git 状态与树形视图的现代 ls 替代品。",
       "installManagement": "homebrew",
       "configManagement": "unknown"
     },
@@ -597,27 +242,15 @@
       "name": "fd",
       "category": "Terminal",
       "type": "cli",
+      "description": "默认忽略 .gitignore 且速度更快的 find 替代品。",
       "installManagement": "homebrew",
       "configManagement": "unknown"
     },
     {
-      "name": "FFmpeg",
-      "category": "Creative",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "FreeTDS",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "GCC",
+      "name": "difftastic",
       "category": "Coding",
       "type": "cli",
+      "description": "基于语法树（AST）的结构化代码差异对比工具。",
       "installManagement": "homebrew",
       "configManagement": "unknown"
     },
@@ -625,6 +258,7 @@
       "name": "git-delta",
       "category": "Coding",
       "type": "cli",
+      "description": "带语法高亮与行内变更标注的 Git diff 分页器。",
       "installManagement": "homebrew",
       "configManagement": "unknown"
     },
@@ -632,27 +266,7 @@
       "name": "git-filter-repo",
       "category": "Coding",
       "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Go",
-      "category": "Runtime",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Graphviz",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "JMeter",
-      "category": "DevOps",
-      "type": "cli",
+      "description": "高效安全的 Git 历史清理与仓库瘦身工具。",
       "installManagement": "homebrew",
       "configManagement": "unknown"
     },
@@ -660,48 +274,7 @@
       "name": "lazydocker",
       "category": "DevOps",
       "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "libpq",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "libzip",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "macmon",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "mas",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Maven",
-      "category": "Coding",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "mingw-w64",
-      "category": "Coding",
-      "type": "cli",
+      "description": "终端可视化管理容器、日志、镜像与 Compose 栈。",
       "installManagement": "homebrew",
       "configManagement": "unknown"
     },
@@ -709,84 +282,136 @@
       "name": "neovim",
       "category": "Coding",
       "type": "cli",
+      "description": "终端侧快速编辑配置文件与远程排障主力编辑器。",
       "installManagement": "homebrew",
       "configManagement": "chezmoi"
-    },
-    {
-      "name": "opencode",
-      "category": "AI",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "OpenJDK 17",
-      "category": "Runtime",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "OpenLDAP",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "OpenSSL",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "pkgconf",
-      "category": "Coding",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "Python 3.9",
-      "category": "Runtime",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "ranger",
-      "category": "Terminal",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "reattach-to-user-namespace",
-      "category": "Terminal",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
-    },
-    {
-      "name": "rtmpdump",
-      "category": "Utility",
-      "type": "cli",
-      "installManagement": "homebrew",
-      "configManagement": "unknown"
     },
     {
       "name": "tmux",
       "category": "Terminal",
       "type": "cli",
+      "description": "终端多路复用器，持久化会话与分屏协作。",
       "installManagement": "homebrew",
       "configManagement": "chezmoi"
     },
     {
-      "name": "wget",
+      "name": "Apifox",
+      "category": "Coding",
+      "type": "app",
+      "description": "API 接口设计、调试、Mock 与联调协作工具。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Proxyman",
       "category": "Utility",
+      "type": "app",
+      "description": "原生 macOS HTTPS 抓包、断点调试与接口重放。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Kaleidoscope",
+      "category": "Coding",
+      "type": "app",
+      "description": "macOS 文本、代码、目录与图片可视化 Diff 对比。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Azure CLI",
+      "category": "Infrastructure",
       "type": "cli",
+      "description": "管理 Azure 云资源、部署与环境诊断命令行。",
       "installManagement": "homebrew",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Maven",
+      "category": "Coding",
+      "type": "cli",
+      "description": "Java 后端多模块项目构建与依赖管理工具。",
+      "installManagement": "homebrew",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Go",
+      "category": "Runtime",
+      "type": "cli",
+      "description": "编译与运行轻量 CLI 工具及后端小服务。",
+      "installManagement": "homebrew",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Alfred",
+      "category": "Automation",
+      "type": "app",
+      "description": "全局快速启动器、剪贴板工作流与自定义命令入口。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Rectangle",
+      "category": "Automation",
+      "type": "app",
+      "description": "快捷键分屏与多窗口布局管理工具。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Stats",
+      "category": "Productivity",
+      "type": "app",
+      "description": "轻量菜单栏 CPU、内存、网络与电量实时监控。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "SwitchHosts",
+      "category": "Automation",
+      "type": "app",
+      "description": "快速切换多环境本地 hosts 配置方案。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Keka",
+      "category": "Productivity",
+      "type": "app",
+      "description": "轻量高效的 macOS 压缩与解压工具。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "DaisyDisk",
+      "category": "Productivity",
+      "type": "app",
+      "description": "可视化扫描磁盘占用并快速定位大文件缓存。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "Kap",
+      "category": "Productivity",
+      "type": "app",
+      "description": "开源轻量屏幕录制并导出 GIF / MP4。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "CopyQ",
+      "category": "Automation",
+      "type": "app",
+      "description": "支持搜索与分组的剪贴板历史管理器。",
+      "installManagement": "other",
+      "configManagement": "unknown"
+    },
+    {
+      "name": "PortKiller",
+      "category": "Utility",
+      "type": "app",
+      "description": "菜单栏查看本地占用端口并一键释放进程。",
+      "installManagement": "other",
       "configManagement": "unknown"
     }
   ]
