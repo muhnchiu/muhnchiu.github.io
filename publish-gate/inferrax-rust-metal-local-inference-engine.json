@@ -1,0 +1,20 @@
+{
+  "article": "inferrax-rust-metal-local-inference-engine",
+  "checked_at": "2026-12-31T03:18:27.730Z",
+  "content_sha256": "f46108e5f38fd3646e3bc37ec43afbe31510e5fa3b00cd51fcd5b193bcd7c946",
+  "status": "PASSED",
+  "checks": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+  },
+  "evidence": {
+    "G1": "关键架构、依赖、版本演进与缺陷均提供了可追溯的 GitHub 一手来源（仓库元数据、README.md、Cargo.toml、BENCHMARKS.md、LICENSE、Releases、具体提交哈希如 8d2cb24/a44f43d/c544b4f/cf96bb0 与 Issues #43/#44/#47/#53/#58/#66），并结合 Show HN #51022963 社区正反反馈交叉印证，未仅凭单一自述下定论。",
+    "G2": "全文明确标注了版本（v0.2.0、v0.1.0/v0.1.1）、关键日期（建仓 2026-12-22、各 Release 与提交时间）、元数据快照时间（截至 2026-12-31 的星标/Fork/Issues 与 HN 数据）及测试软硬件版本（M5 Max 64 GiB / macOS 27.3 / Metal 4.1、Rust 2024 / MSRV 1.87）。",
+    "G3": "作者单机 M5 Max 基准（320.6/274.9 tok/s、23.19 GiB/19 GiB、0 B swap、45.6x 加速比及与 LM Studio 口径差异）、Show HN 单点反馈（433 tok/s、0.2 tok/s、M3 慢于 Splash）以及 pre-M5 硬件未完成验证状态均在 TL;DR、正文与第 05 节事实边界中恰当降级限定，未夸大为跨硬件普遍结论。",
+    "G4": "结论与建议清晰界定了平台边界（仅限 Apple Silicon macOS、M5 与 M1–M4 硬件代差）、格式与模型边界（仅 MLX SafeTensors/.rax、不读 GGUF、仅 6 个模型家族）、并发与安全约束（共享 SLRU 池受活跃专家并集限制、需绑定 127.0.0.1 及核验 SHA-256），并给出明确的升级触发条件。",
+    "G5": "frontmatter（confidence: medium、2026-12-27 至 2026-12-31）、TL;DR、纵向时间线、横向对比表、一手证据表与 Action Items 在核心数据（建仓 6 天发布 v0.2.0 / 9 天快照、1,140 星 / 97 Fork / 34 Open Issues、6 个模型家族、23.19 GiB≈23.2 GiB、320.6/274.9 tok/s、MIT + Apache-2.0 surgecore）、缺陷编号与「持续观察/暂不替代主力栈」结论上保持一致无矛盾，且未见未脱敏敏感信息。"
+  }
+}
