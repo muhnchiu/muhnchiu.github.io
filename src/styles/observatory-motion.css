@@ -5,10 +5,16 @@
 .column-instrument svg { display: block; width: 100%; height: auto; }
 .radar-instrument figcaption,
 .column-instrument figcaption { text-align: center; color: var(--obs-muted); font: .68rem/1.6 var(--font-sans); letter-spacing: .06em; }
-.radar-sweep { transform-origin: 110px 85px; }
+.radar-sweep,
+.inst-spin-cw,
+.inst-spin-ccw,
+.inst-orbit { transform-box: view-box; transform-origin: 110px 85px; }
 .radar-echo { opacity: .65; }
 @keyframes instrument-sweep { to { transform:rotate(360deg); } }
 @keyframes instrument-echo { 0%,8% { opacity:1; } 25%,92% { opacity:.25; } 100% { opacity:1; } }
+@keyframes inst-stream { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes inst-pulse { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes inst-node-blip { 0%,12% { opacity: 1; } 30%,92% { opacity: 0.25; } 100% { opacity: 1; } }
 @keyframes instrument-ink { from { opacity:.2; } to { opacity:1; } }
 @keyframes instrument-rule { from { stroke-dashoffset:440; } to { stroke-dashoffset:0; } }
 @keyframes instrument-bar { from { transform:scaleY(0); } to { transform:scaleY(1); } }
@@ -17,8 +23,18 @@
 @media(prefers-reduced-motion:no-preference) and (min-width:721px) {
  .radar-sweep { animation:instrument-sweep 12s linear infinite; animation-play-state:paused; }
  .radar-echo { animation:instrument-echo 12s linear infinite; animation-play-state:paused; }.echo-two { animation-delay:3s; }.echo-three { animation-delay:6s; }.echo-four { animation-delay:9s; }
- [data-motion-instrument].motion-running :is(.radar-sweep,.radar-echo,.scan-line,.signal-point) { animation-play-state:running; }
- [data-motion-instrument]:not(.motion-running) :is(.scan-line,.signal-point) { animation-play-state:paused; }
+ .inst-spin-cw { animation:instrument-sweep 22s linear infinite; animation-play-state:paused; }
+ .inst-spin-ccw { animation:instrument-sweep 16s linear infinite reverse; animation-play-state:paused; }
+ .inst-orbit { animation:instrument-sweep 14s linear infinite; animation-play-state:paused; }
+ .inst-stream { animation:inst-stream 5.2s linear infinite; animation-play-state:paused; }
+ .inst-stream-1 { animation-delay:0s; }.inst-stream-2 { animation-delay:1.3s; }.inst-stream-3 { animation-delay:2.6s; }.inst-stream-4 { animation-delay:3.9s; }
+ .inst-bus { animation:inst-stream 8s linear infinite; animation-play-state:paused; }
+ .inst-meridian-pulse { animation:inst-stream 6s linear infinite; animation-play-state:paused; }
+ .inst-pulse { animation:inst-pulse 3.6s ease-in-out infinite; animation-play-state:paused; }
+ .inst-node { opacity:0.25; animation:inst-node-blip 8s linear infinite; animation-play-state:paused; }
+ .inst-node-1 { animation-delay:0s; }.inst-node-2 { animation-delay:2s; }.inst-node-3 { animation-delay:4s; }.inst-node-4 { animation-delay:6s; }
+ [data-motion-instrument].motion-running :is(.radar-sweep,.radar-echo,.scan-line,.signal-point,.inst-spin-cw,.inst-spin-ccw,.inst-orbit,.inst-stream,.inst-bus,.inst-meridian-pulse,.inst-pulse,.inst-node) { animation-play-state:running; }
+ [data-motion-instrument]:not(.motion-running) :is(.scan-line,.signal-point,.inst-spin-cw,.inst-spin-ccw,.inst-orbit,.inst-stream,.inst-bus,.inst-meridian-pulse,.inst-pulse,.inst-node) { animation-play-state:paused; }
  .instrument-arrived .horizon-sun { animation:instrument-ink 900ms ease-out both; }
  .instrument-arrived .horizon-axis { stroke-dasharray:440; animation:instrument-rule 900ms ease-out both; }
  .activity.instrument-arrived .bar { transform-origin:bottom; animation:instrument-bar 600ms cubic-bezier(.2,.7,.3,1) both; animation-delay:var(--bar-delay,0ms); }
@@ -41,9 +57,9 @@
 }
 /* One ongoing illustration per view: the LIVE label stays still. */
 html body .logo-dot { animation:none; }
-@media(prefers-reduced-motion:reduce) { @view-transition { navigation:none; } ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none!important; }.radar-sweep,.radar-echo { animation:none; } }
+@media(prefers-reduced-motion:reduce) { @view-transition { navigation:none; } ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none!important; }.radar-sweep,.radar-echo,.inst-spin-cw,.inst-spin-ccw,.inst-orbit,.inst-stream,.inst-bus,.inst-meridian-pulse,.inst-pulse,.inst-node { animation:none; }.inst-node { opacity:0.85; } }
 @media(prefers-reduced-motion:no-preference) and (min-width:721px) { .instrument-arrived .diagram-trace path { stroke-dasharray:1; animation:instrument-rule-unit 950ms ease-out both; }.instrument-arrived .diagram-trace { animation:instrument-ink 700ms ease-out both; }[data-motion-instrument]:not(.motion-running) :is(.horizon-axis,.horizon-sun,.diagram-trace,.diagram-trace path) { animation-play-state:paused; } }
 @keyframes instrument-rule-unit { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
-html.motion-suspended :is(.radar-sweep,.radar-echo,.scan-line,.signal-point,.horizon-axis,.horizon-sun,.diagram-trace,.diagram-trace path,.activity .bar) { animation-play-state:paused!important; }
+html.motion-suspended :is(.radar-sweep,.radar-echo,.scan-line,.signal-point,.horizon-axis,.horizon-sun,.diagram-trace,.diagram-trace path,.activity .bar,.inst-spin-cw,.inst-spin-ccw,.inst-orbit,.inst-stream,.inst-bus,.inst-meridian-pulse,.inst-pulse,.inst-node) { animation-play-state:paused!important; }
 /* Transition snapshots never intercept the next navigation or a scroll gesture. */
 ::view-transition { pointer-events:none; }

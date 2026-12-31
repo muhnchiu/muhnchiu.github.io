@@ -40,6 +40,10 @@ html body :is(.edition,.art-label) { font-family:var(--font-sans); font-weight:5
   border-bottom: 1px solid var(--obs-line);
   background: transparent;
 }
+.column-cover + .field-metrics {
+  margin-top: 0;
+  border-top: 0;
+}
 .field-metrics.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .field-metrics > div {
   padding: 18px 20px;
@@ -114,7 +118,5 @@ html body .observation-art { background:var(--obs-panel); background-image:none;
 html body :is(.stack-field,.about-field,.research-field) .collection-index > header { background:transparent; }
 html body .about-field .about-page .about-hero h1 span { color:var(--obs-text); }
 html body .stack-field .stack-page .hero-lede { color:var(--obs-muted); }
-html body .stack-field .stack-page .hero-stats { background:transparent; border:0; border-left:1px solid var(--obs-line); }
-@media(max-width:720px) { html body .stack-field .stack-page .hero-stats { border-left:0; border-top:1px solid var(--obs-line); border-bottom:1px solid var(--obs-line); } }
 html body :is(.radar-field,.research-field,.stack-field,.about-field,.search-field-frame) .collection-index.container { max-width:1200px; }
 html body :is(.radar-field .radar-report,.research-field .research-detail) { max-width:1200px; }
