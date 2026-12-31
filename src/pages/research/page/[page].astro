@@ -7,4 +7,4 @@ import {researchPage} from '../../../lib/research-pagination.mjs';
 export async function getStaticPaths(){const all=await loadResearchIndex();return Array.from({length:researchPage(all).totalPages-1},(_,i)=>({params:{page:String(i+2)},props:{all,page:i+2}}));}
 const {all,page}=Astro.props;
 ---
-<Base title={`洞见 · 第${page}页 — Meridian Chart`}><ResearchFrame><ResearchIndex {all} {page}/></ResearchFrame></Base>
+<Base title={`研究 · 第${page}页 — Meridian Chart`}><ResearchFrame><ResearchIndex {all} {page}/></ResearchFrame></Base>

@@ -1,7 +1,7 @@
 ---
 interface Props { kind: string; }
 const { kind } = Astro.props;
-const captions:Record<string,string> = {research:'信号 / 聚焦 / 判断',topics:'节点 / 关联 / 脉络',stack:'工具 / 连接 / 实践',about:'观察 / 回看 / 修正'};
+const captions:Record<string,string> = {research:'信号 / 聚焦 / 判断',topics:'节点 / 关联 / 议题',stack:'工具 / 连接 / 实践',about:'观察 / 回看 / 修正'};
 ---
 <figure class="column-instrument" data-motion-instrument aria-label={captions[kind]}><svg viewBox="0 0 220 180" aria-hidden="true">
 <path d="M20 145H200" fill="none" stroke="var(--obs-line)"/>

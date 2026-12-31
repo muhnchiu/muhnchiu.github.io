@@ -27,12 +27,12 @@ const highlights = latest?.data.highlights
   .sort((a, b) => signalPriority[a.signal] - signalPriority[b.signal]) ?? [];
 ---
 
-<Base title={`${radar.name} Radar — Meridian Chart`} description={radar.description}>
+<Base title={`${radar.label} — Meridian Chart`} description={radar.description}>
   <RadarFrame>
   <section class="category-page container">
     <header class="category-hero">
       <p class="eyebrow">{radar.id.toUpperCase()} RADAR</p>
-      <h1>{radar.name} Radar</h1>
+      <h1>{radar.label}</h1>
       <p>{radar.description}</p>
       <div class="active-line"><span></span>{latest ? `ACTIVE · LATEST REPORT ${displayRadarDate(latest.data.date)}` : 'PENDING · NO PUBLISHED REPORT'}</div>
     </header>
@@ -46,7 +46,7 @@ const highlights = latest?.data.highlights
       <section class="category-section"><div class="section-heading"><div><p class="section-label">LATEST HIGHLIGHTS</p><h2>本期重点信号</h2></div></div><div class="highlights">
         {highlights.map((highlight, index) => <a href={`/radar/${radar.id}/${formatRadarDate(latest.data.date)}`}><span>{String(index + 1).padStart(2, '0')}</span><em class={`signal-${highlight.action}`}>{actions[highlight.action]}</em><div><strong>{highlight.title}</strong><small>{highlight.type.toUpperCase()}{highlight.topic && ` · ${getTopicLabel(highlight.topic)}`}</small></div><i>→</i></a>)}
       </div></section>
-    </> : <section class="category-section empty-state"><p>尚未发布 {radar.name} Radar。后续公开日报将收录在这里。</p></section>}
+    </> : <section class="category-section empty-state"><p>尚未发布 {radar.label}。后续公开日报将收录在这里。</p></section>}
 
     <RadarArchive reports={reports} radar={radar.id} />
   </section>

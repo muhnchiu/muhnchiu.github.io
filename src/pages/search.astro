@@ -5,14 +5,14 @@ import FieldIcon from '../components/FieldIcon.astro';
 import SearchFrame from '../components/SearchFrame.astro';
 import { topicRegistry } from '../data/topics';
 
-const suggestedSlugs = ['agent-systems', 'local-ai', 'ai-coding', 'rag-knowledge', 'developer-tools', 'inference'];
+const suggestedSlugs = ['agent-systems', 'ai-coding', 'inference', 'frontier-models', 'developer-tools', 'ai-security'];
 const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => topic.slug === slug)).filter((topic) => topic !== undefined);
 ---
 
 <Base title="搜索 | Meridian Chart" description="在 Meridian Chart 的技术情报、深度研究、长期议题与公开工作栈之间检索信号、判断与工具。" noindex>
   <SearchFrame>
   <div class="search-page collection-index container">
-    <ColumnCover title="搜索" eyebrow="SEARCH / 观测索引" description="在雷达、洞见、脉络与方略之间，找回值得留下的信号与判断。" />
+    <ColumnCover title="搜索" eyebrow="SEARCH / 观测索引" description="在雷达、研究、议题与工具之间，找回值得留下的信号与判断。" />
 
     <form class="search-form" role="search" action="/search/" method="get">
       <label for="site-search-input">搜索 Meridian Chart</label>
@@ -22,14 +22,14 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
 
     <div class="type-filters" role="group" aria-label="筛选内容类型">
       <button type="button" data-type="all" aria-pressed="true">全部</button>
-      <button type="button" data-type="research" aria-pressed="false">洞见</button>
+      <button type="button" data-type="research" aria-pressed="false">研究</button>
       <button type="button" data-type="radar" aria-pressed="false">雷达</button>
-      <button type="button" data-type="topic" aria-pressed="false">脉络</button>
-      <button type="button" data-type="stack" aria-pressed="false">方略</button>
+      <button type="button" data-type="topic" aria-pressed="false">议题</button>
+      <button type="button" data-type="stack" aria-pressed="false">工具</button>
     </div>
 
     <section class="search-home" id="search-home" aria-labelledby="explore-heading">
-      <div class="section-heading"><p class="eyebrow">START EXPLORING</p><h2 id="explore-heading">从一条脉络开始</h2></div>
+      <div class="section-heading"><p class="eyebrow">START EXPLORING</p><h2 id="explore-heading">从一个议题开始</h2></div>
       <p class="explore-intro">从一个长期议题开始，沿着情报与研究继续追踪。</p>
       <div class="suggestions">
         {suggestions.map((topic, index) => <a href={`/topics/${topic.slug}/`}><span class="suggestion-number">{String(index + 1).padStart(2, '0')}</span><div class="suggestion-copy"><strong>{topic.name}</strong><p>{topic.description}</p></div><span class="suggestion-arrow" aria-hidden="true">↗</span></a>)}
@@ -62,7 +62,7 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
   const noResults = document.querySelector<HTMLElement>('#no-results');
   const loading = document.querySelector<HTMLElement>('#index-loading');
   const error = document.querySelector<HTMLElement>('#index-error');
-  const labels = { result: '的搜索结果', item: '项', radar: '雷达', research: '洞见', topic: '脉络', stack: '方略', core: '核心', environment: '环境', radarCount: '篇雷达', researchCount: '篇研究' };
+  const labels = { result: '的搜索结果', item: '项', radar: '雷达', research: '研究', topic: '议题', stack: '工具', core: '核心', environment: '环境', radarCount: '篇雷达', researchCount: '篇研究' };
   const locale = (value: LocalizedText) => value.hans;
   let documents: SearchDocument[] = [];
   let loaded = false;

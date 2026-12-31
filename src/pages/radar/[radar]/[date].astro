@@ -4,7 +4,8 @@ import RadarFrame from '../../../components/RadarFrame.astro';
 import RadarViewNav from '../../../components/RadarViewNav.astro';
 import Base from '../../../layouts/Base.astro';
 import ContextNavigation from '../../../components/ContextNavigation.astro';
-import { getTopicLabel, isCanonicalTopic, topicSlugsForRadar } from '../../../data/topics';
+import { radarCatalog } from '../../../data/radar';
+import { getTopicLabel, isCanonicalTopic, resolveTopicSlug, topicSlugsForRadar } from '../../../data/topics';
 import { getRelatedResearch, getRelatedTopics, loadRelationContext } from '../../../lib/relations';
 
 export async function getStaticPaths() {
@@ -40,8 +41,9 @@ const { entry, prevReport, nextReport } = Astro.props;
 const { Content, headings } = await render(entry);
 const sections = headings.filter(h => h.depth === 2);
 const date = entry.data.date.toISOString().slice(0, 10);
+const radarLabel = radarCatalog.find((item) => item.id === entry.data.radar)?.label ?? entry.data.radar;
 const topicSlugs = topicSlugsForRadar(entry);
-const canonicalTopics = topicSlugs.filter(isCanonicalTopic);
+const canonicalTopics = [...new Set(topicSlugs.map(resolveTopicSlug))].filter(isCanonicalTopic);
 const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
 const hasSecondaryMetadata = historicalTopics.length > 0 || (entry.data.tags?.length ?? 0) > 0 || (entry.data.events?.length ?? 0) > 0;
 const relatedResearch = getRelatedResearch(entry, await loadRelationContext());
@@ -53,8 +55,8 @@ const relatedTopics = getRelatedTopics(entry);
   <article class="radar-report container">
     <RadarViewNav />
     <header class="report-header">
-      <a class="report-back" href={`/radar/${entry.data.radar}/`}>← 返回分类雷达</a>
-      <p class="eyebrow">{entry.data.radar.toUpperCase()} RADAR　/　DAILY</p>
+      <a class="report-back" href={`/radar/${entry.data.radar}/`}>← 返回{radarLabel}</a>
+      <p class="eyebrow">{radarLabel}　/　DAILY</p>
       <p class="report-date">{date.replaceAll('-', '.')}</p>
       <h1>{entry.data.title}</h1>
       <p class="description">{entry.data.description ?? entry.data.verdict}</p>

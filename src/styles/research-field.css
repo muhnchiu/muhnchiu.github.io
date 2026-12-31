@@ -23,7 +23,8 @@
 .file-arrow { color:var(--obs-gold); font-size:1.25rem; }.research-card:hover h3 { color:var(--obs-gold); }
 .research-field .category-filter { margin-bottom:36px; padding:16px 0; border-bottom:1px solid var(--border-subtle); }
 .category-filter summary { cursor:pointer; font-size:.9rem; color:var(--text-secondary); }
-.research-field .filter-bar { margin:18px 0 0; gap:8px; }
+.research-field .filter-bar { margin:0; gap:8px; }
+.research-field .filter-cat small { margin-left:4px; font-family:var(--font-mono); font-size:.7rem; opacity:.75; }
 .research-field .filter-cat { border-radius:0; background:transparent; font-size:.82rem; }
 .research-field .filter-cat.active { color:var(--obs-on-accent); background:var(--obs-gold); border-color:var(--obs-gold); }
 .research-field .reading-meta { font-family:var(--font-mono); font-size:.78rem; }

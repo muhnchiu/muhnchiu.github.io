@@ -1,33 +1,47 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { formatRadarDate } from './radar';
-import { topicRegistry } from './topic-registry';
+import { resolveTopicSlug, topicRegistry, topicSlugAliases } from './topic-registry';
 import type { TopicDefinition, TopicGroup, TopicStatus } from './topic-types';
 
-export { topicRegistry } from './topic-registry';
+export { resolveTopicSlug, topicRegistry, topicSlugAliases } from './topic-registry';
 export type { TopicDefinition, TopicGroup, TopicStatus } from './topic-types';
 
 type RadarEntry = CollectionEntry<'radar'>;
 type ResearchEntry = CollectionEntry<'research'>;
 
 export const topicGroups: Array<{ id: TopicGroup; name: string; eyebrow: string }> = [
-  { id: 'models', name: '模型与智能', eyebrow: 'AI / MODELS' },
-  { id: 'systems', name: '智能系统', eyebrow: 'AI / SYSTEMS' },
-  { id: 'tools', name: '工具与工程', eyebrow: 'DEVELOPMENT' },
-  { id: 'security', name: '安全与前沿', eyebrow: 'SECURITY / RESEARCH' },
+  { id: 'models', name: '模型与推理', eyebrow: '01 / MODELS & INFERENCE' },
+  { id: 'systems', name: '智能体与编码', eyebrow: '02 / AGENTS & CODING' },
+  { id: 'tools', name: '工程与生态', eyebrow: '03 / ENGINEERING & ECONOMICS' },
+  { id: 'security', name: '安全与边界', eyebrow: '04 / SECURITY & BOUNDARY' },
 ];
 
 const registryBySlug = new Map(topicRegistry.map((topic) => [topic.slug, topic]));
+const groupNameById = new Map(topicGroups.map((group) => [group.id, group.name]));
+
+export function getTopicGroupName(group: TopicGroup): string {
+  return groupNameById.get(group) ?? group;
+}
+
+export function getDomainsForTopics(slugs: string[]): string[] {
+  const matchedGroups = new Set<TopicGroup>();
+  for (const slug of getCanonicalTopicSlugs(slugs)) {
+    const group = registryBySlug.get(slug)?.group;
+    if (group) matchedGroups.add(group);
+  }
+  return topicGroups.filter((group) => matchedGroups.has(group.id)).map((group) => group.name);
+}
 
 export function getTopicDefinition(slug: string): TopicDefinition | undefined {
-  return registryBySlug.get(slug);
+  return registryBySlug.get(resolveTopicSlug(slug));
 }
 
 export function isCanonicalTopic(slug: string): boolean {
-  return registryBySlug.has(slug);
+  return registryBySlug.has(resolveTopicSlug(slug));
 }
 
 export function getCanonicalTopicSlugs(slugs: string[]): string[] {
-  return [...new Set(slugs)].filter(isCanonicalTopic);
+  return [...new Set(slugs.map(resolveTopicSlug))].filter((slug) => registryBySlug.has(slug));
 }
 
 export function getTopicName(slug: string): string {
@@ -40,7 +54,7 @@ export function topicSlugsForRadar(entry: RadarEntry): string[] {
   return [...new Set([
     ...entry.data.topics,
     ...entry.data.highlights.map((highlight) => highlight.topic).filter((topic): topic is string => Boolean(topic)),
-  ])];
+  ].map(resolveTopicSlug))];
 }
 
 export interface RelatedRadarReport {
@@ -71,7 +85,7 @@ export interface TopicAggregate {
 }
 
 const radarLabels: Record<RadarEntry['data']['radar'], string> = {
-  ai: 'AI Radar', dev: 'Developer Radar', security: 'Security Radar', app: 'App Radar', skill: 'Skill Radar',
+  ai: 'AI 雷达', dev: '开发雷达', security: '安全雷达', app: '软件雷达', skill: 'Skills 雷达',
 };
 
 export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: ResearchEntry[]): TopicAggregate[] {
@@ -110,7 +124,7 @@ export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: Res
         updated: entry.data.updated ?? date,
         verdict: entry.data.verdict,
         href: `/radar/${radar}/${formatRadarDate(date)}/`,
-        matchedHighlights: entry.data.highlights.filter((highlight) => highlight.topic === slug),
+        matchedHighlights: entry.data.highlights.filter((highlight) => highlight.topic && resolveTopicSlug(highlight.topic) === slug),
       });
       radarByTopic.set(slug, reports);
       recordActivity(slug, entry.data.updated ?? date);
@@ -118,7 +132,7 @@ export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: Res
   }
 
   for (const entry of researchEntries.filter(({ data }) => data.publish)) {
-    const slugs = [...new Set(entry.data.topics)];
+    const slugs = [...new Set(entry.data.topics.map(resolveTopicSlug))];
     recordCoOccurrences(slugs);
     for (const slug of slugs) {
       const research = researchByTopic.get(slug) ?? new Map<string, ResearchEntry>();

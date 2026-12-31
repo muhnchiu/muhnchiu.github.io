@@ -29,7 +29,7 @@ const sevenDayActivity = latestDate ? Array.from({ length: 7 }, (_, index) => {
 const activityMax = Math.max(...sevenDayActivity.map((day) => day.count), 1);
 ---
 
-<Base title="Radar — Meridian Chart" description="Continuous Technology Scanning">
+<Base title="雷达｜每日观测 — Meridian Chart" description="每日扫描五类技术信号，追踪 AI、开发、安全、软件与 Skills 的变化。">
   <RadarFrame>
   <section class="radar-dashboard collection-index container">
     <ColumnCover title="雷达" eyebrow="RADAR / 每日观测" description="捕捉技术世界的变化，辨认值得留意的信号。" />
@@ -48,15 +48,15 @@ const activityMax = Math.max(...sevenDayActivity.map((day) => day.count), 1);
     </div></section>
 
     <section class="dashboard-section split-section"><div><div class="collection-section-heading"><div><p class="section-label">HIGH SIGNAL</p><h2>值得关注的信号</h2></div></div><div class="highlights">
-      {highSignals.length ? highSignals.map((highlight, index) => <a href={`/radar/${highlight.radar}/${formatRadarDate(highlight.date)}`} class="highlight"><span>{String(index + 1).padStart(2, '0')}</span><em class={`signal-${highlight.action}`}>{actionLabels[highlight.action]}</em><small>{highlight.radar.toUpperCase()} / {highlight.type.toUpperCase()}</small><strong>{highlight.title}</strong><i>→</i></a>) : <p class="empty">尚无已发布的高信号。</p>}
+      {highSignals.length ? highSignals.map((highlight, index) => <a href={`/radar/${highlight.radar}/${formatRadarDate(highlight.date)}`} class="highlight"><span>{String(index + 1).padStart(2, '0')}</span><em class={`signal-${highlight.action}`}>{actionLabels[highlight.action]}</em><small>{radarCatalog.find((item) => item.id === highlight.radar)?.name ?? highlight.radar} / {highlight.type.toUpperCase()}</small><strong>{highlight.title}</strong><i>→</i></a>) : <p class="empty">尚无已发布的高信号。</p>}
     </div></div><div><div class="collection-section-heading"><div><p class="section-label">7 DAY ACTIVITY</p><h2>近七日信号</h2></div></div><div class="activity" data-motion-once>
       {sevenDayActivity.length ? sevenDayActivity.map((day, index) => <div class="activity-day" style={`--bar-delay: ${index * 55}ms`}><span class="bar" style={`height: ${Math.max((day.count / activityMax) * 100, day.count ? 10 : 2)}%`}></span><b>{day.count}</b><small>{formatRadarDate(day.date).slice(5).replace('-', '.')}</small></div>) : <p class="empty">尚无日报数据。</p>}
     </div></div></section>
 
     <section class="dashboard-section split-section reports-status"><div><div class="collection-section-heading"><div><p class="section-label">RECENT REPORTS</p><h2>最新日报</h2></div></div><div class="reports">
-      {reports.length ? reports.slice(0, 8).map((report) => <a href={`/radar/${report.data.radar}/${formatRadarDate(report.data.date)}`}><span>{displayRadarDate(report.data.date).slice(5)}</span><strong>{report.data.radar.toUpperCase()} Radar</strong><small>{report.data.signalCount} SIGNALS</small><i>→</i></a>) : <p class="empty">尚无已发布的日报。</p>}
+      {reports.length ? reports.slice(0, 8).map((report) => <a href={`/radar/${report.data.radar}/${formatRadarDate(report.data.date)}`}><span>{displayRadarDate(report.data.date).slice(5)}</span><strong>{radarCatalog.find((item) => item.id === report.data.radar)?.label ?? report.data.radar}</strong><small>{report.data.signalCount} SIGNALS</small><i>→</i></a>) : <p class="empty">尚无已发布的日报。</p>}
     </div></div><div><div class="collection-section-heading"><div><p class="section-label">SYSTEM STATUS</p><h2>雷达状态</h2></div></div><div class="system-status-list">
-      {radarCatalog.map((radar) => <div><span>{radar.name} Radar</span><b class={reports.some((report) => report.data.radar === radar.id) ? 'active' : 'pending'}>{reports.some((report) => report.data.radar === radar.id) ? 'ACTIVE' : 'PENDING'}</b></div>)}
+      {radarCatalog.map((radar) => <div><span>{radar.label}</span><b class={reports.some((report) => report.data.radar === radar.id) ? 'active' : 'pending'}>{reports.some((report) => report.data.radar === radar.id) ? 'ACTIVE' : 'PENDING'}</b></div>)}
     </div></div></section>
   </section>
   </RadarFrame>

@@ -3,7 +3,7 @@ import ColumnInstrument from './ColumnInstrument.astro';
 import RadarInstrument from './RadarInstrument.astro';
 interface Props { title: string; eyebrow: string; description: string; }
 const { title, eyebrow, description } = Astro.props;
-const instruments:Record<string,string> = {'雷达':'radar','洞见':'research','脉络':'topics','方略':'stack','自省':'about'};
+const instruments:Record<string,string> = {'雷达':'radar','研究':'research','议题':'topics','工具':'stack','关于':'about'};
 const instrument = instruments[title];
 ---
 <header class:list={["column-cover", {"has-instrument": Boolean(instrument)}]}><p class="column-kicker">{eyebrow}</p><h1>{title}</h1><p class="column-description">{description}</p>{instrument === 'radar' ? <RadarInstrument /> : instrument && <ColumnInstrument kind={instrument} />}</header>

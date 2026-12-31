@@ -8,10 +8,10 @@ const topics = await loadTopics();
 const displayDate = (date?: Date) => date ? date.toISOString().slice(0, 10) : '尚在观察';
 ---
 
-<Base title="脉络｜长期议题 — Meridian Chart" description="不是追逐每一则新闻，而是持续追踪那些正在改变技术与工作的长期变量。">
+<Base title="议题｜核心议题 — Meridian Chart" description="沿着 4 大主域与 8 个核心议题，持续追踪那些正在改变技术与工作的长期变量。">
   <TopicsFrame>
   <section class="topics-index collection-index container">
-    <ColumnCover title="脉络" eyebrow="TOPICS / 长期议题" description="沿着长期议题，追踪技术变化之间的联系。" />
+    <ColumnCover title="议题" eyebrow="TOPICS / 核心议题" description="按 4 大主域与 8 个核心议题，追踪技术变化之间的联系。" />
 
     <nav class="topics-nav" aria-label="议题分类">{topicGroups.map(group => <a href={`#group-${group.id}`}>{group.name}<span>{topics.filter(topic => topic.group === group.id).length}</span></a>)}</nav>
     <div class="topic-groups">

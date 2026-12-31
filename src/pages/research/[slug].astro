@@ -4,7 +4,7 @@ import ResearchFrame from '../../components/ResearchFrame.astro';
 import Base from '../../layouts/Base.astro';
 import ContextNavigation from '../../components/ContextNavigation.astro';
 import { statusLabel, confidenceLabel, formatDate } from '../../data/research';
-import { getTopicLabel, isCanonicalTopic } from '../../data/topics';
+import { getDomainsForTopics, getTopicLabel, isCanonicalTopic, resolveTopicSlug } from '../../data/topics';
 import { getDeclaredSourceRadarHref, getRelatedRadars, getRelatedResearchByTopics, getRelatedTopics, loadRelationContext } from '../../lib/relations';
 
 // Static paths from published research
@@ -29,7 +29,8 @@ const createdStr = formatDate(entry.data.created);
 const updatedStr = formatDate(entry.data.updated);
 const isUpdated = entry.data.updated.getTime() !== entry.data.created.getTime();
 const isArchived = entry.data.status === 'archived';
-const topicSlugs = [...new Set(entry.data.topics)];
+const domains = getDomainsForTopics(entry.data.topics);
+const topicSlugs = [...new Set(entry.data.topics.map(resolveTopicSlug))];
 const canonicalTopics = topicSlugs.filter(isCanonicalTopic);
 const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
 ---
@@ -39,9 +40,9 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
   <article class="research-detail container">
     <header class="research-header">
       <p class="breadcrumb">
-        <a href="/research">深度研究</a>
+        <a href="/research">研究</a>
         <span class="sep">/</span>
-        <span>{entry.data.category.join(' · ')}</span>
+        <span>{domains.join(' · ') || entry.data.category.join(' · ')}</span>
       </p>
       <h1>{entry.data.title}</h1>
       <p class="subtitle">{entry.data.subtitle}</p>

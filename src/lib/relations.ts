@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { formatRadarDate } from '../data/radar';
-import { getCanonicalTopicSlugs, getTopicDefinition, isCanonicalTopic, topicSlugsForRadar } from '../data/topics';
+import { getCanonicalTopicSlugs, getTopicDefinition, isCanonicalTopic, resolveTopicSlug, topicSlugsForRadar } from '../data/topics';
 
 type RadarEntry = CollectionEntry<'radar'>;
 type ResearchEntry = CollectionEntry<'research'>;
@@ -29,11 +29,19 @@ export interface TopicFlowStep {
 }
 
 const radarName: Record<RadarEntry['data']['radar'], string> = {
-  ai: 'AI Radar',
-  dev: 'Developer Radar',
-  app: 'App Radar',
-  security: 'Security Radar',
-  skill: 'Skill Radar',
+  ai: 'AI 雷达',
+  dev: '开发雷达',
+  app: '软件雷达',
+  security: '安全雷达',
+  skill: 'Skills 雷达',
+};
+
+const radarSourceAliases: Record<RadarEntry['data']['radar'], string[]> = {
+  ai: ['AI Radar', 'AI 雷达'],
+  dev: ['Developer Radar', 'Dev Radar', '开发雷达'],
+  app: ['App Radar', '软件雷达'],
+  security: ['Security Radar', '安全雷达'],
+  skill: ['Skill Radar', 'Skills Radar', 'Skills 雷达'],
 };
 
 const dayKey = (date: Date) => date.toISOString().slice(0, 10);
@@ -46,7 +54,7 @@ const radarKey = (entry: RadarEntry) => `${entry.data.radar}/${formatRadarDate(e
 const signalWeight = { critical: 4, high: 3, medium: 2, low: 1 } as const;
 const matchingSignalWeight = (entry: RadarEntry, topics: string[]) => Math.max(0,
   ...entry.data.highlights
-    .filter((highlight) => highlight.topic && topics.includes(highlight.topic))
+    .filter((highlight) => highlight.topic && topics.includes(resolveTopicSlug(highlight.topic)))
     .map((highlight) => signalWeight[highlight.signal]));
 
 export function getRelatedTopics(entry: RadarEntry | ResearchEntry, limit = 3): string[] {
@@ -64,7 +72,7 @@ export async function loadRelationContext(): Promise<RelationContext> {
 
 function radarRelation(entry: RadarEntry, sharedTopics: string[]): IntelligenceRelation {
   const matchingHighlights = entry.data.highlights
-    .filter((highlight) => highlight.topic && sharedTopics.includes(highlight.topic));
+    .filter((highlight) => highlight.topic && sharedTopics.includes(resolveTopicSlug(highlight.topic)));
   return {
     kind: 'radar',
     href: `/radar/${radarKey(entry)}/`,
@@ -112,7 +120,7 @@ export function getDeclaredSourceRadarHref(entry: ResearchEntry, context: Relati
   if (!entry.data.publish) return undefined;
   const declared = entry.data.source.trim().toLowerCase();
   const radar = context.radars.find((candidate) => candidate.data.publish
-    && `${radarName[candidate.data.radar]} ${dayKey(candidate.data.date)}`.toLowerCase() === declared
+    && radarSourceAliases[candidate.data.radar].some((label) => `${label} ${dayKey(candidate.data.date)}`.toLowerCase() === declared)
     && overlap(entry.data.topics, topicSlugsForRadar(candidate)).length > 0);
   return radar && radarRelation(radar, overlap(entry.data.topics, topicSlugsForRadar(radar))).href;
 }
@@ -152,22 +160,23 @@ export function getRelatedResearchByTopics(entry: ResearchEntry, context: Relati
 }
 
 export function getTopicFlow(topic: string, context: RelationContext): TopicFlowStep[] {
-  if (!isCanonicalTopic(topic)) return [];
-  const radars = context.radars.filter((entry) => entry.data.publish && getRelatedTopics(entry, Infinity).includes(topic))
+  const canonical = resolveTopicSlug(topic);
+  if (!isCanonicalTopic(canonical)) return [];
+  const radars = context.radars.filter((entry) => entry.data.publish && getRelatedTopics(entry, Infinity).includes(canonical))
     .sort((a, b) => a.data.date.getTime() - b.data.date.getTime() || radarKey(a).localeCompare(radarKey(b)));
-  const research = context.research.filter((entry) => entry.data.publish && getCanonicalTopicSlugs(entry.data.topics).includes(topic))
+  const research = context.research.filter((entry) => entry.data.publish && getCanonicalTopicSlugs(entry.data.topics).includes(canonical))
     .sort((a, b) => b.data.created.getTime() - a.data.created.getTime() || a.data.slug.localeCompare(b.data.slug));
   if (!radars.length && !research.length) return [];
 
   const steps: TopicFlowStep[] = [];
   const first = radars[0];
   if (first) steps.push({ stage: '最早记录', date: first.data.date, title: first.data.title,
-    href: `/radar/${radarKey(first)}/`, source: '首次进入 Radar' });
+    href: `/radar/${radarKey(first)}/`, source: '首次进入雷达' });
 
-  const latestHigh = [...radars].reverse().find((entry) => matchingSignalWeight(entry, [topic]) >= signalWeight.high
+  const latestHigh = [...radars].reverse().find((entry) => matchingSignalWeight(entry, [canonical]) >= signalWeight.high
     && radarKey(entry) !== (first && radarKey(first)));
   if (latestHigh) {
-    const highlight = latestHigh.data.highlights.find((item) => item.topic === topic
+    const highlight = latestHigh.data.highlights.find((item) => item.topic && resolveTopicSlug(item.topic) === canonical
       && signalWeight[item.signal] >= signalWeight.high);
     steps.push({ stage: '近期信号', date: latestHigh.data.date, title: highlight?.title ?? latestHigh.data.title,
       href: `/radar/${radarKey(latestHigh)}/`, source: radarName[latestHigh.data.radar] });
@@ -175,24 +184,25 @@ export function getTopicFlow(topic: string, context: RelationContext): TopicFlow
 
   const deepDive = research[0];
   if (deepDive) steps.push({ stage: '深度研究', date: deepDive.data.created, title: deepDive.data.title,
-    href: `/research/${deepDive.data.slug}/`, source: 'Research' });
+    href: `/research/${deepDive.data.slug}/`, source: '研究' });
 
-  const status = getTopicDefinition(topic)?.status;
-  if (status) steps.push({ stage: '当前状态', title: status.toUpperCase(), source: 'Topic Registry' });
+  const status = getTopicDefinition(canonical)?.status;
+  if (status) steps.push({ stage: '当前状态', title: status === 'active' ? '核心追踪' : status === 'watch' ? '观察议题' : status.toUpperCase(), source: '议题注册表' });
   return steps;
 }
 
 export function getTopicTimeline(topic: string, context: RelationContext, limit = 12): IntelligenceRelation[] {
-  if (!isCanonicalTopic(topic)) return [];
+  const canonical = resolveTopicSlug(topic);
+  if (!isCanonicalTopic(canonical)) return [];
   const entries = new Map<string, IntelligenceRelation>();
   for (const radar of context.radars.filter(({ data }) => data.publish)) {
-    if (topicSlugsForRadar(radar).includes(topic)) {
-      entries.set(`radar:${radarKey(radar)}`, radarRelation(radar, [topic]));
+    if (topicSlugsForRadar(radar).includes(canonical)) {
+      entries.set(`radar:${radarKey(radar)}`, radarRelation(radar, [canonical]));
     }
   }
   for (const research of context.research.filter(({ data }) => data.publish)) {
-    if (research.data.topics.includes(topic)) {
-      entries.set(`research:${research.data.slug}`, researchRelation(research, [topic]));
+    if (research.data.topics.map(resolveTopicSlug).includes(canonical)) {
+      entries.set(`research:${research.data.slug}`, researchRelation(research, [canonical]));
     }
   }
   return [...entries.values()]

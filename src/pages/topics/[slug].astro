@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TopicsFrame from '../../components/TopicsFrame.astro';
-import { loadTopicRoutes, topicGroups } from '../../data/topics';
+import { getDomainsForTopics, loadTopicRoutes, topicGroups } from '../../data/topics';
 
 
 export async function getStaticPaths() {
@@ -22,8 +22,8 @@ const groupName = topicGroups.find((group) => group.id === topic.group)?.name;
   <TopicsFrame>
   <article class="topic-detail container">
     <header class="topic-hero">
-      <a class="back-link" href="/topics/">← 长期议题</a>
-      <p class="eyebrow">{topic.canonical ? `TOPIC FILE / ${groupName}` : 'HISTORICAL TOPIC / ARCHIVE'}</p>
+      <a class="back-link" href="/topics/">← 核心议题</a>
+      <p class="eyebrow">{topic.canonical ? `TOPIC FILE / ${groupName}${topic.status === 'watch' ? ' · 观察议题' : ''}` : 'HISTORICAL TOPIC / ARCHIVE'}</p>
       <h1>{topic.name}</h1>
 
       <p class="description">{topic.description}</p>
@@ -48,7 +48,7 @@ const groupName = topicGroups.find((group) => group.id === topic.group)?.name;
           {topic.relatedResearch.slice(0, 3).map((entry) => (
             <a class="content-row" href={`/research/${entry.data.slug}/`}>
               <div class="row-meta"><span>RESEARCH</span><time>{displayDate(entry.data.updated)}</time></div>
-              <div class="row-copy"><h3>{entry.data.title}</h3><p>{entry.data.subtitle}</p><small>{entry.data.category.join(' · ')}</small></div>
+              <div class="row-copy"><h3>{entry.data.title}</h3><p>{entry.data.subtitle}</p><small>{getDomainsForTopics(entry.data.topics).join(' · ') || entry.data.category.join(' · ')}</small></div>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
           ))}

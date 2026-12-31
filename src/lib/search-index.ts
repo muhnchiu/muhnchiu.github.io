@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import OpenCC from 'opencc-js';
 import stack from '../data/stack.json';
 import { radarCatalog } from '../data/radar';
-import { aggregateTopics, getCanonicalTopicSlugs, getTopicName, topicRegistry, topicSlugsForRadar } from '../data/topics';
+import { aggregateTopics, getCanonicalTopicSlugs, getDomainsForTopics, getTopicGroupName, getTopicName, topicRegistry, topicSlugsForRadar } from '../data/topics';
 
 export type SearchType = 'radar' | 'research' | 'topic' | 'stack';
 export type LocalizedText = { hans: string; hant: string };
@@ -40,6 +40,15 @@ const stackCategories: Record<string, string> = {
   Infrastructure: '基础设施', Productivity: '生产力', Creative: '创意',
   Communication: '通信', Browser: '浏览器', Network: '网络', Utility: '工具',
   DevOps: '运维', Runtime: '运行时', Media: '影音', Other: '其他',
+};
+
+const stackGroups: Record<string, string> = {
+  AI: 'AI',
+  Coding: '开发与终端', Terminal: '开发与终端', Runtime: '开发与终端', DevOps: '开发与终端', Infrastructure: '开发与终端',
+  Productivity: '效率与自动化', Automation: '效率与自动化', Knowledge: '效率与自动化',
+  Communication: '通信与浏览', Browser: '通信与浏览', Network: '通信与浏览',
+  Utility: '系统工具', Other: '系统工具',
+  Creative: '创作与影音', Media: '创作与影音',
 };
 
 function plainText(value: string): string {
@@ -82,7 +91,9 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
   const radarDocuments: SearchDocument[] = radars.map((entry) => {
     const data = entry.data;
     const date = isoDate(data.date);
-    const radarType = radarCatalog.find(({ id }) => id === data.radar)?.name ?? data.radar;
+    const radarEntry = radarCatalog.find(({ id }) => id === data.radar);
+    const radarType = radarEntry?.name ?? data.radar;
+    const radarLabel = radarEntry?.label ?? radarType;
     return {
       id: `radar:${data.radar}:${date}`,
       type: 'radar',
@@ -92,8 +103,8 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
       date,
       topics: topicRefs(topicSlugsForRadar(entry)),
       tags: localizeAll(data.tags ?? []),
-      category: localize(radarType),
-      keywords: localizeAll([data.radar, radarType, date]),
+      category: localize(radarLabel),
+      keywords: localizeAll([data.radar, radarType, radarLabel, date]),
       headings: localizeAll(data.highlights.map((highlight) => highlight.title)),
       aliases: [],
       radarType: localize(radarType),
@@ -103,6 +114,7 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
   const researchDocuments: SearchDocument[] = research.map((entry) => {
     const data = entry.data;
     const excerpt = researchExcerpt(entry.body);
+    const domains = getDomainsForTopics(data.topics);
     return {
       id: `research:${data.slug}`,
       type: 'research',
@@ -112,17 +124,20 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
       date: isoDate(data.updated),
       topics: topicRefs(data.topics),
       tags: localizeAll(data.tags),
-      category: localize(data.category.join(' · ')),
-      keywords: localizeAll([data.slug, ...data.category]),
+      category: localize(domains.join(' · ') || data.category.join(' · ')),
+      keywords: localizeAll([data.slug, ...domains, ...data.category]),
       headings: localizeAll(researchHeadings(entry.body)),
       ...(excerpt ? { excerpt: localize(excerpt) } : {}),
       aliases: [],
     };
   });
 
-  const topicDocuments: SearchDocument[] = topicRegistry.map((topic) => {
+  const topicDocuments: SearchDocument[] = topicRegistry
+    .filter((topic) => topic.status === 'active')
+    .map((topic) => {
     const counts = topicCounts.get(topic.slug);
-    const aliases = 'aliases' in topic && Array.isArray(topic.aliases) ? topic.aliases as string[] : [];
+    const aliases = topic.aliases ?? [];
+    const groupName = getTopicGroupName(topic.group);
     return {
       id: `topic:${topic.slug}`,
       type: 'topic',
@@ -131,8 +146,8 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
       description: localize(topic.description),
       topics: [],
       tags: [],
-      category: localize(topic.group),
-      keywords: localizeAll([topic.slug, topic.slug.replaceAll('-', ' ')]),
+      category: localize(groupName),
+      keywords: localizeAll([topic.slug, topic.slug.replaceAll('-', ' '), groupName]),
       headings: [],
       aliases: localizeAll(aliases),
       radarCount: counts?.radarCount ?? 0,
@@ -145,17 +160,18 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
     const management = [item.installManagement === 'homebrew' ? 'Homebrew' : '',
       item.configManagement === 'chezmoi' ? 'chezmoi' : ''].filter(Boolean);
     const category = stackCategories[item.category] ?? item.category;
+    const groupName = stackGroups[item.category] ?? '系统工具';
     const typeLabel = item.type === 'app' ? '桌面应用' : item.type === 'cli' ? '命令行工具' : '服务';
     return {
       id: `stack:${item.core ? 'core' : 'environment'}:${item.name.toLowerCase()}`,
       type: 'stack',
       url: '/stack/',
       title: localize(item.name),
-      description: localize(`${category} · ${typeLabel}${management.length ? ` · ${management.join(' / ')}` : ''}`),
+      description: localize(`${groupName} · ${category} · ${typeLabel}${management.length ? ` · ${management.join(' / ')}` : ''}`),
       topics: [],
       tags: [],
-      category: localize(category),
-      keywords: localizeAll([item.category, item.type, typeLabel, ...management]),
+      category: localize(groupName),
+      keywords: localizeAll([item.category, category, groupName, item.type, typeLabel, ...management]),
       headings: [],
       aliases: [],
       core: item.core,

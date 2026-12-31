@@ -8,4 +8,5 @@ export interface TopicDefinition {
   group: TopicGroup;
   status: TopicStatus;
   order: number;
+  aliases?: string[];
 }
