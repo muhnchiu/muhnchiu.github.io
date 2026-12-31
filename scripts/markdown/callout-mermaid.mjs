@@ -25,6 +25,25 @@ function classList(props) {
   return [];
 }
 
+function countTableColumns(tableNode) {
+  const findFirstRow = (nodes) => {
+    for (const child of nodes ?? []) {
+      if (child?.type !== 'element') continue;
+      if (child.tagName === 'tr') return child;
+      if (child.tagName === 'thead' || child.tagName === 'tbody') {
+        const found = findFirstRow(child.children);
+        if (found) return found;
+      }
+    }
+    return null;
+  };
+  const row = findFirstRow(tableNode?.children);
+  if (!row) return 0;
+  return (row.children ?? []).filter(
+    (c) => c?.type === 'element' && (c.tagName === 'th' || c.tagName === 'td'),
+  ).length;
+}
+
 function splitFirstParagraph(pNode) {
   const kids = pNode.children ?? [];
   if (kids.length === 0) return null;
@@ -94,6 +113,29 @@ export default function calloutAndMermaid() {
           } else {
             inCoreSignals = false;
           }
+          const kids = node.children ?? [];
+          const first = kids[0];
+          if (first?.type === 'text') {
+            const m = String(first.value ?? '').match(/^(\d{2})\.\s+(.+)$/);
+            if (m) {
+              const existingClasses = classList(node.properties);
+              const nextClasses = existingClasses.includes('numbered-h2') ? existingClasses : [...existingClasses, 'numbered-h2'];
+              return {
+                ...node,
+                properties: { ...(node.properties ?? {}), className: nextClasses },
+                children: [
+                  {
+                    type: 'element',
+                    tagName: 'span',
+                    properties: { className: ['sec-num'] },
+                    children: [{ type: 'text', value: m[1] }],
+                  },
+                  { type: 'text', value: m[2] },
+                  ...kids.slice(1),
+                ],
+              };
+            }
+          }
           return;
         }
 
@@ -111,10 +153,13 @@ export default function calloutAndMermaid() {
 
         if (node.tagName === 'table') {
           if (node.properties?.['data-horizon-table'] !== undefined || node.properties?.dataHorizonTable !== undefined) return;
+          const colCount = countTableColumns(node);
+          const wrapProps = { className: ['horizon-table-wrap'] };
+          if (colCount > 0) wrapProps['data-cols'] = String(colCount);
           return {
             type: 'element',
             tagName: 'div',
-            properties: { className: ['horizon-table-wrap'] },
+            properties: wrapProps,
             children: [
               {
                 ...node,

@@ -112,4 +112,4 @@ html body .stack-field .stack-page .hero-lede { color:var(--obs-muted); }
 html body .stack-field .stack-page .hero-stats { background:transparent; border:0; border-left:1px solid var(--obs-line); }
 @media(max-width:720px) { html body .stack-field .stack-page .hero-stats { border-left:0; border-top:1px solid var(--obs-line); border-bottom:1px solid var(--obs-line); } }
 html body :is(.radar-field,.research-field,.stack-field,.about-field,.search-field-frame) .collection-index.container { max-width:1200px; }
-html body :is(.radar-field .radar-report,.research-field .research-detail) { max-width:1120px; }
+html body :is(.radar-field .radar-report,.research-field .research-detail) { max-width:1160px; }

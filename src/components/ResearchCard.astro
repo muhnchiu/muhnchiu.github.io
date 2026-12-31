@@ -1,11 +1,29 @@
 ---
-import { statusLabel, formatDate } from '../data/research';
-import { getTopicName, getCanonicalTopicSlugs } from '../data/topics';
+import { confidenceLabel, formatDate, readingMinutes, researchTypeLabel, statusLabel, verdictMeta } from '../data/research';
+import { getCanonicalTopicSlugs, getTopicName } from '../data/topics';
 const { entry } = Astro.props;
 const { data } = entry;
+const verdict = verdictMeta(data.verdict, entry.body);
+const typeLabel = researchTypeLabel(data.researchType);
+const minutes = readingMinutes(entry.body);
+const topicNames = getCanonicalTopicSlugs(data.topics).slice(0, 2).map(getTopicName).join(' / ')
+  || (entry.domains ?? data.category).slice(0, 2).join(' / ');
 ---
 <a href={`/research/${data.slug}/`} class="research-card" data-status={data.status} data-categories={(entry.domains ?? data.category).join('|')}>
-  <div class="file-meta"><span>研究档案</span><time datetime={data.updated.toISOString().slice(0,10)}>{formatDate(data.updated)}</time><span class="file-status">{statusLabel(data.status)}</span></div>
-  <div class="file-copy"><p class="file-topics">{getCanonicalTopicSlugs(data.topics).slice(0,2).map(getTopicName).join(' / ') || (entry.domains ?? data.category).slice(0,2).join(' / ')}</p><h3>{data.title}</h3><p class="file-summary">{data.subtitle}</p></div>
+  <div class="file-meta">
+    <time datetime={data.updated.toISOString().slice(0, 10)}>{formatDate(data.updated)}</time>
+    <span class="file-status">{statusLabel(data.status)}</span>
+    <span class="file-readtime">约 {minutes} 分钟</span>
+  </div>
+  <div class="file-copy">
+    <div class="file-badges">
+      {verdict && <em class={`verdict-badge verdict-${verdict.tone}`}>{verdict.label}</em>}
+      <span class={`conf-badge conf-${data.confidence}`}>{confidenceLabel(data.confidence)}</span>
+      {typeLabel && <span class="type-badge">{typeLabel}</span>}
+      <span class="file-topics">{topicNames}</span>
+    </div>
+    <h3>{data.title}</h3>
+    <p class="file-summary">{data.subtitle}</p>
+  </div>
   <span class="file-arrow" aria-hidden="true">↗</span>
 </a>

@@ -75,6 +75,9 @@ const research = defineCollection({
     publish: z.boolean(),
     radar: z.array(z.enum(['model', 'agent', 'dev', 'security', 'ai', 'app', 'skill'])).optional(),
     related: z.array(z.string().min(1)).optional(),
+    researchType: z.enum(['architecture', 'comparison', 'briefing', 'security']).optional(),
+    verdict: z.enum(['adopt', 'trial', 'watch', 'hold']).optional(),
+    watchRepos: z.array(z.string().min(1)).optional(),
   }).strict(),
 });
 
