@@ -237,6 +237,12 @@
 .matrix-go {
   color: var(--obs-muted);
   padding-top: 2px;
+  display: inline-block;
+  transition: transform 160ms ease, color 160ms ease;
+}
+.matrix-row:hover .matrix-go {
+  transform: translateX(3px);
+  color: var(--obs-gold);
 }
 
 /* Aside cards */
@@ -310,11 +316,15 @@
   grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 10px;
-  padding: 12px 0;
+  padding: 12px 6px;
+  margin: 0 -6px;
+  border-radius: var(--radius-sm);
   border-bottom: 1px solid var(--obs-line);
   color: var(--obs-text);
+  transition: background-color 150ms ease;
 }
-.reports a:last-child { border-bottom: 0; padding-bottom: 2px; }
+.reports a:last-child { border-bottom: 0; padding-bottom: 6px; }
+.reports a:hover { background: var(--obs-hover); }
 .reports a:hover strong { color: var(--obs-gold); }
 .reports time {
   font: 500 0.78rem/1.4 var(--font-mono);
@@ -379,11 +389,15 @@
 }
 
 /* Dispatch detail view (/radar/YYYY-MM-DD/) */
-.radar-report { max-width: 1120px; }
+.radar-report { max-width: 1200px; }
 .report-header {
+  max-width: none;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.report-header h1,
+.dispatch-verdict {
   max-width: 820px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--obs-line);
 }
 .report-breadcrumb {
   display: flex;
@@ -426,14 +440,13 @@
   font-size: 0.76rem;
 }
 .dispatch-metrics {
-  margin-top: 22px;
-  border-bottom: 0;
+  margin-top: 24px;
 }
 
 /* Compact 1-line signal index on detail page */
 .dispatch-index {
-  max-width: 1060px;
-  margin-top: 28px;
+  max-width: none;
+  margin-top: 32px;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--obs-line);
 }
@@ -487,9 +500,11 @@
   align-items: start;
 }
 .report-reading-layout.has-directory {
-  grid-template-columns: minmax(0, 1fr) 220px;
+  grid-template-columns: minmax(0, 780px) 240px;
+  justify-content: space-between;
+  gap: 48px;
 }
-.report-contents {
+.report-toc-desktop {
   grid-column: 2;
   grid-row: 1;
   position: sticky;
@@ -499,24 +514,48 @@
   max-height: calc(100vh - 120px);
   overflow-y: auto;
 }
-.report-contents summary {
+.report-toc-desktop .toc-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--obs-gold);
+  margin-bottom: 12px;
+}
+.report-contents nav,
+.report-contents-mobile nav {
+  display: flex;
+  flex-direction: column;
+}
+.report-contents a,
+.report-contents-mobile a {
+  padding: 6px 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--obs-muted);
+  transition: color 160ms ease;
+}
+.report-contents a:hover,
+.report-contents-mobile a:hover { color: var(--obs-gold); }
+.report-toc-desktop a.is-current {
+  border-left: 2px solid var(--obs-gold);
+  margin-left: -19px;
+  padding-left: 17px;
+  color: var(--obs-gold);
+  font-weight: 600;
+}
+.report-contents-mobile {
+  display: none;
+}
+.report-contents-mobile summary {
   cursor: pointer;
   font-weight: 600;
   font-size: 0.86rem;
-  color: var(--obs-text);
+  color: var(--obs-ink-2);
 }
-.report-contents nav {
-  display: flex;
-  flex-direction: column;
-  margin-top: 12px;
+.report-contents-mobile nav {
+  margin-top: 10px;
 }
-.report-contents a {
-  padding: 6px 0;
-  font-size: 0.82rem;
-  line-height: 1.6;
-  color: var(--obs-muted);
-}
-.report-contents a:hover { color: var(--obs-gold); }
 
 .dispatch-prose {
   grid-column: 1;
@@ -582,7 +621,7 @@
 }
 .dispatch-prose .horizon-table-wrap th {
   white-space: nowrap;
-  padding: 10px 14px;
+  padding: 9px 12px;
   background: var(--obs-subtle);
   border-bottom: 1px solid var(--obs-line-strong);
   color: var(--obs-text);
@@ -590,12 +629,30 @@
   text-align: left;
 }
 .dispatch-prose .horizon-table-wrap td {
-  min-width: 110px;
-  max-width: 300px;
-  padding: 10px 14px;
+  min-width: 96px;
+  max-width: 280px;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--obs-line);
   color: var(--obs-ink-2);
   vertical-align: top;
+  font-size: 0.85rem;
+}
+.dispatch-prose .horizon-table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+.dispatch-prose .horizon-table-wrap tbody tr:hover td {
+  background: var(--obs-hover);
+}
+.dispatch-prose .horizon-table-wrap:is([data-cols='2'], [data-cols='3'], [data-cols='4']) > table {
+  width: 100%;
+  min-width: 100%;
+}
+.dispatch-prose .horizon-table-wrap:is([data-cols='2'], [data-cols='3'], [data-cols='4']) th {
+  white-space: normal;
+}
+.dispatch-prose .horizon-table-wrap:is([data-cols='2'], [data-cols='3'], [data-cols='4']) td {
+  min-width: 0;
+  max-width: none;
 }
 
 .source-health-bar {
@@ -641,13 +698,18 @@
 .pager-link strong { font: 600 0.98rem/1.5 var(--radar-serif); }
 
 /* Channel slice view (/radar/<channel>/) */
+.channel-metrics {
+  margin-top: 0;
+  border-top: 0;
+}
 .category-section { padding-top: 32px; }
 .channel-signal-list {
   border-top: 1px solid var(--obs-line-strong);
 }
 .channel-signal-card {
-  padding: 22px 6px;
+  padding: 22px 8px;
   border-bottom: 1px solid var(--obs-line);
+  transition: background-color 150ms ease;
 }
 .channel-signal-card:hover { background: var(--obs-hover); }
 .channel-signal-meta {
@@ -694,26 +756,28 @@
 .context-navigation { margin-top: 48px; }
 
 /* Responsive */
+@media (max-width: 1080px) {
+  .report-reading-layout.has-directory {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .report-toc-desktop { display: none; }
+  .report-contents-mobile {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--obs-line);
+    border-radius: var(--radius-sm);
+    background: var(--obs-panel);
+  }
+  .dispatch-prose { grid-row: 2; max-width: none; }
+}
 @media (max-width: 960px) {
   .dispatch-broadsheet {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .report-reading-layout.has-directory {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .report-contents {
-    grid-column: 1;
-    grid-row: 1;
-    position: static;
-    max-height: none;
-    padding: 14px 16px;
-    border: 1px solid var(--obs-line);
-    border-left: 1px solid var(--obs-line);
-    background: var(--obs-panel);
-  }
-  .dispatch-prose { grid-row: 2; }
 }
 
 @media (max-width: 720px) {

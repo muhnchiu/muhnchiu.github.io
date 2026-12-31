@@ -20,17 +20,19 @@
 .about-index {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 28px;
-  padding: 18px 0;
+  gap: 8px 16px;
+  padding: 16px 0;
   border-bottom: 1px solid var(--obs-line);
 }
 .about-index a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 0;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
   color: var(--obs-muted);
   font-size: 0.85rem;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 .about-index a span {
   color: var(--obs-gold);
@@ -38,6 +40,7 @@
   font-variant-numeric: tabular-nums;
 }
 .about-index a:hover {
+  background: var(--obs-hover);
   color: var(--obs-gold);
 }
 
@@ -163,6 +166,9 @@
   min-width: 720px;
   height: auto;
 }
+.arch-diagram-mobile {
+  display: none;
+}
 .arch-diagram figcaption {
   padding: 10px 18px;
   border-top: 1px solid var(--obs-line);
@@ -187,6 +193,10 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: border-color 160ms ease;
+}
+.run-flow li:hover {
+  border-color: var(--obs-line-strong);
 }
 .run-meta {
   display: flex;
@@ -227,6 +237,11 @@
   border-top: 2px solid var(--obs-gold);
   border-radius: var(--radius-sm);
   background: var(--obs-panel);
+  transition: border-color 160ms ease;
+}
+.domain-card:hover {
+  border-color: var(--obs-line-strong);
+  border-top-color: var(--obs-gold);
 }
 .domain-head {
   display: flex;
@@ -545,6 +560,67 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .arch-diagram-scroll {
+    display: none;
+  }
+  .arch-diagram-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    list-style: none;
+  }
+  .arch-diagram-mobile li {
+    position: relative;
+    padding: 12px 14px;
+    border: 1px solid var(--obs-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--obs-bg);
+  }
+  .arch-diagram-mobile li.is-live {
+    border-color: var(--obs-gold);
+  }
+  .arch-diagram-mobile li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 24px;
+    bottom: -11px;
+    width: 1px;
+    height: 11px;
+    background: var(--obs-gold);
+  }
+  .arch-step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .arch-step-num {
+    color: var(--obs-gold);
+    font: 600 0.74rem/1 var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .arch-step-head strong {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--obs-text);
+  }
+  .arch-step-dot {
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--status-live);
+  }
+  .arch-diagram-mobile p {
+    margin-top: 5px;
+    padding-left: 26px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--obs-muted);
   }
 }
 

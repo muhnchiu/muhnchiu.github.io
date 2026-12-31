@@ -48,10 +48,10 @@ const health = entry.data.sourceHealth;
           </div>
         )}
         <dl class="metrics dispatch-metrics field-metrics">
-          <div><dt>核心信号</dt><dd>{entry.data.signalCount}</dd></div>
-          <div><dt>重点信号</dt><dd>{entry.data.highSignalCount}</dd></div>
-          <div><dt>需处理与试用</dt><dd>{entry.data.actionableCount}</dd></div>
-          <div><dt>覆盖视角</dt><dd>{entry.data.channels.length}</dd></div>
+          <div><dd>{String(entry.data.signalCount).padStart(2, '0')}</dd><dt>核心信号</dt></div>
+          <div><dd>{String(entry.data.highSignalCount).padStart(2, '0')}</dd><dt>重点信号</dt></div>
+          <div><dd>{String(entry.data.actionableCount).padStart(2, '0')}</dd><dt>需处理与试用</dt></div>
+          <div><dd>{String(entry.data.channels.length).padStart(2, '0')}</dd><dt>覆盖视角</dt></div>
         </dl>
       </header>
 
@@ -72,12 +72,20 @@ const health = entry.data.sourceHealth;
 
       <div class:list={['report-reading-layout', { 'has-directory': sections.length > 0 }]}>
         {sections.length > 0 && (
-          <details class="report-contents" open>
-            <summary>本期目录</summary>
-            <nav aria-label="晨报目录">
-              {sections.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
-            </nav>
-          </details>
+          <>
+            <aside class="report-contents report-toc-desktop" aria-label="本期目录">
+              <p class="toc-label">本期目录</p>
+              <nav aria-label="晨报目录">
+                {sections.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+              </nav>
+            </aside>
+            <details class="report-contents-mobile">
+              <summary>本期目录</summary>
+              <nav aria-label="晨报目录">
+                {sections.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+              </nav>
+            </details>
+          </>
         )}
         <div class="prose dispatch-prose"><Content /></div>
       </div>
@@ -113,8 +121,3 @@ const health = entry.data.sourceHealth;
     </article>
   </RadarFrame>
 </Base>
-
-<script>
-  const directory = document.querySelector<HTMLDetailsElement>('.report-contents');
-  if (directory && window.matchMedia('(max-width: 900px)').matches) directory.open = false;
-</script>

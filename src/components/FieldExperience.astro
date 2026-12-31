@@ -8,14 +8,16 @@
     progress.hidden = false;
     const headings = [...prose.querySelectorAll<HTMLElement>('h2[id],h3[id]')];
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc-item, .report-contents a')];
+    const targetIds = new Set(links.map((a) => a.getAttribute('href')?.slice(1)).filter(Boolean));
+    const tracked = headings.filter((h) => targetIds.has(h.id));
     let pending = false;
     const update = () => {
       pending = false;
       const rect = prose.getBoundingClientRect();
       const fraction = Math.max(0, Math.min(1, (innerHeight - rect.top) / Math.max(1, rect.height)));
       bar.style.transform = `scaleX(${fraction})`;
-      let current = headings[0];
-      for (const heading of headings) if (heading.getBoundingClientRect().top <= 140) current = heading;
+      let current = tracked[0];
+      for (const heading of tracked) if (heading.getBoundingClientRect().top <= 140) current = heading;
       for (const link of links) {
         const active = Boolean(current && link.getAttribute('href') === `#${current.id}`);
         link.classList.toggle('is-current', active);

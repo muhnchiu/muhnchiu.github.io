@@ -64,7 +64,7 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
         <span class="dispatch-banner-cta">阅读完整晨报 →</span>
       </a>
     )}
-    <div class="field-signals">{home.briefs.length ? home.briefs.map((brief, i) => <a class="field-signal" href={brief.href}><span class="signal-index">0{i + 1}</span><div><span class:list={['signal-action',brief.action]}>{actions[brief.action]}</span><h3>{brief.title}</h3><p>{brief.summary || `${brief.topic ? getTopicLabel(brief.topic) : brief.radarName} · ${brief.sourceName ?? brief.radarName}`}</p><small>{brief.radarName} · {brief.sourceName ?? ''}</small></div><span class="signal-arrow" aria-hidden="true">↗</span></a>) : <p>今日暂无公开信号。</p>}</div>
+    <div class="field-signals">{home.briefs.length ? home.briefs.map((brief, i) => <a class="field-signal" href={brief.href}><span class="signal-index">0{i + 1}</span><div><div class="signal-meta"><span class:list={['signal-action',brief.action]}>{actions[brief.action]}</span><span class="signal-radar">{brief.radarName}</span>{brief.sourceName && <span class="signal-source">{brief.sourceName}</span>}</div><h3>{brief.title}</h3><p>{brief.summary || `${brief.topic ? getTopicLabel(brief.topic) : brief.radarName} · ${brief.sourceName ?? brief.radarName}`}</p></div><span class="signal-arrow" aria-hidden="true">↗</span></a>) : <p>今日暂无公开信号。</p>}</div>
   </section>
   <section id="research" class="field-section container">
     <header class="field-heading"><div><span class="small-label">02 · 深度研究</span><h2>把信号读深一点</h2></div><a href="/research/">研究档案 ↗</a></header>
@@ -93,7 +93,33 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
         )}
       </a>
     )}
-    {home.recentResearch.length > 0 && <div class="research-notes">{home.recentResearch.slice(0,3).map((entry,i) => <a href={`/research/${entry.data.slug}/`}><span class="small-label">研究档案 · 0{i+2} · {dateLabel(entry.data.updated)}</span><h3>{entry.data.title}</h3><span class="note-link">阅读研究 ↗</span></a>)}</div>}
+    {home.recentResearch.length > 0 && (() => {
+      const notes = home.recentResearch.slice(0, 3);
+      const isSingle = notes.length === 1;
+      const isPair = notes.length === 2;
+      return (
+        <div class:list={['research-notes', { 'is-single': isSingle, 'is-pair': isPair }]}>
+          {notes.map((entry, i) => {
+            const art = isSingle ? researchArtUrl(entry.data.slug) : undefined;
+            return (
+              <a class:list={[{ 'has-thumb': Boolean(art) }]} href={`/research/${entry.data.slug}/`}>
+                <div class="research-note-copy">
+                  <span class="small-label">研究档案 · 0{i + 2} · {dateLabel(entry.data.updated)}</span>
+                  <h3>{entry.data.title}</h3>
+                  {isSingle && entry.data.subtitle && <p class="research-note-summary">{entry.data.subtitle}</p>}
+                  <span class="note-link">阅读研究 <span aria-hidden="true">↗</span></span>
+                </div>
+                {art && (
+                  <span class="research-note-thumb">
+                    <img src={art} alt="" width="1008" height="1260" loading="lazy" />
+                  </span>
+                )}
+              </a>
+            );
+          })}
+        </div>
+      );
+    })()}
   </section>
   <section class="field-end container"><p>工具会变，<br/><span>判断留下。</span></p><a href="/stack/">看看我的工具栈 ↗</a><span class="small-label">扫描 · 校准 · 沉淀</span></section>
 </div>

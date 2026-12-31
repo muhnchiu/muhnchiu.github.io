@@ -293,7 +293,7 @@ const ogUrl = researchOgUrl(entry.data.slug);
           startOnLoad: false,
           securityLevel: 'strict',
           theme: 'base',
-          flowchart: { curve: 'basis', htmlLabels: true, nodeSpacing: 36, rankSpacing: 46, padding: 14 },
+          flowchart: { curve: 'basis', htmlLabels: true, nodeSpacing: 40, rankSpacing: 50, padding: 18 },
           themeVariables: isDark
             ? {
                 background: '#0E1116',
@@ -311,7 +311,7 @@ const ogUrl = researchOgUrl(entry.data.slug);
                 edgeLabelBackground: '#111827',
                 clusterBkg: '#161B22',
                 clusterBorder: '#334155',
-                fontSize: '14px',
+                fontSize: '13.5px',
                 fontFamily: '"Geist", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
               }
             : {
@@ -330,7 +330,7 @@ const ogUrl = researchOgUrl(entry.data.slug);
                 edgeLabelBackground: '#FFFFFF',
                 clusterBkg: '#F8FAFC',
                 clusterBorder: '#CBD5E1',
-                fontSize: '14px',
+                fontSize: '13.5px',
                 fontFamily: '"Geist", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
               },
         });
@@ -354,14 +354,15 @@ const ogUrl = researchOgUrl(entry.data.slug);
               item.vbH = vbH;
               item.origId = svgEl.id || svgId;
               svgEl.style.maxWidth = 'none';
-              if (Number.isFinite(vbW) && vbW > 900) {
-                const displayW = Math.round(Math.min(vbW, Math.max(720, vbW * 0.72)));
+              if (Number.isFinite(vbW) && vbW > 960) {
+                const displayW = Math.round(Math.min(vbW, Math.max(760, vbW * 0.75)));
                 svgEl.style.width = `${displayW}px`;
                 svgEl.style.minWidth = `${displayW}px`;
                 svgEl.style.height = 'auto';
               } else if (Number.isFinite(vbW) && vbW > 0) {
-                svgEl.style.width = `min(100%, ${Math.round(vbW)}px)`;
-                svgEl.style.minWidth = `${Math.min(480, Math.round(vbW))}px`;
+                svgEl.style.width = '100%';
+                svgEl.style.maxWidth = `${Math.round(vbW)}px`;
+                svgEl.style.minWidth = `${Math.min(540, Math.round(vbW))}px`;
                 svgEl.style.height = 'auto';
               }
               item.svgHtml = svgEl.outerHTML;

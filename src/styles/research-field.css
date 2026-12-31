@@ -124,7 +124,8 @@
 .research-field .monograph-lead {
   display: grid;
   grid-template-columns: 164px minmax(0, 1fr);
-  border: 1px solid var(--obs-line-strong);
+  border: 1px solid var(--obs-line);
+  border-top: 3px solid var(--obs-gold);
   border-radius: var(--radius-sm);
   background: var(--obs-panel);
   overflow: hidden;
@@ -147,9 +148,10 @@
   font-variant-numeric: tabular-nums;
 }
 .research-field .monograph-art {
+  position: relative;
   margin: 0;
   border-left: 1px solid var(--obs-line);
-  background: #FAFAF9;
+  background: var(--obs-subtle);
   aspect-ratio: 4 / 5;
   overflow: hidden;
 }
@@ -162,7 +164,17 @@
 html[data-theme='dark'] .research-field .monograph-art img,
 html[data-theme='dark'] .research-field .file-thumb img,
 html[data-theme='dark'] .research-field .dossier-art img {
-  filter: brightness(0.93) contrast(1.03);
+  filter: brightness(0.84) contrast(1.06) saturate(0.95);
+}
+html[data-theme='dark'] .research-field .monograph-art::after,
+html[data-theme='dark'] .research-field .file-thumb::after,
+html[data-theme='dark'] .research-field .dossier-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 17, 22, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
 }
 .research-field .monograph-lead:hover {
   border-color: var(--obs-gold);
@@ -257,6 +269,13 @@ html[data-theme='dark'] .research-field .dossier-art img {
   color: var(--obs-gold);
   white-space: nowrap;
 }
+.research-field .monograph-cta span {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+.research-field .monograph-lead:hover .monograph-cta span {
+  transform: translateX(3px);
+}
 
 .research-field .archive-colophon {
   padding-top: 20px;
@@ -284,12 +303,13 @@ html[data-theme='dark'] .research-field .dossier-art img {
   grid-template-columns: 148px minmax(0, 1fr) 88px 24px;
 }
 .research-field .file-thumb {
+  position: relative;
   display: block;
   width: 88px;
   aspect-ratio: 4 / 5;
   border: 1px solid var(--obs-line);
   border-radius: var(--radius-sm);
-  background: #FAFAF9;
+  background: var(--obs-subtle);
   overflow: hidden;
 }
 .research-field .file-thumb img {
@@ -403,7 +423,7 @@ html[data-theme='dark'] .research-field .dossier-art img {
 
 /* Research detail: Executive Dossier Header */
 .research-field .research-detail {
-  max-width: 1160px;
+  max-width: 1200px;
 }
 .research-field .research-header {
   max-width: 920px;
@@ -420,12 +440,13 @@ html[data-theme='dark'] .research-field .dossier-art img {
   min-width: 0;
 }
 .research-field .dossier-art {
+  position: relative;
   margin: 28px 0 0;
   width: 240px;
   aspect-ratio: 4 / 5;
   border: 1px solid var(--obs-line);
   border-radius: var(--radius-sm);
-  background: #FAFAF9;
+  background: var(--obs-subtle);
   overflow: hidden;
 }
 .research-field .dossier-art img {
@@ -870,6 +891,9 @@ html[data-theme='dark'] .research-field .dossier-art img {
 .research-field .prose .horizon-table-wrap tbody tr:last-child td {
   border-bottom: 0;
 }
+.research-field .prose .horizon-table-wrap tbody tr:hover td {
+  background: var(--obs-hover);
+}
 .research-field .prose .horizon-table-wrap td code {
   white-space: normal;
   overflow-wrap: break-word;
@@ -897,6 +921,7 @@ html[data-theme='dark'] .research-field .dossier-art img {
   overflow-wrap: break-word;
 }
 .research-field .prose .horizon-table-wrap:is([data-cols='2'], [data-cols='3'], [data-cols='4']) td:first-child {
+  min-width: 108px;
   white-space: normal;
 }
 
@@ -952,7 +977,7 @@ html[data-theme='dark'] .research-field .dossier-art img {
 .research-field .prose .horizon-mermaid .mermaid-rendered {
   display: flex;
   justify-content: center;
-  min-width: fit-content;
+  width: 100%;
   margin: 0 auto;
 }
 .research-field .prose .horizon-mermaid .mermaid-rendered svg {
@@ -1090,8 +1115,11 @@ html[data-theme='dark'] .research-field .dossier-art img {
     order: -1;
     border-left: 0;
     border-bottom: 1px solid var(--obs-line);
-    max-height: 360px;
+    max-height: 296px;
     width: 100%;
+  }
+  .research-field .monograph-art img {
+    object-position: center;
   }
   .research-field .monograph-spine {
     flex-direction: row;
@@ -1150,6 +1178,11 @@ html[data-theme='dark'] .research-field .dossier-art img {
   }
   .research-field .dossier-meta > div:nth-last-child(-n+2) {
     border-bottom: 0;
+  }
+  .research-field .dossier-meta .dossier-mono {
+    white-space: normal;
+    font-size: 0.78rem;
+    line-height: 1.45;
   }
   .research-field .research-header h1 {
     font-size: 1.65rem;

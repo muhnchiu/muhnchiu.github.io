@@ -11,9 +11,14 @@ html body :is(.research-card,.content-row,.archive-row,.result-row,.suggestions 
 html body :is(.topic-tags span,.research-field .topic) { border-radius:var(--radius-sm); }
 html body :is(.prose h2,.prose h3)[id] { scroll-margin-top:100px; }
 html body :is(a,button,summary):focus-visible { outline:2px solid var(--obs-gold,var(--accent-text)); outline-offset:4px; }
-html body details > summary { list-style:none; display:flex; align-items:center; gap:10px; }details > summary::-webkit-details-marker { display:none; }details > summary::after { content:'+'; font-family:var(--font-mono); color:var(--obs-gold,var(--accent-text)); transition:transform 180ms ease; }details[open] > summary::after { transform:rotate(45deg); }
-.search-field-frame { --font-mono:'IBM Plex Mono',monospace; --font-display:var(--field-serif); }
-.search-field-frame .search-page { padding-top:28px; padding-bottom:80px; }.search-field-frame .search-page :is(h1,h2,h3) { font-family:var(--field-serif); font-weight:600; line-height:1.6; letter-spacing:0; }.search-field-frame .search-page .eyebrow { color:var(--obs-gold); font-size:.72rem; }.search-field-frame .search-page :is(.search-home,.search-results) { margin-top:40px; }.search-field-frame .suggestions a { padding:22px 8px; }.search-field-frame .suggestions a:hover { background:var(--obs-panel); }.search-field-frame .suggestions a strong { font:600 1.2rem var(--field-serif); }.search-field-frame .result-type { color:var(--obs-green); }.search-field-frame .result-row:hover { background:var(--obs-panel); }.search-field-frame .search-page .result-body p { font-size:.9rem; line-height:1.85; }
+html body main details > summary { list-style:none; display:flex; align-items:center; gap:10px; }
+html body main details > summary::-webkit-details-marker { display:none; }
+html body main details > summary::after { content:'+'; font-family:var(--font-mono); color:var(--obs-gold,var(--accent-text)); transition:transform 180ms ease; }
+html body main details[open] > summary::after { transform:rotate(45deg); }
+.search-field-frame { --font-mono:'IBM Plex Mono','Geist Mono',monospace; --font-display:var(--field-serif); }
+.search-field-frame .search-page { padding-top:28px; padding-bottom:80px; }
+.search-field-frame .search-page :is(h1,h2,h3) { font-family:var(--field-serif); font-weight:600; line-height:1.4; letter-spacing:0; }
+:is(.toc,.report-contents,.horizon-table-wrap,.mermaid-scroll,.arch-diagram-scroll) { scrollbar-width:thin; scrollbar-color:var(--obs-line-strong) transparent; }
 @keyframes field-arrive { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 @keyframes field-scan { 0%,15% { transform:translateY(-95px); opacity:0; } 25%,70% { opacity:.45; } 85%,100% { transform:translateY(95px); opacity:0; } }
 @keyframes field-signal { 0%,100% { opacity:.4; } 50% { opacity:1; } }
@@ -112,4 +117,4 @@ html body .stack-field .stack-page .hero-lede { color:var(--obs-muted); }
 html body .stack-field .stack-page .hero-stats { background:transparent; border:0; border-left:1px solid var(--obs-line); }
 @media(max-width:720px) { html body .stack-field .stack-page .hero-stats { border-left:0; border-top:1px solid var(--obs-line); border-bottom:1px solid var(--obs-line); } }
 html body :is(.radar-field,.research-field,.stack-field,.about-field,.search-field-frame) .collection-index.container { max-width:1200px; }
-html body :is(.radar-field .radar-report,.research-field .research-detail) { max-width:1160px; }
+html body :is(.radar-field .radar-report,.research-field .research-detail) { max-width:1200px; }

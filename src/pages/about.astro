@@ -76,7 +76,7 @@ const domainCoverage = topicGroups.map((group) => ({
 
 const editorialStandards = [
   { num: '01', label: '信源优先', detail: '不只凭 RSS 标题或二手转述下结论；优先抓取官方发布说明、仓库源码、安全公告与论文一手正文。' },
-  { num: '02', label: '归属明确', detail: '基准分数、性能数据与论文主张明确标注“官方宣称”“作者自测”或“实测结果”，不凭空补全未证实参数。' },
+  { num: '02', label: '归属明确', detail: '基准分数、性能数据与论文主张明确标注“官方宣称”、“作者自测”或“实测结果”，不凭空补全未证实参数。' },
   { num: '03', label: '行动导向', detail: '信息密度优先于篇幅；每条核心信号都给出明确处置建议，把精力留给真正影响工作流的变化。' },
   { num: '04', label: '人机协同', detail: '多模型工作流负责采集、去重、结构化与初稿整理，主题边界、内容标准与发布门禁始终由人把关。' },
   { num: '05', label: '持续演进', detail: '研究不是一次性博客，而是活档案；随新证据补充修订，并明示演进状态与置信度等级。' },
@@ -194,6 +194,18 @@ const exploreCards = [
               })}
             </svg>
           </div>
+          <ol class="arch-diagram-mobile" aria-label="数据流步骤">
+            {flowNodes.map((node) => (
+              <li class:list={[{ 'is-live': Boolean(node.live) }]}>
+                <div class="arch-step-head">
+                  <span class="arch-step-num">{node.num}</span>
+                  <strong>{node.title}</strong>
+                  {node.live && <span class="arch-step-dot" aria-hidden="true"></span>}
+                </div>
+                <p>{node.line1} · {node.line2}</p>
+              </li>
+            ))}
+          </ol>
           <figcaption>图 · 每日情报合成、一手核验深研、知识库双向沉淀与门禁发布的完整链路</figcaption>
         </figure>
 
