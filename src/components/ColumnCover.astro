@@ -3,14 +3,44 @@ import ColumnInstrument from './ColumnInstrument.astro';
 import RadarInstrument from './RadarInstrument.astro';
 interface Props { title: string; eyebrow: string; description: string; }
 const { title, eyebrow, description } = Astro.props;
-const instruments:Record<string,string> = {'雷达':'radar','研究':'research','议题':'topics','工具':'stack','关于':'about'};
+const instruments: Record<string, string> = { '雷达': 'radar', '研究': 'research', '议题': 'topics', '工具': 'stack', '关于': 'about' };
 const instrument = instruments[title];
 ---
-<header class:list={["column-cover", {"has-instrument": Boolean(instrument)}]}><p class="column-kicker">{eyebrow}</p><h1>{title}</h1><p class="column-description">{description}</p>{instrument === 'radar' ? <RadarInstrument /> : instrument && <ColumnInstrument kind={instrument} />}</header>
+<header class:list={['column-cover', { 'has-instrument': Boolean(instrument) }]}>
+  <div class="column-cover-copy">
+    <p class="column-kicker">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="column-description">{description}</p>
+  </div>
+  {instrument && (
+    <div class="column-cover-visual">
+      {instrument === 'radar' ? <RadarInstrument /> : <ColumnInstrument kind={instrument} />}
+    </div>
+  )}
+</header>
 <style>
-.column-cover { height:224px; padding:0 0 32px; border-bottom:1px solid var(--obs-line); background:transparent; }
-.column-kicker { color:var(--obs-gold); font:.75rem/1.6 var(--font-sans); letter-spacing:.035em; }
-.column-cover h1 { margin:12px 0 0; color:var(--obs-text); font:600 3.5rem/1.5 var(--field-serif); letter-spacing:.02em; }
-.column-description { max-width:680px; margin:12px 0 0; color:var(--obs-muted); font:.95rem/1.85 var(--font-sans); }
-@media(max-width:720px) { .column-cover { height:auto; min-height:196px; padding-bottom:28px; }.column-cover h1 { font-size:2.7rem; }.column-description { font-size:.9rem; } }
+.column-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  height: auto;
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--obs-line);
+  background: transparent;
+}
+.column-cover-copy { min-width: 0; }
+.column-kicker { color: var(--obs-gold); font: 500 0.74rem/1.4 var(--font-mono); letter-spacing: 0.05em; }
+.column-cover h1 { margin: 8px 0 0; color: var(--obs-text); font: 600 clamp(1.95rem, 3.4vw, 2.75rem)/1.25 var(--field-serif); letter-spacing: 0.01em; }
+.column-description { max-width: 640px; margin: 10px 0 0; color: var(--obs-muted); font: 0.94rem/1.7 var(--font-sans); }
+.column-cover-visual { width: 140px; flex-shrink: 0; }
+.column-cover-visual :global(figure) { margin: 0; width: 100%; }
+.column-cover-visual :global(svg) { display: block; width: 100%; height: auto; }
+.column-cover-visual :global(figcaption) { display: none; }
+@media (max-width: 720px) {
+  .column-cover { grid-template-columns: 1fr; padding: 4px 0 20px; }
+  .column-cover-visual { display: none; }
+  .column-cover h1 { font-size: 1.95rem; }
+  .column-description { font-size: 0.9rem; }
+}
 </style>

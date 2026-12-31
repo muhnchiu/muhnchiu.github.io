@@ -13,11 +13,24 @@ const latest = dispatches.at(0);
 const latestKey = latest && formatRadarDate(latest.data.date);
 const channelName = (id: string) => radarCatalog.find((c) => c.id === id)?.name ?? id;
 
+const channelTotals: Record<string, number> = { ai: 0, dev: 0, security: 0, app: 0, skill: 0 };
+for (const d of dispatches) {
+  for (const r of radarCatalog) channelTotals[r.id] += d.data.channelCounts[r.id];
+}
+const totalSignals = Object.values(channelTotals).reduce((a, b) => a + b, 0);
+
 const sortedHighlights = latest
   ? latest.data.highlights.slice().sort((a, b) => signalPriority[a.signal] - signalPriority[b.signal])
   : [];
 
-const sevenDayActivity = latest
+const latestChannelBars = latest
+  ? radarCatalog
+      .map((r) => ({ id: r.id, name: r.name, count: latest.data.channelCounts[r.id] }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+  : [];
+const maxChannelCount = Math.max(...latestChannelBars.map((c) => c.count), 1);
+
+const sevenDayActivity = latest && dispatches.length >= 2
   ? Array.from({ length: 7 }, (_, index) => {
       const d = new Date(latest.data.date);
       d.setUTCDate(d.getUTCDate() - (6 - index));
@@ -29,105 +42,120 @@ const sevenDayActivity = latest
 const activityMax = Math.max(...sevenDayActivity.map((d) => d.count), 1);
 ---
 
-<Base title="雷达｜每日晨报 — Meridian Chart" description="跨五路采集、去重与正文精抓后的每日技术情报晨报。">
+<Base title="雷达｜每日晨报 — Meridian Chart" description="五路采集、跨日去重、一手精抓后的每日技术情报晨报。">
   <RadarFrame>
     <section class="radar-dashboard collection-index container">
       <ColumnCover title="雷达" eyebrow="RADAR / 每日晨报" description="五路采集、跨日去重、一手精抓，每日合成为一份高密度技术晨报。" />
-      <RadarViewNav active="" />
+      <RadarViewNav active="" counts={channelTotals} total={totalSignals} />
 
-      {latest && latestKey ? (
-        <section class="dashboard-section dispatch-hero-card">
-          <div class="dispatch-hero-meta">
-            <span class="section-label">LATEST DISPATCH · {displayRadarDate(latest.data.date)}</span>
-            {latest.data.sourceHealth && (
-              <span class="health-pill">源健康 {latest.data.sourceHealth.ok}/{latest.data.sourceHealth.total}</span>
-            )}
-          </div>
-          <h2><a href={`/radar/${latestKey}/`}>{latest.data.title}</a></h2>
-          <p class="dispatch-hero-verdict">{latest.data.verdict}</p>
-          <div class="dispatch-hero-footer">
-            <div class="hero-counts">
-              <span><b>{latest.data.signalCount}</b> 核心信号</span>
-              <span><b>{latest.data.highSignalCount}</b> 重点</span>
-              <span><b>{latest.data.actionableCount}</b> 需处理/试用</span>
-            </div>
-            <a class="dispatch-hero-cta" href={`/radar/${latestKey}/`}>阅读今日完整晨报 →</a>
-          </div>
-        </section>
-      ) : (
-        <section class="dashboard-section">
-          <p class="empty">暂无已发布晨报，首期 Daily Dispatch 将于次日 08:05 生成。</p>
-        </section>
-      )}
-
-      <section class="dashboard-section">
-        <div class="collection-section-heading"><div><p class="section-label">FIVE VIEWS</p><h2>按视角切看信号流</h2></div><span>5 个视角</span></div>
-        <div class="radar-grid">
-          {radarCatalog.map((radar) => {
-            const totalForChannel = dispatches.reduce((sum, d) => sum + d.data.channelCounts[radar.id], 0);
-            const todayCount = latest ? latest.data.channelCounts[radar.id] : 0;
-            return (
-              <a class="radar-card" href={`/radar/${radar.id}/`}>
-                <p>{radar.name}</p>
-                <strong>{String(totalForChannel).padStart(2, '0')}</strong>
-                <span>累计信号</span>
-                <small>本期 {todayCount} 条</small>
-              </a>
-            );
-          })}
-        </div>
-      </section>
-
-      {sortedHighlights.length > 0 && latestKey && (
-        <section class="dashboard-section">
-          <div class="collection-section-heading"><div><p class="section-label">TODAY HIGHLIGHTS</p><h2>本期核心信号</h2></div><a href={`/radar/${latestKey}/`}>查看详析 ↗</a></div>
-          <div class="dispatch-matrix">
-            {sortedHighlights.map((h, i) => (
-              <article class="matrix-row">
-                <span class="matrix-idx">0{i + 1}</span>
-                <div class="matrix-body">
-                  <div class="matrix-tags">
-                    <em class={`signal-${h.action}`}>{actionLabels[h.action]}</em>
-                    <a class="matrix-ch" href={`/radar/${h.radar}/`}>{channelName(h.radar)}</a>
-                    <a class="matrix-ext" href={h.sourceUrl} target="_blank" rel="noopener noreferrer">{h.sourceName} ↗</a>
-                  </div>
-                  <h3><a href={`/radar/${latestKey}/#${h.id}`}>{h.title}</a></h3>
-                  <p>{h.summary}</p>
-                </div>
-                <a class="matrix-go" href={`/radar/${latestKey}/#${h.id}`} aria-label={`阅读 ${h.title}`}>→</a>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section class="dashboard-section split-section reports-status">
-        <div>
-          <div class="collection-section-heading"><div><p class="section-label">DISPATCH ARCHIVE</p><h2>往期晨报</h2></div></div>
-          <div class="reports">
-            {dispatches.length ? dispatches.slice(0, 14).map((report) => (
-              <a href={`/radar/${formatRadarDate(report.data.date)}/`}>
-                <span>{displayRadarDate(report.data.date).slice(5)}</span>
-                <strong>{report.data.title}</strong>
-                <small>{report.data.signalCount} 信号</small>
-                <i>→</i>
-              </a>
-            )) : <p class="empty">暂无往期晨报。</p>}
-          </div>
-        </div>
-        <div>
-          <div class="collection-section-heading"><div><p class="section-label">7 DAY ACTIVITY</p><h2>近七日信号</h2></div></div>
-          <div class="activity" data-motion-once>
-            {sevenDayActivity.length ? sevenDayActivity.map((day, index) => (
-              <div class="activity-day" style={`--bar-delay: ${index * 55}ms`}>
-                <span class="bar" style={`height: ${Math.max((day.count / activityMax) * 100, day.count ? 14 : 2)}%`}></span>
-                <b>{day.count}</b>
-                <small>{formatRadarDate(day.date).slice(5).replace('-', '.')}</small>
+      <div class="dispatch-broadsheet">
+        <div class="broadsheet-main">
+          {latest && latestKey ? (
+            <section class="dispatch-hero-card" aria-label="最新晨报">
+              <div class="dispatch-hero-meta">
+                <span class="section-label">LATEST DISPATCH · {displayRadarDate(latest.data.date)}</span>
+                {latest.data.sourceHealth && (
+                  <span class="health-pill">源健康 {latest.data.sourceHealth.ok}/{latest.data.sourceHealth.total}</span>
+                )}
               </div>
-            )) : <p class="empty">暂无统计数据。</p>}
-          </div>
+              <h2><a href={`/radar/${latestKey}/`}>{latest.data.title}</a></h2>
+              <p class="dispatch-hero-verdict">{latest.data.verdict}</p>
+              <div class="dispatch-hero-footer">
+                <div class="hero-counts">
+                  <span><b>{latest.data.signalCount}</b>核心信号</span>
+                  <span><b>{latest.data.highSignalCount}</b>重点</span>
+                  <span><b>{latest.data.actionableCount}</b>需处理 / 试用</span>
+                </div>
+                <a class="dispatch-hero-cta" href={`/radar/${latestKey}/`}>阅读今日完整晨报 →</a>
+              </div>
+            </section>
+          ) : (
+            <section class="dispatch-hero-card">
+              <p class="empty">暂无已发布晨报，首期 Daily Dispatch 将于次日 08:05 生成。</p>
+            </section>
+          )}
+
+          {sortedHighlights.length > 0 && latestKey && (
+            <section class="matrix-section" aria-label="本期核心信号">
+              <div class="collection-section-heading">
+                <div><p class="section-label">TODAY HIGHLIGHTS</p><h2>本期核心信号</h2></div>
+                <a href={`/radar/${latestKey}/`}>完整详析 ↗</a>
+              </div>
+              <div class="dispatch-matrix">
+                {sortedHighlights.map((h, i) => (
+                  <article class="matrix-row">
+                    <span class="matrix-idx">0{i + 1}</span>
+                    <div class="matrix-body">
+                      <div class="matrix-tags">
+                        <em class={`signal-${h.action}`}>{actionLabels[h.action]}</em>
+                        <a class="matrix-ch" href={`/radar/${h.radar}/`}>{channelName(h.radar)}</a>
+                        <a class="matrix-ext" href={h.sourceUrl} target="_blank" rel="noopener noreferrer">{h.sourceName} ↗</a>
+                      </div>
+                      <h3><a href={`/radar/${latestKey}/#${h.id}`}>{h.title}</a></h3>
+                      <p>{h.summary}</p>
+                    </div>
+                    <a class="matrix-go" href={`/radar/${latestKey}/#${h.id}`} aria-label={`阅读 ${h.title}`}>→</a>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
-      </section>
+
+        <aside class="broadsheet-aside" aria-label="视角分布与往期晨报">
+          {latestChannelBars.length > 0 && (
+            <section class="aside-card">
+              <div class="aside-head">
+                <p class="section-label">CHANNEL MIX</p>
+                <h2>本期视角分布</h2>
+              </div>
+              <div class="channel-bars">
+                {latestChannelBars.map((ch) => (
+                  <a class="channel-bar-row" href={`/radar/${ch.id}/`}>
+                    <span class="bar-label">{ch.name}</span>
+                    <span class="bar-track"><i style={`width: ${ch.count > 0 ? Math.max(12, Math.round((ch.count / maxChannelCount) * 100)) : 0}%`}></i></span>
+                    <b class="bar-count">{ch.count}</b>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section class="aside-card">
+            <div class="aside-head">
+              <p class="section-label">DISPATCH ARCHIVE</p>
+              <h2>往期晨报</h2>
+            </div>
+            <div class="reports">
+              {dispatches.length ? dispatches.slice(0, 14).map((report) => (
+                <a href={`/radar/${formatRadarDate(report.data.date)}/`}>
+                  <time datetime={formatRadarDate(report.data.date)}>{displayRadarDate(report.data.date).slice(5)}</time>
+                  <strong>{report.data.title}</strong>
+                  <small>{report.data.signalCount} 条</small>
+                </a>
+              )) : <p class="empty">暂无往期晨报。</p>}
+            </div>
+          </section>
+
+          {sevenDayActivity.length > 0 && (
+            <section class="aside-card">
+              <div class="aside-head">
+                <p class="section-label">7 DAY ACTIVITY</p>
+                <h2>近七日信号</h2>
+              </div>
+              <div class="activity" data-motion-once>
+                {sevenDayActivity.map((day, index) => (
+                  <div class="activity-day" style={`--bar-delay: ${index * 55}ms`}>
+                    <b class="activity-num">{day.count}</b>
+                    <span class="activity-bar-wrap"><span class="bar" style={`height: ${day.count ? Math.max((day.count / activityMax) * 100, 16) : 4}%`}></span></span>
+                    <small>{formatRadarDate(day.date).slice(5).replace('-', '.')}</small>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </aside>
+      </div>
     </section>
   </RadarFrame>
 </Base>

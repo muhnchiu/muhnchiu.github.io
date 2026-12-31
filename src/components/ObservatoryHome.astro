@@ -45,19 +45,26 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
             <text x="32" y="272">TODAY: {totalSignals} SIGNALS · {totalHigh} HIGH · {totalAction} ACTION</text>
           </g>
         </svg>
-        <figcaption><span class="live-mark"></span>{home.hero.activeRadarCount} 类雷达已更新<span>SIGNAL → KNOWLEDGE</span></figcaption>
+        <figcaption><span class="live-mark"></span>每日晨报已更新 · 覆盖 {home.hero.activeRadarCount} 视角<span>SIGNAL → KNOWLEDGE</span></figcaption>
       </figure>
     </div>
     <nav class="radar-strip" aria-label="五类雷达">{home.radarCards.map((radar, i) => <a href={`/radar/${radar.id}/`}><span class="radar-index">0{i + 1}</span><strong>{radar.name}</strong><span class="radar-total">{radar.signalCount ?? '—'} <small>信号</small></span><span aria-hidden="true">↗</span></a>)}</nav>
   </section>
   <section id="brief" class="field-section container">
-    <header class="field-heading"><div><span class="small-label">01 / DAILY SIGNALS</span><h2>今日值得看</h2></div><a href="/radar/">全部雷达 ↗</a></header>
+    <header class="field-heading"><div><span class="small-label">01 / DAILY SIGNALS</span><h2>今日值得看</h2></div><a href="/radar/">全部晨报 ↗</a></header>
+    {home.hero.latestTitle && (
+      <a class="dispatch-banner" href={home.hero.latestHref}>
+        <span class="dispatch-banner-tag">最新晨报 · {home.hero.latestRadarDate}</span>
+        <strong>{home.hero.latestTitle}</strong>
+        <span class="dispatch-banner-cta">阅读完整晨报 →</span>
+      </a>
+    )}
     <div class="field-signals">{home.briefs.length ? home.briefs.map((brief, i) => <a class="field-signal" href={brief.href}><span class="signal-index">0{i + 1}</span><div><span class:list={['signal-action',brief.action]}>{actions[brief.action]}</span><h3>{brief.title}</h3><p>{brief.summary || `${brief.topic ? getTopicLabel(brief.topic) : brief.radarName} · ${brief.sourceName ?? brief.radarName}`}</p><small>{brief.radarName} · {brief.sourceName ?? ''}</small></div><span class="signal-arrow" aria-hidden="true">↗</span></a>) : <p>今日暂无公开信号。</p>}</div>
   </section>
   <section id="research" class="field-section container">
     <header class="field-heading"><div><span class="small-label">02 / RESEARCH FILES</span><h2>把信号读深一点</h2></div><a href="/research/">研究档案 ↗</a></header>
     {featured && <a class="research-lead" href={`/research/${featured.data.slug}/`}><div class="research-spine"><span>FIELD REPORT</span><b>MC<span class="mc-dot">.</span></b><span>{dateLabel(featured.data.updated)}</span></div><div class="research-lead-copy"><p class="small-label">最新研究 / {getDomainsForTopics(featured.data.topics).slice(0,2).join(' · ') || featured.data.category.slice(0,2).join(' · ')}</p><h3>{featured.data.title}</h3><p class="research-summary">{featured.data.subtitle}</p><span class="research-read">阅读全文 <span aria-hidden="true">→</span></span></div></a>}
-    <div class="research-notes">{home.recentResearch.slice(0,3).map((entry,i) => <a href={`/research/${entry.data.slug}/`}><span class="small-label">FILE / 0{i+2} · {dateLabel(entry.data.updated)}</span><h3>{entry.data.title}</h3><span class="note-link">阅读研究 ↗</span></a>)}</div>
+    {home.recentResearch.length > 0 && <div class="research-notes">{home.recentResearch.slice(0,3).map((entry,i) => <a href={`/research/${entry.data.slug}/`}><span class="small-label">FILE / 0{i+2} · {dateLabel(entry.data.updated)}</span><h3>{entry.data.title}</h3><span class="note-link">阅读研究 ↗</span></a>)}</div>}
   </section>
   <section class="field-section container">
     <header class="field-heading"><div><span class="small-label">03 / LONG-TERM THREADS</span><h2>持续追踪的议题</h2></div><a href="/topics/">全部议题 ↗</a></header>

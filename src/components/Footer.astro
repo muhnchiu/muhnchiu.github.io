@@ -1,51 +1,81 @@
 ---
-const { site } = Astro.props;
 const year = new Date().getFullYear();
+const navLinks = [
+  { label: '雷达', href: '/radar/' },
+  { label: '研究', href: '/research/' },
+  { label: '议题', href: '/topics/' },
+  { label: '工具', href: '/stack/' },
+  { label: '关于', href: '/about/' },
+];
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-brand"><span class="footer-logo">MERIDIAN CHART</span><span class="footer-tag">Scan. Chart. Leave clear judgment.</span></div>
-    <nav class="footer-nav" aria-label="页脚导航"><a href="/radar">Radar</a><a href="/research">Research</a><a href="/topics">Topics</a><a href="/stack">Stack</a><a href="/about">About</a></nav>
-    <div class="footer-right"><span class="footer-icons">MC.</span><span class="footer-copy">© {year} Meridian Chart. All rights reserved.</span></div>
+    <div class="footer-brand">
+      <span class="footer-logo">MERIDIAN CHART<span class="footer-dot">.</span></span>
+      <span class="footer-tag">扫描变化 · 校准方向 · 沉淀判断</span>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      {navLinks.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="footer-right">
+      <span class="footer-copy">© {year} Meridian Chart</span>
+    </div>
   </div>
 </footer>
 
 <style>
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding: 20px 0;
+  padding: 28px 0;
   background: var(--bg-surface-alt);
 }
-
 .footer-inner {
+  max-width: 1200px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
 }
-
 .footer-brand {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 14px;
+  flex-wrap: wrap;
 }
-
 .footer-logo {
   font-family: var(--font-ui);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  font-size: 0.88rem;
+  color: var(--text-primary);
 }
-
+.footer-dot { color: var(--accent-tech); }
 .footer-tag {
-  font-size: 0.6rem;
-  color: var(--text-tertiary);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
 }
-
+.footer-nav {
+  display: flex;
+  gap: 22px;
+}
+.footer-nav a {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.footer-nav a:hover { color: var(--accent-text); }
+.footer-right {
+  display: flex;
+  align-items: center;
+}
 .footer-copy {
-  font-size: 0.57rem;
-  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
 }
-.footer-nav { display: flex; gap: 24px; }.footer-nav a { font-size: .63rem; color: var(--ink-blue-soft); }.footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }.footer-icons { font-size: .83rem; color: var(--ink-blue); }
-@media (max-width: 720px) { .footer-inner { flex-wrap: wrap; gap: 18px; }.footer-nav { order: 3; width: 100%; justify-content: space-between; gap: 0; }.footer-right { margin-left: auto; } }
+@media (max-width: 760px) {
+  .footer-inner { flex-wrap: wrap; gap: 14px; }
+  .footer-nav { order: 3; width: 100%; justify-content: space-between; gap: 0; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+  .footer-right { margin-left: auto; }
+}
 </style>
