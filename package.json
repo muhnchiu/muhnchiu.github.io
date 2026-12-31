@@ -45,6 +45,7 @@
     "@fontsource/noto-serif-sc": "^5.3.1",
     "@fontsource/noto-serif-tc": "^5.3.1",
     "astro": "^7.3.4",
+    "mermaid": "^13.0.0",
     "opencc-js": "^1.4.2",
     "parse5": "^8.0.1"
   },

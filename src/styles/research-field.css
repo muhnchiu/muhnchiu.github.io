@@ -53,3 +53,21 @@ html[lang='zh-Hans'] .research-field { --research-serif:'Fraunces','Noto Serif S
 .research-field .research-detail .research-header h1 { font-family:var(--research-serif); font-weight:600; line-height:1.5; }
 .research-field .research-detail .prose h2,.research-field .research-detail .prose h3 { font-family:var(--research-serif); font-weight:600; }
 .research-field .archive-pagination { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:24px; margin-top:32px; }.research-field .archive-pagination a { padding:9px 16px; border:1px solid var(--obs-line); color:var(--obs-gold); font-size:.85rem; }.research-field .archive-pagination span { color:var(--obs-muted); font:.8rem var(--font-mono); }
+
+/* Obsidian Callout cards & Mermaid diagrams */
+.research-field .prose .horizon-callout { margin:24px 0; padding:16px 20px; background:var(--obs-panel); border:1px solid var(--obs-line); border-left:3px solid var(--obs-gold); }
+.research-field .prose .horizon-callout-tip { border-left-color:var(--obs-green); }
+.research-field .prose .horizon-callout-warning { border-left-color:var(--obs-red); }
+.research-field .prose .horizon-callout-title { margin:0 0 10px; font-family:var(--font-mono); font-size:.82rem; font-weight:600; letter-spacing:.04em; color:var(--obs-gold); }
+.research-field .prose .horizon-callout-tip .horizon-callout-title { color:var(--obs-green); }
+.research-field .prose .horizon-callout-warning .horizon-callout-title { color:var(--obs-red); }
+.research-field .prose .horizon-callout-body > :first-child { margin-top:0; }
+.research-field .prose .horizon-callout-body > :last-child { margin-bottom:0; }
+.research-field .prose .horizon-callout-body ul { margin:6px 0 6px 20px; }
+.research-field .prose .horizon-callout-body li { margin:4px 0; }
+
+.research-field .prose .horizon-mermaid { margin:28px 0; padding:18px 16px; background:var(--obs-panel); border:1px solid var(--obs-line); overflow-x:auto; }
+.research-field .prose .horizon-mermaid[data-mermaid-rendered='true'] .mermaid-source { display:none; }
+.research-field .prose .horizon-mermaid .mermaid-rendered { display:flex; justify-content:center; min-width:0; }
+.research-field .prose .horizon-mermaid .mermaid-rendered svg { max-width:100%; height:auto; }
+.research-field .prose .horizon-mermaid .mermaid-source { margin:0; border:0; padding:0; background:transparent; }

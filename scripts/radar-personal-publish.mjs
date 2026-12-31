@@ -16,7 +16,8 @@ import {readFileSync, writeFileSync, existsSync, statSync, mkdirSync, renameSync
 import {execFileSync} from 'node:child_process';
 import {join, resolve, basename, dirname} from 'node:path';
 import {createHash} from 'node:crypto';
-const SITE_ROOT = process.env.RADAR_SITE_ROOT ?? process.env.HOME + '/workspace/explore/github-page/muhnchiu.github.io';
+import {fileURLToPath} from 'node:url';
+const SITE_ROOT = process.env.RADAR_SITE_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = () => SITE_ROOT;
 // Top-level await: load the pure policy modules (digest gate + sha) from the site root.
 const {evaluateDailyDigestGate} = await import('file://' + SITE_ROOT + '/src/lib/radar-publisher/policy-v2-daily-digest.mjs');

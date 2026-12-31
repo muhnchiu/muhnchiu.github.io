@@ -121,6 +121,95 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
   </ResearchFrame>
 </Base>
 
+<script>
+  const figures = [...document.querySelectorAll<HTMLElement>('.horizon-mermaid')];
+  if (figures.length > 0) {
+    const sources = figures.map((fig) => ({
+      fig,
+      code: fig.querySelector('.mermaid-source')?.textContent?.trim() ?? '',
+    })).filter((item) => item.code.length > 0);
+
+    if (sources.length > 0) {
+      const { default: mermaid } = await import('mermaid');
+      let renderSeq = 0;
+
+      const renderAll = async () => {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: 'base',
+          themeVariables: isDark
+            ? {
+                background: '#242321',
+                primaryColor: '#302d28',
+                primaryTextColor: '#ddd2bb',
+                primaryBorderColor: '#bfa16a',
+                secondaryColor: '#35372f',
+                secondaryTextColor: '#ddd2bb',
+                secondaryBorderColor: '#929a7b',
+                tertiaryColor: '#2a2824',
+                tertiaryTextColor: '#ddd2bb',
+                tertiaryBorderColor: '#514a3e',
+                lineColor: '#bfa16a',
+                textColor: '#ddd2bb',
+                edgeLabelBackground: '#242321',
+                clusterBkg: '#2a2824',
+                clusterBorder: '#514a3e',
+                fontFamily: '"Geist", "Noto Serif SC", "Noto Serif TC", sans-serif',
+              }
+            : {
+                background: '#f1eadb',
+                primaryColor: '#e7decb',
+                primaryTextColor: '#38352f',
+                primaryBorderColor: '#896e40',
+                secondaryColor: '#e2dbc9',
+                secondaryTextColor: '#38352f',
+                secondaryBorderColor: '#677052',
+                tertiaryColor: '#f7f2e7',
+                tertiaryTextColor: '#38352f',
+                tertiaryBorderColor: '#cbbfa8',
+                lineColor: '#896e40',
+                textColor: '#38352f',
+                edgeLabelBackground: '#f1eadb',
+                clusterBkg: '#ebe3d3',
+                clusterBorder: '#cbbfa8',
+                fontFamily: '"Geist", "Noto Serif SC", "Noto Serif TC", sans-serif',
+              },
+        });
+
+        const seq = ++renderSeq;
+        for (let i = 0; i < sources.length; i += 1) {
+          const { fig, code } = sources[i];
+          try {
+            const { svg } = await mermaid.render(`horizon-mermaid-${seq}-${i}`, code);
+            if (seq !== renderSeq) return;
+            let host = fig.querySelector<HTMLElement>('.mermaid-rendered');
+            if (!host) {
+              host = document.createElement('div');
+              host.className = 'mermaid-rendered';
+              fig.appendChild(host);
+            }
+            host.innerHTML = svg;
+            fig.dataset.mermaidRendered = 'true';
+          } catch {
+            fig.dataset.mermaidRendered = 'false';
+          }
+        }
+      };
+
+      await renderAll();
+      const observer = new MutationObserver(() => {
+        void renderAll();
+      });
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+      });
+    }
+  }
+</script>
+
 <style>
 .research-detail { max-width: 1200px; padding-top: 64px; padding-bottom: 96px; }
 .breadcrumb { font-size: .82rem; color: var(--text-tertiary); margin-bottom: 16px; }
