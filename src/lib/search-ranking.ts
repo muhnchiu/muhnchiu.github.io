@@ -24,8 +24,8 @@ export function scoreDocument(document: SearchDocument, rawQuery: string, now = 
     : title.some((value) => value.startsWith(query)) ? 80
       : includes(document.title, query) ? 60 : 0;
 
-  if (document.topics.some((topic) => normalizeSearch(topic.slug) === query || exact(topic.name, query))
-    || (document.type === 'topic' && document.keywords.some((keyword) => exact(keyword, query)))) score = Math.max(score, 50);
+  if (document.topics.some((topic) => normalizeSearch(topic.slug) === query || exact(topic.name, query))) score = Math.max(score, 50);
+  else if (document.topics.some((topic) => includes(topic.name, query))) score = Math.max(score, 40);
   if (document.tags.some((tag) => exact(tag, query))) score = Math.max(score, 40);
   if (document.aliases.some((alias) => includes(alias, query))) score = Math.max(score, 35);
   if (includes(document.description, query)) score = Math.max(score, 25);

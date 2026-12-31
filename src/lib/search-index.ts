@@ -2,9 +2,9 @@ import { getCollection } from 'astro:content';
 import OpenCC from 'opencc-js';
 import stack from '../data/stack.json';
 import { radarCatalog } from '../data/radar';
-import { aggregateTopics, getCanonicalTopicSlugs, getDomainsForTopics, getTopicGroupName, getTopicName, topicRegistry, topicSlugsForRadar } from '../data/topics';
+import { getCanonicalTopicSlugs, getDomainsForTopics, getTopicName, topicSlugsForRadar } from '../data/topics';
 
-export type SearchType = 'radar' | 'research' | 'topic' | 'stack';
+export type SearchType = 'radar' | 'research' | 'stack';
 export type LocalizedText = { hans: string; hant: string };
 
 export interface SearchDocument {
@@ -23,8 +23,6 @@ export interface SearchDocument {
   aliases: LocalizedText[];
   core?: boolean;
   radarType?: LocalizedText;
-  radarCount?: number;
-  researchCount?: number;
   toolType?: 'app' | 'cli' | 'service';
   management?: string[];
 }
@@ -82,7 +80,6 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
     getCollection('radar', ({ data }) => data.publish),
     getCollection('research', ({ data }) => data.publish),
   ]);
-  const topicCounts = new Map(aggregateTopics(radars, research).filter((topic) => topic.canonical).map((topic) => [topic.slug, topic]));
 
   const radarDocuments: SearchDocument[] = radars.map((entry) => {
     const data = entry.data;
@@ -129,29 +126,6 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
     };
   });
 
-  const topicDocuments: SearchDocument[] = topicRegistry
-    .filter((topic) => topic.status === 'active')
-    .map((topic) => {
-    const counts = topicCounts.get(topic.slug);
-    const aliases = topic.aliases ?? [];
-    const groupName = getTopicGroupName(topic.group);
-    return {
-      id: `topic:${topic.slug}`,
-      type: 'topic',
-      url: `/topics/${topic.slug}/`,
-      title: localize(topic.name),
-      description: localize(topic.description),
-      topics: [],
-      tags: [],
-      category: localize(groupName),
-      keywords: localizeAll([topic.slug, topic.slug.replaceAll('-', ' '), groupName]),
-      headings: [],
-      aliases: localizeAll(aliases),
-      radarCount: counts?.radarCount ?? 0,
-      researchCount: counts?.researchCount ?? 0,
-    };
-  });
-
   const stackDocuments: SearchDocument[] = [...stack.core.map((item) => ({ ...item, core: true })),
     ...stack.environment.map((item) => ({ ...item, core: false }))].map((item) => {
     const management = [item.installManagement === 'homebrew' ? 'Homebrew' : '',
@@ -180,5 +154,5 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
     };
   });
 
-  return [...radarDocuments, ...researchDocuments, ...topicDocuments, ...stackDocuments];
+  return [...radarDocuments, ...researchDocuments, ...stackDocuments];
 }

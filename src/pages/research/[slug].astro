@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import ContextNavigation from '../../components/ContextNavigation.astro';
 import { statusLabel, confidenceLabel, formatDate } from '../../data/research';
 import { getDomainsForTopics, getTopicLabel, isCanonicalTopic, resolveTopicSlug } from '../../data/topics';
-import { getDeclaredSourceRadarHref, getRelatedRadars, getRelatedResearchByTopics, getRelatedTopics, loadRelationContext } from '../../lib/relations';
+import { getDeclaredSourceRadarHref, getRelatedRadars, getRelatedResearchByTopics, loadRelationContext } from '../../lib/relations';
 
 // Static paths from published research
 export async function getStaticPaths() {
@@ -22,7 +22,6 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
 const relations = await loadRelationContext();
 const relatedRadars = getRelatedRadars(entry, relations);
 const relatedResearch = getRelatedResearchByTopics(entry, relations);
-const relatedTopics = getRelatedTopics(entry);
 const sourceRadarHref = getDeclaredSourceRadarHref(entry, relations);
 
 const createdStr = formatDate(entry.data.created);
@@ -47,16 +46,16 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
       <h1>{entry.data.title}</h1>
       <p class="subtitle">{entry.data.subtitle}</p>
       {canonicalTopics.length > 0 && (
-        <nav class="topic-tags" aria-label="长期议题">
-          {canonicalTopics.slice(0, 2).map((slug) => <a class="topic" href={`/topics/${slug}/`}>{getTopicLabel(slug)}</a>)}
-        </nav>
+        <div class="topic-tags" aria-label="主题归属">
+          {canonicalTopics.slice(0, 2).map((slug) => <span class="topic">{getTopicLabel(slug)}</span>)}
+        </div>
       )}
       <p class="reading-meta">更新 {updatedStr} · 约 {Math.max(1, Math.ceil((entry.body?.length ?? 0) / 500))} 分钟阅读</p>
       <details class="article-info">
         <summary>文章信息与来源</summary>
       {(historicalTopics.length > 0 || entry.data.tags.length > 0) && (
         <div class="secondary-tags" aria-label="内容标记">
-          {historicalTopics.map((slug) => <a href={`/topics/${slug}/`} title="历史主题标记">{slug}</a>)}
+          {historicalTopics.map((slug) => <span title="历史主题标记">{slug}</span>)}
           {entry.data.tags.map((tag) => <span>{tag}</span>)}
         </div>
       )}
@@ -117,7 +116,7 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
       )}
     </div>
 
-    <ContextNavigation kind="research" topics={relatedTopics} radars={relatedRadars} research={relatedResearch} />
+    <ContextNavigation kind="research" radars={relatedRadars} research={relatedResearch} />
   </article>
   </ResearchFrame>
 </Base>
@@ -372,11 +371,9 @@ const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
 .research-header h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.75rem, 4vw, 2.8rem); line-height: 1.35; letter-spacing: -.02em; margin-bottom: 12px; }
 .subtitle { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 20px; }
 .topic-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.topic { font-size: .75rem; color: var(--text-secondary); padding: 3px 10px; background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: 4px; }
-.topic:hover { color: var(--accent-text); border-color: var(--accent-tech); }
+.topic { font-size: .75rem; color: var(--text-tertiary); padding: 2px 9px; background: transparent; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
 .secondary-tags { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: -10px 0 27px; color: var(--text-tertiary); font-family: var(--font-mono); font-size: .64rem; }
-.secondary-tags a, .secondary-tags span { overflow-wrap: anywhere; }
-.secondary-tags a:hover { color: var(--accent-text); }
+.secondary-tags span { overflow-wrap: anywhere; }
 
 .meta-grid { display: flex; flex-wrap: wrap; gap: 32px; padding: 20px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
 .meta-item { display: flex; flex-direction: column; gap: 2px; }

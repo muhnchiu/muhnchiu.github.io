@@ -1,5 +1,5 @@
 /* Swiss Grid Editorial palette for Meridian Chart (light & dark). */
-html[data-theme]:is(:has(.observatory-home), :has(.radar-field), :has(.research-field), :has(.topics-field), :has(.stack-field), :has(.about-field), :has(.search-field-frame)) {
+html[data-theme]:is(:has(.observatory-home), :has(.radar-field), :has(.research-field), :has(.stack-field), :has(.about-field), :has(.search-field-frame)) {
   --obs-bg: #FAFAF9;
   --obs-panel: #FFFFFF;
   --obs-subtle: #F3F4F6;
@@ -45,7 +45,7 @@ html[data-theme]:is(:has(.observatory-home), :has(.radar-field), :has(.research-
   --explore-bg: #EEF2FF;
   --activity-gradient: linear-gradient(#3B82F6, #1D4ED8);
 }
-html[data-theme='dark']:is(:has(.observatory-home), :has(.radar-field), :has(.research-field), :has(.topics-field), :has(.stack-field), :has(.about-field), :has(.search-field-frame)) {
+html[data-theme='dark']:is(:has(.observatory-home), :has(.radar-field), :has(.research-field), :has(.stack-field), :has(.about-field), :has(.search-field-frame)) {
   --obs-bg: #0E1116;
   --obs-panel: #161B22;
   --obs-subtle: #1F2630;
@@ -144,14 +144,6 @@ html[data-theme='dark']:is(:has(.observatory-home), :has(.radar-field), :has(.re
 .research-notes a:hover { border-color: var(--obs-gold); }
 .research-notes h3 { font: 600 1rem/1.55 var(--obs-serif); color: var(--obs-text); }
 .note-link { margin-top: auto; font-size: 0.84rem; font-weight: 500; color: var(--obs-gold); }
-.thread-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--obs-line-strong); }
-.thread-list a { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto 20px; align-items: center; gap: 14px; padding: 18px 8px; border-bottom: 1px solid var(--obs-line); transition: background-color 160ms ease; }
-.thread-list a:nth-child(odd) { margin-right: 28px; }
-.thread-list a:hover { background: var(--obs-panel); }
-.thread-number { font: 0.8rem var(--font-mono); color: var(--obs-gold); font-variant-numeric: tabular-nums; }
-.thread-list h3 { font-size: 1rem; font-weight: 600; color: var(--obs-text); }
-.thread-list a > span:nth-last-child(2) { font-size: 0.82rem; color: var(--obs-muted); }
-.thread-list a > span:last-child { color: var(--obs-gold); }
 .field-end { padding-top: 56px; padding-bottom: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid var(--obs-line); margin-top: 56px; }
 .field-end p { font: 600 1.9rem/1.35 var(--obs-serif); color: var(--obs-text); }
 .field-end p span { color: var(--obs-gold); }
@@ -161,8 +153,6 @@ html[data-theme='dark']:is(:has(.observatory-home), :has(.radar-field), :has(.re
 @media (max-width: 1050px) {
   .radar-strip a { flex-wrap: wrap; padding: 16px 12px; gap: 8px; }
   .radar-total { flex-basis: 100%; margin: 0; }
-  .thread-list { grid-template-columns: 1fr; }
-  .thread-list a:nth-child(odd) { margin-right: 0; }
 }
 @media (max-width: 720px) {
   .edition { font-size: 0.72rem; flex-direction: column; gap: 4px; }
@@ -180,9 +170,6 @@ html[data-theme='dark']:is(:has(.observatory-home), :has(.radar-field), :has(.re
   .research-spine b { font-size: 1.5rem; }
   .research-lead-copy { padding: 20px; }
   .research-notes { grid-template-columns: 1fr; }
-  .thread-list a { grid-template-columns: 26px minmax(0, 1fr) 16px; }
-  .thread-list a > span:nth-last-child(2) { grid-column: 2; }
-  .thread-list a > span:last-child { grid-column: 3; grid-row: 1 / span 2; }
   .field-end { flex-wrap: wrap; padding-top: 40px; padding-bottom: 40px; margin-top: 40px; }
   .field-end > .small-label { width: 100%; }
 }

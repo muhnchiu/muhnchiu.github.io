@@ -66,9 +66,5 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
     {featured && <a class="research-lead" href={`/research/${featured.data.slug}/`}><div class="research-spine"><span>深度报告</span><b>MC<span class="mc-dot">.</span></b><span>{dateLabel(featured.data.updated)}</span></div><div class="research-lead-copy"><p class="small-label">最新研究 · {getDomainsForTopics(featured.data.topics).slice(0,2).join(' · ') || featured.data.category.slice(0,2).join(' · ')}</p><h3>{featured.data.title}</h3><p class="research-summary">{featured.data.subtitle}</p><span class="research-read">阅读全文 <span aria-hidden="true">→</span></span></div></a>}
     {home.recentResearch.length > 0 && <div class="research-notes">{home.recentResearch.slice(0,3).map((entry,i) => <a href={`/research/${entry.data.slug}/`}><span class="small-label">研究档案 · 0{i+2} · {dateLabel(entry.data.updated)}</span><h3>{entry.data.title}</h3><span class="note-link">阅读研究 ↗</span></a>)}</div>}
   </section>
-  <section class="field-section container">
-    <header class="field-heading"><div><span class="small-label">03 · 长期议题</span><h2>持续追踪的议题</h2></div><a href="/topics/">全部议题 ↗</a></header>
-    <div class="thread-list">{home.topics.map((topic,i) => <a href={`/topics/${topic.slug}/`}><span class="thread-number">0{i+1}</span><h3>{topic.name}</h3><span>{topic.researchCount} 篇研究 · {topic.radarCount} 期晨报</span><span aria-hidden="true">↗</span></a>)}</div>
-  </section>
   <section class="field-end container"><p>工具会变，<br/><span>判断留下。</span></p><a href="/stack/">看看我的工具栈 ↗</a><span class="small-label">扫描 · 校准 · 沉淀</span></section>
 </div>

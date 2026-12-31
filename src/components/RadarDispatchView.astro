@@ -5,7 +5,7 @@ import RadarFrame from './RadarFrame.astro';
 import ContextNavigation from './ContextNavigation.astro';
 import { displayRadarDate, formatRadarDate, radarCatalog } from '../data/radar';
 import { getTopicLabel, isCanonicalTopic, resolveTopicSlug, topicSlugsForRadar } from '../data/topics';
-import { getRelatedResearch, getRelatedTopics, loadRelationContext } from '../lib/relations';
+import { getRelatedResearch, loadRelationContext } from '../lib/relations';
 
 interface PagerLink {
   date: string;
@@ -27,7 +27,6 @@ const channelName = (id: string) => radarCatalog.find((c) => c.id === id)?.name 
 
 const canonicalTopics = [...new Set(topicSlugsForRadar(entry).map(resolveTopicSlug))].filter(isCanonicalTopic);
 const relatedResearch = getRelatedResearch(entry, await loadRelationContext());
-const relatedTopics = getRelatedTopics(entry);
 const health = entry.data.sourceHealth;
 ---
 
@@ -44,9 +43,9 @@ const health = entry.data.sourceHealth;
         <h1>{entry.data.title}</h1>
         <p class="dispatch-verdict">{entry.data.verdict}</p>
         {canonicalTopics.length > 0 && (
-          <nav class="topic-tags" aria-label="关联议题">
-            {canonicalTopics.slice(0, 4).map((slug) => <a href={`/topics/${slug}/`}>{getTopicLabel(slug)}</a>)}
-          </nav>
+          <div class="topic-tags" aria-label="涉及主题">
+            {canonicalTopics.slice(0, 4).map((slug) => <span>{getTopicLabel(slug)}</span>)}
+          </div>
         )}
         <dl class="metrics dispatch-metrics field-metrics">
           <div><dt>核心信号</dt><dd>{entry.data.signalCount}</dd></div>
@@ -110,7 +109,7 @@ const health = entry.data.sourceHealth;
           ) : <span class="pager-empty" aria-hidden="true"></span>}
         </nav>
       )}
-      <ContextNavigation kind="radar" topics={relatedTopics} research={relatedResearch} />
+      <ContextNavigation kind="radar" research={relatedResearch} />
     </article>
   </RadarFrame>
 </Base>

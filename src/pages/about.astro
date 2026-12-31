@@ -14,7 +14,7 @@ const [dispatches, researchEntries, activeTopics] = await Promise.all([
 
 const metrics = [
   { value: String(radarCatalog.length).padStart(2, '0'), label: '观测视角' },
-  { value: String(activeTopics.length).padStart(2, '0'), label: '核心议题' },
+  { value: String(activeTopics.length).padStart(2, '0'), label: '覆盖主题' },
   { value: String(dispatches.length).padStart(2, '0'), label: '公开晨报' },
   { value: String(researchEntries.length).padStart(2, '0'), label: '深度研究' },
 ];
@@ -29,7 +29,7 @@ const contrastRows = [
     not: '追求日更篇数、热度覆盖率与情绪表达的资讯号。',
   },
   {
-    is: '与个人知识库联动、按核心议题持续修订演进的活档案。',
+    is: '与个人知识库联动、按关注主题持续修订演进的活档案。',
     not: '发完即沉底、彼此孤立的一次性文章归档。',
   },
 ];
@@ -38,7 +38,7 @@ const flowNodes = [
   { num: '01', title: '四路信源', line1: '模型 · 智能体', line2: '工程与安全采集' },
   { num: '02', title: '去重富化', line1: '14 天跨日去重', line2: '并发抓取一手正文' },
   { num: '03', title: '合成深研', line1: '每日唯一晨报', line2: '长期课题核验深研' },
-  { num: '04', title: '知识沉淀', line1: 'Obsidian 双链关联', line2: '4 大主域 × 8 议题' },
+  { num: '04', title: '知识沉淀', line1: 'Obsidian 双链关联', line2: '4 大主域 × 8 主题' },
   { num: '05', title: '门禁发布', line1: '契约与脱敏校验', line2: '静态构建自动上线', live: true },
 ];
 
@@ -59,7 +59,7 @@ const runStages = [
     time: '持续同步',
     label: '知识沉淀',
     title: '双链图谱关联',
-    description: '晨报与研究同步落盘个人 Obsidian 知识库，映射到 4 大主域与 8 个核心议题，让单日信号与历史判断形成上下文连接。',
+    description: '晨报与研究同步落盘个人 Obsidian 知识库，映射到 4 大主域与 8 个关注主题，让单日信号与历史判断形成上下文连接。',
   },
   {
     time: '自动门禁',
@@ -78,7 +78,7 @@ const editorialStandards = [
   { num: '01', label: '信源优先', detail: '不只凭 RSS 标题或二手转述下结论；优先抓取官方发布说明、仓库源码、安全公告与论文一手正文。' },
   { num: '02', label: '归属明确', detail: '基准分数、性能数据与论文主张明确标注“官方宣称”“作者自测”或“实测结果”，不凭空补全未证实参数。' },
   { num: '03', label: '行动导向', detail: '信息密度优先于篇幅；每条核心信号都给出明确处置建议，把精力留给真正影响工作流的变化。' },
-  { num: '04', label: '人机协同', detail: '多模型工作流负责采集、去重、结构化与初稿整理，议题边界、内容标准与发布门禁始终由人把关。' },
+  { num: '04', label: '人机协同', detail: '多模型工作流负责采集、去重、结构化与初稿整理，主题边界、内容标准与发布门禁始终由人把关。' },
   { num: '05', label: '持续演进', detail: '研究不是一次性博客，而是活档案；随新证据补充修订，并明示演进状态与置信度等级。' },
 ];
 
@@ -98,8 +98,8 @@ const statusLegend = [
 const exploreCards = [
   { href: '/radar/', kicker: '每日观测', title: '雷达', desc: '查看当日合成晨报与四路信号切片。' },
   { href: '/research/', kicker: '深度分析', title: '研究', desc: '阅读经过一手源核验的长篇专题笔记。' },
-  { href: '/topics/', kicker: '长期脉络', title: '议题', desc: '按 4 大主域追踪 8 个核心议题演进。' },
   { href: '/stack/', kicker: '环境即代码', title: '工具', desc: '浏览主力工作栈与可重建软件清单。' },
+  { href: '/search/', kicker: '全站检索', title: '搜索', desc: '按主题、模型或工具关键词跨篇检索。' },
 ];
 ---
 
@@ -214,9 +214,9 @@ const exploreCards = [
       <section class="about-section" aria-labelledby="coverage-heading">
         <div class="section-head">
           <p class="eyebrow">03 · 观测版图</p>
-          <h2 id="coverage-heading">4 大主域 × 8 个核心议题</h2>
+          <h2 id="coverage-heading">4 大主域 × 8 个关注主题</h2>
         </div>
-        <p class="section-intro">以下版图与全站议题注册表实时联动；点击任意议题或雷达视角，可直接查看对应的晨报切片与研究档案。</p>
+        <p class="section-intro">以下版图与全站主题词表保持同步；可点击下方任意雷达视角进入信号流，或通过站内搜索按主题筛选历史内容。</p>
 
         <div class="coverage-domains">
           {domainCoverage.map((group) => (
@@ -226,17 +226,14 @@ const exploreCards = [
                   <p class="eyebrow">{group.eyebrow}</p>
                   <h3 id={`about-domain-${group.id}`}>{group.name}</h3>
                 </div>
-                <span>{String(group.topics.length).padStart(2, '0')} 个议题</span>
+                <span>{String(group.topics.length).padStart(2, '0')} 个主题</span>
               </div>
               <div class="coverage-topics">
                 {group.topics.map((topic) => (
-                  <a href={`/topics/${topic.slug}/`}>
-                    <div>
-                      <strong>{topic.name}</strong>
-                      <p>{topic.description}</p>
-                    </div>
-                    <span aria-hidden="true">↗</span>
-                  </a>
+                  <div class="coverage-topic-item">
+                    <strong>{topic.name}</strong>
+                    <p>{topic.description}</p>
+                  </div>
                 ))}
               </div>
             </section>

@@ -417,17 +417,13 @@
   gap: 8px;
   margin-top: 16px;
 }
-.topic-tags a {
-  padding: 3px 10px;
+.topic-tags span {
+  padding: 2px 9px;
   border: 1px solid var(--obs-line);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--obs-muted);
-  font-size: 0.78rem;
-}
-.topic-tags a:hover {
-  border-color: var(--obs-gold);
-  color: var(--obs-gold);
+  font-size: 0.76rem;
 }
 .dispatch-metrics {
   margin-top: 22px;
@@ -666,7 +662,7 @@
   font: 500 0.78rem/1.3 var(--font-mono);
   color: var(--obs-muted);
 }
-.channel-topic { color: var(--obs-gold); font-size: 0.8rem; }
+.channel-topic { color: var(--obs-muted); font-size: 0.78rem; }
 .channel-ext {
   margin-left: auto;
   font: 400 0.76rem/1.3 var(--font-mono);

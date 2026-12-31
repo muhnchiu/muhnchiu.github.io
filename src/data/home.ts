@@ -1,6 +1,5 @@
 import { getCollection } from 'astro:content';
 import { displayRadarDate, formatRadarDate, radarCatalog, signalPriority } from './radar';
-import { aggregateTopics, mostActiveTopics } from './topics';
 
 const actionPriority = { action: 0, test: 1, explore: 2, watch: 3, read: 4, ignore: 5 } as const;
 
@@ -45,11 +44,6 @@ export async function loadHomeData() {
   const featuredResearch = research.at(0);
   const recentResearch = research.slice(1, 6);
 
-  const topics = mostActiveTopics(aggregateTopics(dispatches, research), 6).map((topic) => ({
-    ...topic,
-    updatedLabel: topic.latestActivity?.toISOString().slice(0, 10) ?? '—',
-  }));
-
   return {
     hero: {
       activeRadarCount: latestDispatch ? latestDispatch.data.channels.length : 0,
@@ -62,7 +56,6 @@ export async function loadHomeData() {
     briefs,
     featuredResearch,
     recentResearch,
-    topics,
     latestRadarDate: latestRadarDate ? displayRadarDate(latestRadarDate) : undefined,
   };
 }

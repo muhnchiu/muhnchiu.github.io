@@ -68,7 +68,7 @@ const spacedName = /^[A-Za-z0-9]/.test(radar.name) ? ` ${radar.name} ` : radar.n
                 <div class="channel-signal-meta">
                   <time datetime={sig.dateKey}>{sig.dateDisplay}</time>
                   <em class={`signal-${sig.action}`}>{actionLabels[sig.action]}</em>
-                  <a class="channel-topic" href={`/topics/${sig.topic}/`}>{getTopicLabel(sig.topic)}</a>
+                  <span class="channel-topic">{getTopicLabel(sig.topic)}</span>
                   <a class="channel-ext" href={sig.sourceUrl} target="_blank" rel="noopener noreferrer">{sig.sourceName} ↗</a>
                 </div>
                 <h3><a href={sig.dispatchHref}>{sig.title}</a></h3>

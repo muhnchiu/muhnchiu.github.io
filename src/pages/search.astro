@@ -5,18 +5,17 @@ import FieldIcon from '../components/FieldIcon.astro';
 import SearchFrame from '../components/SearchFrame.astro';
 import { topicRegistry } from '../data/topics';
 
-const suggestedSlugs = ['agent-systems', 'ai-coding', 'inference', 'frontier-models', 'developer-tools', 'ai-security'];
-const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => topic.slug === slug)).filter((topic) => topic !== undefined);
+const suggestions = topicRegistry.filter((topic) => topic.status === 'active');
 ---
 
-<Base title="搜索｜Meridian Chart" description="在 Meridian Chart 的技术情报、深度研究、长期议题与公开工作栈之间检索信号、判断与工具。" noindex>
+<Base title="搜索｜Meridian Chart" description="在 Meridian Chart 的技术情报、深度研究与公开工作栈之间检索信号、判断与工具。" noindex>
   <SearchFrame>
   <div class="search-page collection-index container">
-    <ColumnCover title="搜索" eyebrow="全站检索" description="在雷达、研究、议题与工具之间，找回值得留下的信号与判断。" instrument="search" />
+    <ColumnCover title="搜索" eyebrow="全站检索" description="在雷达、研究与工具之间，找回值得留下的信号与判断。" instrument="search" />
 
     <form class="search-form" role="search" action="/search/" method="get">
       <label for="site-search-input">搜索 Meridian Chart</label>
-      <input id="site-search-input" name="q" type="search" placeholder="搜索模型、工具、议题或研究……" autocomplete="off" spellcheck="false" />
+      <input id="site-search-input" name="q" type="search" placeholder="搜索模型、工具、主题或研究……" autocomplete="off" spellcheck="false" />
       <button type="submit" aria-label="提交搜索"><FieldIcon name="search" /><span>检索</span></button>
     </form>
 
@@ -24,15 +23,14 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
       <button type="button" data-type="all" aria-pressed="true">全部</button>
       <button type="button" data-type="research" aria-pressed="false">研究</button>
       <button type="button" data-type="radar" aria-pressed="false">雷达</button>
-      <button type="button" data-type="topic" aria-pressed="false">议题</button>
       <button type="button" data-type="stack" aria-pressed="false">工具</button>
     </div>
 
     <section class="search-home" id="search-home" aria-labelledby="explore-heading">
-      <div class="section-heading"><p class="eyebrow">快捷入口</p><h2 id="explore-heading">从一个议题开始</h2></div>
-      <p class="explore-intro">从一个长期议题开始，沿着情报与研究继续追踪。</p>
+      <div class="section-heading"><p class="eyebrow">按主题检索</p><h2 id="explore-heading">按关注主题一键筛选</h2></div>
+      <p class="explore-intro">点击任意主题，立即筛选相关的每日晨报与深度研究。</p>
       <div class="suggestions">
-        {suggestions.map((topic, index) => <a href={`/topics/${topic.slug}/`}><span class="suggestion-number">{String(index + 1).padStart(2, '0')}</span><div class="suggestion-copy"><strong>{topic.name}</strong><p>{topic.description}</p></div><span class="suggestion-arrow" aria-hidden="true">↗</span></a>)}
+        {suggestions.map((topic, index) => <a href={`/search/?q=${encodeURIComponent(topic.name)}`} data-search-query={topic.name}><span class="suggestion-number">{String(index + 1).padStart(2, '0')}</span><div class="suggestion-copy"><strong>{topic.name}</strong><p>{topic.description}</p></div><span class="suggestion-arrow" aria-hidden="true">↗</span></a>)}
       </div>
     </section>
 
@@ -62,7 +60,7 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
   const noResults = document.querySelector<HTMLElement>('#no-results');
   const loading = document.querySelector<HTMLElement>('#index-loading');
   const error = document.querySelector<HTMLElement>('#index-error');
-  const labels = { result: '的搜索结果', item: '项', radar: '雷达', research: '研究', topic: '议题', stack: '工具', core: '核心', environment: '环境', radarCount: '期晨报', researchCount: '篇研究' };
+  const labels = { result: '的搜索结果', item: '项', radar: '雷达', research: '研究', stack: '工具', core: '核心', environment: '环境' };
   const locale = (value: LocalizedText) => value.hans;
   let documents: SearchDocument[] = [];
   let loaded = false;
@@ -72,7 +70,7 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
   function readState() {
     const parameters = new URLSearchParams(location.search);
     const type = parameters.get('type');
-    filter = ['research', 'radar', 'topic', 'stack'].includes(type ?? '') ? type as SearchFilter : 'all';
+    filter = ['research', 'radar', 'stack'].includes(type ?? '') ? type as SearchFilter : 'all';
     if (input) input.value = parameters.get('q') ?? '';
   }
 
@@ -128,7 +126,6 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
     const parts: string[] = [];
     if (item.type === 'radar') parts.push(labels.radar, item.radarType ? locale(item.radarType) : '');
     if (item.type === 'research') parts.push(labels.research);
-    if (item.type === 'topic') parts.push(labels.topic, `${item.radarCount ?? 0} ${labels.radarCount}`, `${item.researchCount ?? 0} ${labels.researchCount}`);
     if (item.type === 'stack') parts.push(labels.stack, item.core ? labels.core : labels.environment,
       item.category ? locale(item.category) : '', item.toolType === 'app' ? '应用' : item.toolType === 'cli' ? '命令行' : '');
     for (const topic of item.topics.slice(0, 3)) parts.push(locale(topic.name));
@@ -175,5 +172,16 @@ const suggestions = suggestedSlugs.map((slug) => topicRegistry.find((topic) => t
     writeState(true);
     render();
   });
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.suggestions a[data-search-query]')) {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const query = link.dataset.searchQuery ?? '';
+      if (input) input.value = query;
+      filter = 'all';
+      writeState(true);
+      render();
+      results?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
   window.addEventListener('popstate', () => { readState(); render(); });
 </script>
