@@ -6,40 +6,53 @@ const confidence = z.enum(['high', 'medium', 'low']);
 const signalLevel = z.enum(['critical', 'high', 'medium', 'low']);
 const signalAction = z.enum(['action', 'test', 'watch', 'read', 'explore', 'ignore']);
 
-const radarV1 = z.object({
+const radarChannel = z.enum(['ai', 'dev', 'app', 'security', 'skill']);
+
+const dailyDispatch = z.object({
+  title: z.string().min(1),
+  date,
+  updated: date.optional(),
+  edition: z.literal('dispatch'),
+  verdict: z.string().min(1),
+  signalCount: z.number().int().nonnegative(),
+  highSignalCount: z.number().int().nonnegative(),
+  actionableCount: z.number().int().nonnegative(),
+  actionRequired: z.number().int().nonnegative(),
+  channels: z.array(radarChannel),
+  channelCounts: z.object({
+    ai: z.number().int().nonnegative(),
+    dev: z.number().int().nonnegative(),
+    security: z.number().int().nonnegative(),
+    app: z.number().int().nonnegative(),
+    skill: z.number().int().nonnegative(),
+  }).strict(),
+  highlights: z.array(z.object({
+    id: z.string().regex(/^sig-\d+$/),
     title: z.string().min(1),
-    description: z.string().min(1).optional(),
-    date,
-    updated: date.optional(),
-    radar: z.enum(['ai', 'dev', 'app', 'security', 'skill']),
-    signalCount: z.number().int().nonnegative(),
-    highSignalCount: z.number().int().nonnegative(),
-    actionableCount: z.number().int().nonnegative(),
-    actionRequired: z.number().int().nonnegative(),
-    verdict: z.string().min(1),
-    highlights: z.array(z.object({
-      title: z.string().min(1),
-      type: z.string().min(1),
-      signal: signalLevel,
-      action: signalAction,
-      topic: z.string().min(1).optional(),
-      sourceLevel: z.enum(['official', 'ecosystem', 'community', 'media', 'research']),
-      sourceName: z.string().min(1).optional(),
-      sourceUrl: z.string().url().optional(),
-    }).strict()).max(5),
-    topics: z.array(z.string().min(1)),
-    tags: z.array(z.string().min(1)).optional(),
-    events: z.array(z.string().min(1)).optional(),
-    topicCandidate: z.object({ slug: z.string().min(1), reason: z.string().min(1) }).optional(),
-    confidence,
-    publish: z.boolean(),
-  }).strict();
+    summary: z.string().min(1),
+    radar: radarChannel,
+    signal: signalLevel,
+    action: signalAction,
+    topic: z.string().min(1),
+    sourceLevel: z.enum(['official', 'ecosystem', 'community', 'media', 'research']),
+    sourceName: z.string().min(1),
+    sourceUrl: z.string().url(),
+  }).strict()).max(8),
+  topics: z.array(z.string().min(1)),
+  tags: z.array(z.string().min(1)).optional(),
+  events: z.array(z.string().min(1)).optional(),
+  sourceHealth: z.object({
+    ok: z.number().int().nonnegative(),
+    total: z.number().int().nonnegative(),
+    failed: z.array(z.string()).default([]),
+  }).strict().optional(),
+  confidence,
+  publish: z.boolean(),
+}).strict();
 
 const radar = defineCollection({
-  loader: glob({ base: './src/content/radar', pattern: '**/*.md' }),
-  // This path contains the historical V1 Markdown corpus. Contract 2.0/2.1
-  // inputs must explicitly select normalizeRadarForContract by package context.
-  schema: radarV1,
+  loader: glob({ base: './src/content/radar', pattern: '*.md' }),
+  schema: dailyDispatch,
 });
 
 const research = defineCollection({

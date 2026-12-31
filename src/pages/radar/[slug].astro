@@ -1,0 +1,43 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import RadarChannelView from '../../components/RadarChannelView.astro';
+import RadarDispatchView from '../../components/RadarDispatchView.astro';
+import { formatRadarDate, radarCatalog } from '../../data/radar';
+
+export async function getStaticPaths() {
+  const dispatches = (await getCollection('radar', ({ data }) => data.publish))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  const channelPaths = radarCatalog.map((radar) => ({
+    params: { slug: radar.id },
+    props: { kind: 'channel' as const, radar, dispatches },
+  }));
+
+  const asc = [...dispatches].sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+  const toLink = (entry: CollectionEntry<'radar'> | null) => {
+    if (!entry) return null;
+    const d = formatRadarDate(entry.data.date);
+    return { date: d, title: entry.data.title, href: `/radar/${d}/` };
+  };
+
+  const dispatchPaths = asc.map((entry, idx) => ({
+    params: { slug: formatRadarDate(entry.data.date) },
+    props: {
+      kind: 'dispatch' as const,
+      entry,
+      prevReport: toLink(idx > 0 ? asc[idx - 1] : null),
+      nextReport: toLink(idx < asc.length - 1 ? asc[idx + 1] : null),
+    },
+  }));
+
+  return [...channelPaths, ...dispatchPaths];
+}
+
+const props = Astro.props;
+---
+
+{props.kind === 'channel' ? (
+  <RadarChannelView radar={props.radar} dispatches={props.dispatches} />
+) : (
+  <RadarDispatchView entry={props.entry} prevReport={props.prevReport} nextReport={props.nextReport} />
+)}

@@ -118,3 +118,78 @@ html body .radar-field .radar-report .pager-link time { font-family:var(--font-m
 html body .radar-field .radar-report .pager-link strong { font:600 .98rem/1.55 var(--radar-serif); }
 @media(max-width:640px) { html body .radar-field .radar-report .report-pager { grid-template-columns:1fr; } html body .radar-field .radar-report .pager-next { text-align:left; align-items:flex-start; } html body .radar-field .radar-report .pager-empty { display:none; } }
 @media(max-width:720px) { .radar-field .radar-dashboard .radar-grid { grid-template-columns:minmax(0,1fr); }.radar-field .radar-dashboard .radar-card { min-width:0; }.radar-field .radar-dashboard .radar-card small { overflow-wrap:anywhere; } }
+
+/* Daily Dispatch 2.0 — Swiss Editorial cards & channel stream */
+.radar-field .dispatch-hero-card { padding:32px; border:1px solid var(--obs-line); background:var(--obs-panel); margin-top:24px; border-bottom:1px solid var(--obs-line); }
+.radar-field .dispatch-hero-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.radar-field .health-pill { font-family:var(--font-mono); font-size:.72rem; color:var(--obs-muted); padding:3px 9px; border:1px solid var(--obs-line); }
+.radar-field .dispatch-hero-card h2 { margin-top:14px; font-size:clamp(1.45rem,2.8vw,2.15rem); line-height:1.45; }
+.radar-field .dispatch-hero-card h2 a:hover { color:var(--obs-gold); }
+.radar-field .dispatch-hero-verdict { margin-top:14px; max-width:780px; color:var(--obs-ink-2); font-size:.98rem; line-height:1.85; }
+.radar-field .dispatch-hero-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-top:24px; padding-top:18px; border-top:1px solid var(--obs-line); }
+.radar-field .hero-counts { display:flex; flex-wrap:wrap; gap:18px; font-size:.82rem; color:var(--obs-muted); }
+.radar-field .hero-counts b { font-family:var(--font-mono); color:var(--obs-gold); font-weight:600; margin-right:4px; }
+.radar-field .dispatch-hero-cta { color:var(--obs-gold); font-size:.88rem; font-weight:600; }
+
+.radar-field .dispatch-matrix { border-top:1px solid var(--obs-line); }
+.radar-field .matrix-row { display:grid; grid-template-columns:36px minmax(0,1fr) 24px; gap:16px; padding:22px 6px; border-bottom:1px solid var(--obs-line); align-items:start; }
+.radar-field .matrix-row:hover { background:var(--obs-hover); }
+.radar-field .matrix-idx { font-family:var(--font-mono); font-size:.82rem; color:var(--obs-gold); padding-top:3px; }
+.radar-field .matrix-tags { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-bottom:8px; font-size:.76rem; }
+.radar-field .matrix-tags em { padding:2px 8px; border-radius:4px; font-style:normal; font-weight:600; }
+.radar-field .matrix-ch { color:var(--obs-gold); font-family:var(--font-mono); }
+.radar-field .matrix-ext { color:var(--obs-muted); font-family:var(--font-mono); }
+.radar-field .matrix-ext:hover { color:var(--obs-gold); }
+.radar-field .matrix-body h3 { font-family:var(--radar-serif); font-size:1.12rem; line-height:1.55; }
+.radar-field .matrix-body h3 a:hover { color:var(--obs-gold); }
+.radar-field .matrix-body p { margin-top:6px; color:var(--obs-muted); font-size:.88rem; line-height:1.7; }
+.radar-field .matrix-go { color:var(--obs-muted); padding-top:2px; }
+
+.radar-field .dispatch-verdict { margin-top:18px; padding:16px 20px; border-left:3px solid var(--obs-gold); background:var(--obs-panel); font-size:1.02rem; line-height:1.8; color:var(--obs-text); }
+.radar-field .dispatch-metrics { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+.radar-field .dispatch-digest { margin-top:32px; padding-bottom:32px; border-bottom:1px solid var(--obs-line); }
+.radar-field .dispatch-digest-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+.radar-field .dispatch-digest-card { padding:16px 18px; border:1px solid var(--obs-line); background:var(--obs-panel); display:flex; flex-direction:column; gap:8px; min-width:0; }
+.radar-field .digest-card-top { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; font-size:.74rem; }
+.radar-field .digest-index { font-family:var(--font-mono); color:var(--obs-gold); }
+.radar-field .digest-card-top em { padding:2px 7px; border-radius:4px; font-style:normal; font-weight:600; }
+.radar-field .digest-channel { font-family:var(--font-mono); color:var(--obs-gold); }
+.radar-field .digest-ext { margin-left:auto; font-family:var(--font-mono); color:var(--obs-muted); }
+.radar-field .digest-ext:hover { color:var(--obs-gold); }
+.radar-field .digest-title { font-family:var(--radar-serif); font-weight:600; font-size:1rem; line-height:1.5; color:var(--obs-text); }
+.radar-field .digest-title:hover { color:var(--obs-gold); }
+.radar-field .digest-summary { font-size:.82rem; line-height:1.6; color:var(--obs-muted); }
+.radar-field .dispatch-prose h3 { scroll-margin-top:96px; }
+.radar-field .source-health-bar { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:44px; padding:14px 0; border-top:1px solid var(--obs-line); font-family:var(--font-mono); font-size:.74rem; color:var(--obs-muted); }
+.radar-field .source-health-note { color:var(--obs-ink-2); overflow-wrap:anywhere; }
+
+.radar-field .channel-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:28px; border-top:1px solid var(--obs-line); border-bottom:1px solid var(--obs-line); }
+.radar-field .channel-metrics div { padding:18px 20px; border-right:1px solid var(--obs-line); }
+.radar-field .channel-metrics div:first-child { padding-left:0; }
+.radar-field .channel-metrics div:last-child { border-right:0; }
+.radar-field .channel-metrics b { display:block; font-size:2rem; line-height:1; }
+.radar-field .channel-metrics span { display:block; margin-top:6px; font-size:.78rem; color:var(--obs-muted); }
+.radar-field .channel-signal-list { border-top:1px solid var(--obs-line); margin-top:16px; }
+.radar-field .channel-signal-card { padding:24px 6px; border-bottom:1px solid var(--obs-line); }
+.radar-field .channel-signal-meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; font-size:.76rem; margin-bottom:10px; }
+.radar-field .channel-signal-meta time { font-family:var(--font-mono); color:var(--obs-muted); }
+.radar-field .channel-signal-meta em { padding:2px 8px; border-radius:4px; font-style:normal; font-weight:600; }
+.radar-field .channel-topic { color:var(--obs-gold); }
+.radar-field .channel-ext { margin-left:auto; font-family:var(--font-mono); color:var(--obs-muted); }
+.radar-field .channel-ext:hover { color:var(--obs-gold); }
+.radar-field .channel-signal-card h3 { font-family:var(--radar-serif); font-size:1.2rem; line-height:1.55; }
+.radar-field .channel-signal-card h3 a:hover { color:var(--obs-gold); }
+.radar-field .channel-signal-card p { margin-top:8px; color:var(--obs-ink-2); font-size:.92rem; line-height:1.75; }
+.radar-field .channel-dispatch-link { display:inline-block; margin-top:10px; font-size:.82rem; color:var(--obs-gold); }
+
+@media(max-width:720px) {
+  .radar-field .dispatch-hero-card { padding:20px; }
+  .radar-field .dispatch-digest-grid { grid-template-columns:1fr; }
+  .radar-field .dispatch-metrics { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .radar-field .matrix-row { grid-template-columns:28px minmax(0,1fr); gap:10px; }
+  .radar-field .matrix-go { display:none; }
+  .radar-field .digest-ext, .radar-field .channel-ext { margin-left:0; }
+  .radar-field .channel-metrics div { padding:14px 10px; }
+  .radar-field .reports a { grid-template-columns:46px minmax(0,1fr) 16px; }
+  .radar-field .reports a small { display:none; }
+}

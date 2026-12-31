@@ -78,11 +78,37 @@ function splitFirstParagraph(pNode) {
 }
 
 export default function calloutAndMermaid() {
+  let inCoreSignals = false;
+  let sigIndex = 0;
+
   return {
     name: 'callout-and-mermaid',
     element: {
-      filter: ['blockquote', 'pre', 'table'],
+      filter: ['h2', 'h3', 'blockquote', 'pre', 'table'],
       visit(node, ctx) {
+        if (node.tagName === 'h2') {
+          const text = String(ctx.textContent(node) ?? '').trim();
+          if (text === '核心信号') {
+            inCoreSignals = true;
+            sigIndex = 0;
+          } else {
+            inCoreSignals = false;
+          }
+          return;
+        }
+
+        if (node.tagName === 'h3' && inCoreSignals) {
+          sigIndex += 1;
+          const existingId = node.properties?.id;
+          if (!existingId || !/^sig-\d+$/.test(String(existingId))) {
+            return {
+              ...node,
+              properties: { ...(node.properties ?? {}), id: `sig-${sigIndex}` },
+            };
+          }
+          return;
+        }
+
         if (node.tagName === 'table') {
           if (node.properties?.['data-horizon-table'] !== undefined || node.properties?.dataHorizonTable !== undefined) return;
           return {

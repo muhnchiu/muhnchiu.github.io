@@ -1,0 +1,82 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import RadarFrame from './RadarFrame.astro';
+import RadarViewNav from './RadarViewNav.astro';
+import { displayRadarDate, formatRadarDate, type radarCatalog } from '../data/radar';
+import { getTopicLabel } from '../data/topics';
+
+type RadarMeta = (typeof radarCatalog)[number];
+
+interface Props {
+  radar: RadarMeta;
+  dispatches: CollectionEntry<'radar'>[];
+}
+
+const { radar, dispatches } = Astro.props;
+const actionLabels = { action: '需处理', test: '建议试用', watch: '观察', read: '阅读', explore: '探索', ignore: '略过' };
+
+const signals = dispatches.flatMap((entry) => {
+  const dateKey = formatRadarDate(entry.data.date);
+  return entry.data.highlights
+    .filter((h) => h.radar === radar.id)
+    .map((h) => ({
+      ...h,
+      date: entry.data.date,
+      dateKey,
+      dateDisplay: displayRadarDate(entry.data.date),
+      dispatchHref: `/radar/${dateKey}/#${h.id}`,
+      dispatchTitle: entry.data.title,
+    }));
+});
+
+const highCount = signals.filter((s) => s.signal === 'critical' || s.signal === 'high').length;
+const actionCount = signals.filter((s) => s.action === 'action' || s.action === 'test').length;
+const latest = signals.at(0);
+---
+
+<Base title={`${radar.label} — Meridian Chart`} description={radar.description}>
+  <RadarFrame>
+    <section class="category-page channel-page container">
+      <header class="category-hero">
+        <p class="eyebrow">{radar.id.toUpperCase()} VIEW / SIGNAL STREAM</p>
+        <h1>{radar.label}</h1>
+        <p>{radar.description}</p>
+        <div class="active-line"><span></span>{latest ? `LATEST SIGNAL ${latest.dateDisplay} · 源自 Daily Dispatch 切片` : 'WAITING FOR DISPATCH SIGNALS'}</div>
+      </header>
+      <RadarViewNav active={radar.id} />
+
+      <section class="channel-metrics metrics">
+        <div><b>{String(signals.length).padStart(2, '0')}</b><span>累计信号</span></div>
+        <div><b>{String(highCount).padStart(2, '0')}</b><span>重点信号</span></div>
+        <div><b>{String(actionCount).padStart(2, '0')}</b><span>需处理 / 试用</span></div>
+      </section>
+
+      <section class="category-section">
+        <div class="section-heading">
+          <div><p class="section-label">CURATED SIGNALS</p><h2>按时间回看{radar.name}信号</h2></div>
+          <span>{signals.length} 条</span>
+        </div>
+        {signals.length ? (
+          <div class="channel-signal-list">
+            {signals.map((sig) => (
+              <article class="channel-signal-card">
+                <div class="channel-signal-meta">
+                  <time datetime={sig.dateKey}>{sig.dateDisplay}</time>
+                  <em class={`signal-${sig.action}`}>{actionLabels[sig.action]}</em>
+                  <a class="channel-topic" href={`/topics/${sig.topic}/`}>{getTopicLabel(sig.topic)}</a>
+                  <a class="channel-ext" href={sig.sourceUrl} target="_blank" rel="noopener noreferrer">{sig.sourceName} ↗</a>
+                </div>
+                <h3><a href={sig.dispatchHref}>{sig.title}</a></h3>
+                <p>{sig.summary}</p>
+                <a class="channel-dispatch-link" href={sig.dispatchHref}>阅读晨报详析 →</a>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-state">该视角暂未收录公开信号，次日晨报发布后自动汇总至此。</p>
+        )}
+      </section>
+    </section>
+  </RadarFrame>
+</Base>

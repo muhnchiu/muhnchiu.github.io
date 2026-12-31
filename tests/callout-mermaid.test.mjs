@@ -46,3 +46,26 @@ test('transforms both callout shapes and mermaid fenced code blocks', async () =
   assert.match(code, /flowchart LR/);
   assert.match(code, /<div class="horizon-table-wrap"><table data-horizon-table="">[\s\S]*?<\/table><\/div>/);
 });
+
+test('assigns sig-N anchors to h3 headings inside 核心信号 section only', async () => {
+  const processor = await createSatteriMarkdownProcessor({
+    hastPlugins: [calloutAndMermaid],
+  });
+  const md = [
+    '## 核心信号',
+    '',
+    '### 1. 第一条信号',
+    '内容一',
+    '',
+    '### 2. 第二条信号',
+    '内容二',
+    '',
+    '## 快讯速览',
+    '',
+    '### 不应编号的标题',
+  ].join('\n');
+  const { code } = await processor.render(md);
+  assert.match(code, /<h3[^>]*id="sig-1"[^>]*>1\. 第一条信号<\/h3>/);
+  assert.match(code, /<h3[^>]*id="sig-2"[^>]*>2\. 第二条信号<\/h3>/);
+  assert.doesNotMatch(code, /id="sig-3"/);
+});

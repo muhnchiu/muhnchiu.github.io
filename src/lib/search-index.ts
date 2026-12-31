@@ -91,23 +91,24 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
   const radarDocuments: SearchDocument[] = radars.map((entry) => {
     const data = entry.data;
     const date = isoDate(data.date);
-    const radarEntry = radarCatalog.find(({ id }) => id === data.radar);
-    const radarType = radarEntry?.name ?? data.radar;
-    const radarLabel = radarEntry?.label ?? radarType;
+    const channelNames = data.channels.map((id) => radarCatalog.find((c) => c.id === id)?.name ?? id);
+    const channelLabels = data.channels.map((id) => radarCatalog.find((c) => c.id === id)?.label ?? id);
+    const excerpt = data.highlights.map((h) => `${h.title}：${h.summary}`).join('；').slice(0, 400);
     return {
-      id: `radar:${data.radar}:${date}`,
+      id: `radar:dispatch:${date}`,
       type: 'radar',
-      url: `/radar/${data.radar}/${date}/`,
+      url: `/radar/${date}/`,
       title: localize(data.title),
       description: localize(data.verdict),
       date,
       topics: topicRefs(topicSlugsForRadar(entry)),
       tags: localizeAll(data.tags ?? []),
-      category: localize(radarLabel),
-      keywords: localizeAll([data.radar, radarType, radarLabel, date]),
+      category: localize('每日晨报'),
+      keywords: localizeAll(['dispatch', '晨报', ...data.channels, ...channelNames, ...channelLabels, date, ...(data.events ?? [])]),
       headings: localizeAll(data.highlights.map((highlight) => highlight.title)),
+      ...(excerpt ? { excerpt: localize(excerpt) } : {}),
       aliases: [],
-      radarType: localize(radarType),
+      radarType: localize(channelNames.join(' · ') || '每日晨报'),
     };
   });
 

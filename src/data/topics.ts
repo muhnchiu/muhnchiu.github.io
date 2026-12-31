@@ -8,6 +8,7 @@ export type { TopicDefinition, TopicGroup, TopicStatus } from './topic-types';
 
 type RadarEntry = CollectionEntry<'radar'>;
 type ResearchEntry = CollectionEntry<'research'>;
+type RadarChannel = RadarEntry['data']['channels'][number];
 
 export const topicGroups: Array<{ id: TopicGroup; name: string; eyebrow: string }> = [
   { id: 'models', name: '模型与推理', eyebrow: '01 / MODELS & INFERENCE' },
@@ -59,7 +60,6 @@ export function topicSlugsForRadar(entry: RadarEntry): string[] {
 
 export interface RelatedRadarReport {
   title: string;
-  radar: RadarEntry['data']['radar'];
   radarLabel: string;
   date: Date;
   updated: Date;
@@ -84,8 +84,8 @@ export interface TopicAggregate {
   relatedTopics: Array<{ slug: string; name: string; coOccurrenceCount: number }>;
 }
 
-const radarLabels: Record<RadarEntry['data']['radar'], string> = {
-  ai: 'AI 雷达', dev: '开发雷达', security: '安全雷达', app: '软件雷达', skill: 'Skills 雷达',
+const channelShortLabels: Record<RadarChannel, string> = {
+  ai: 'AI', dev: '开发', security: '安全', app: '软件', skill: 'Skills',
 };
 
 export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: ResearchEntry[]): TopicAggregate[] {
@@ -111,23 +111,24 @@ export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: Res
   };
 
   for (const entry of radarEntries.filter(({ data }) => data.publish)) {
-    const { radar, date } = entry.data;
+    const dateKey = formatRadarDate(entry.data.date);
     const slugs = topicSlugsForRadar(entry);
     recordCoOccurrences(slugs);
     for (const slug of slugs) {
+      const matchedHighlights = entry.data.highlights.filter((highlight) => resolveTopicSlug(highlight.topic) === slug);
+      const matchedChannels = [...new Set(matchedHighlights.map((h) => channelShortLabels[h.radar]))];
       const reports = radarByTopic.get(slug) ?? new Map<string, RelatedRadarReport>();
-      reports.set(`${radar}|${formatRadarDate(date)}`, {
+      reports.set(dateKey, {
         title: entry.data.title,
-        radar,
-        radarLabel: radarLabels[radar],
-        date,
-        updated: entry.data.updated ?? date,
+        radarLabel: matchedChannels.length ? `晨报 · ${matchedChannels.join(' / ')}` : '每日晨报',
+        date: entry.data.date,
+        updated: entry.data.updated ?? entry.data.date,
         verdict: entry.data.verdict,
-        href: `/radar/${radar}/${formatRadarDate(date)}/`,
-        matchedHighlights: entry.data.highlights.filter((highlight) => highlight.topic && resolveTopicSlug(highlight.topic) === slug),
+        href: `/radar/${dateKey}/${matchedHighlights[0] ? `#${matchedHighlights[0].id}` : ''}`,
+        matchedHighlights,
       });
       radarByTopic.set(slug, reports);
-      recordActivity(slug, entry.data.updated ?? date);
+      recordActivity(slug, entry.data.updated ?? entry.data.date);
     }
   }
 
@@ -145,7 +146,7 @@ export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: Res
   const slugs = new Set([...topicRegistry.map((topic) => topic.slug), ...radarByTopic.keys(), ...researchByTopic.keys()]);
   return [...slugs].map((slug): TopicAggregate => {
     const relatedRadarReports = [...(radarByTopic.get(slug)?.values() ?? [])]
-      .sort((a, b) => b.date.getTime() - a.date.getTime() || a.radar.localeCompare(b.radar));
+      .sort((a, b) => b.date.getTime() - a.date.getTime());
     const relatedResearch = [...(researchByTopic.get(slug)?.values() ?? [])]
       .sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime()
         || b.data.created.getTime() - a.data.created.getTime());

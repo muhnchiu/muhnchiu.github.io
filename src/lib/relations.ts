@@ -4,6 +4,7 @@ import { getCanonicalTopicSlugs, getTopicDefinition, isCanonicalTopic, resolveTo
 
 type RadarEntry = CollectionEntry<'radar'>;
 type ResearchEntry = CollectionEntry<'research'>;
+type RadarChannel = RadarEntry['data']['channels'][number];
 
 export interface RelationContext {
   radars: RadarEntry[];
@@ -28,20 +29,12 @@ export interface TopicFlowStep {
   source?: string;
 }
 
-const radarName: Record<RadarEntry['data']['radar'], string> = {
-  ai: 'AI 雷达',
-  dev: '开发雷达',
-  app: '软件雷达',
-  security: '安全雷达',
-  skill: 'Skills 雷达',
-};
-
-const radarSourceAliases: Record<RadarEntry['data']['radar'], string[]> = {
-  ai: ['AI Radar', 'AI 雷达'],
-  dev: ['Developer Radar', 'Dev Radar', '开发雷达'],
-  app: ['App Radar', '软件雷达'],
-  security: ['Security Radar', '安全雷达'],
-  skill: ['Skill Radar', 'Skills Radar', 'Skills 雷达'],
+const channelShortName: Record<RadarChannel, string> = {
+  ai: 'AI',
+  dev: '开发',
+  app: '软件',
+  security: '安全',
+  skill: 'Skills',
 };
 
 const dayKey = (date: Date) => date.toISOString().slice(0, 10);
@@ -50,11 +43,11 @@ const overlap = (left: string[], right: string[]) => {
   const rightSet = new Set(getCanonicalTopicSlugs(right));
   return getCanonicalTopicSlugs(left).filter((topic) => rightSet.has(topic));
 };
-const radarKey = (entry: RadarEntry) => `${entry.data.radar}/${formatRadarDate(entry.data.date)}`;
+const radarKey = (entry: RadarEntry) => formatRadarDate(entry.data.date);
 const signalWeight = { critical: 4, high: 3, medium: 2, low: 1 } as const;
 const matchingSignalWeight = (entry: RadarEntry, topics: string[]) => Math.max(0,
   ...entry.data.highlights
-    .filter((highlight) => highlight.topic && topics.includes(resolveTopicSlug(highlight.topic)))
+    .filter((highlight) => topics.includes(resolveTopicSlug(highlight.topic)))
     .map((highlight) => signalWeight[highlight.signal]));
 
 export function getRelatedTopics(entry: RadarEntry | ResearchEntry, limit = 3): string[] {
@@ -72,16 +65,18 @@ export async function loadRelationContext(): Promise<RelationContext> {
 
 function radarRelation(entry: RadarEntry, sharedTopics: string[]): IntelligenceRelation {
   const matchingHighlights = entry.data.highlights
-    .filter((highlight) => highlight.topic && sharedTopics.includes(resolveTopicSlug(highlight.topic)));
+    .filter((highlight) => sharedTopics.includes(resolveTopicSlug(highlight.topic)));
+  const matchedChannels = [...new Set(matchingHighlights.map((h) => channelShortName[h.radar]))];
+  const anchor = matchingHighlights[0]?.id ? `#${matchingHighlights[0].id}` : '';
   return {
     kind: 'radar',
-    href: `/radar/${radarKey(entry)}/`,
+    href: `/radar/${radarKey(entry)}/${anchor}`,
     title: entry.data.title,
     summary: matchingHighlights.length
       ? matchingHighlights.slice(0, 2).map((highlight) => highlight.title).join(' · ')
       : entry.data.verdict,
     date: entry.data.date,
-    source: radarName[entry.data.radar],
+    source: matchedChannels.length ? `晨报 · ${matchedChannels.join(' / ')}` : '每日晨报',
     sharedTopics,
   };
 }
@@ -115,14 +110,13 @@ export function getRelatedRadars(entry: ResearchEntry, context: RelationContext,
     .map(({ entry: radar, sharedTopics }) => radarRelation(radar, sharedTopics));
 }
 
-// A declared source may keep its header link, but only after the same topic rule verifies it.
 export function getDeclaredSourceRadarHref(entry: ResearchEntry, context: RelationContext): string | undefined {
   if (!entry.data.publish) return undefined;
   const declared = entry.data.source.trim().toLowerCase();
   const radar = context.radars.find((candidate) => candidate.data.publish
-    && radarSourceAliases[candidate.data.radar].some((label) => `${label} ${dayKey(candidate.data.date)}`.toLowerCase() === declared)
+    && declared.includes(dayKey(candidate.data.date))
     && overlap(entry.data.topics, topicSlugsForRadar(candidate)).length > 0);
-  return radar && radarRelation(radar, overlap(entry.data.topics, topicSlugsForRadar(radar))).href;
+  return radar && `/radar/${radarKey(radar)}/`;
 }
 
 export function getRelatedResearch(entry: RadarEntry, context: RelationContext, limit = 3): IntelligenceRelation[] {
@@ -171,15 +165,16 @@ export function getTopicFlow(topic: string, context: RelationContext): TopicFlow
   const steps: TopicFlowStep[] = [];
   const first = radars[0];
   if (first) steps.push({ stage: '最早记录', date: first.data.date, title: first.data.title,
-    href: `/radar/${radarKey(first)}/`, source: '首次进入雷达' });
+    href: `/radar/${radarKey(first)}/`, source: '首次进入晨报' });
 
   const latestHigh = [...radars].reverse().find((entry) => matchingSignalWeight(entry, [canonical]) >= signalWeight.high
     && radarKey(entry) !== (first && radarKey(first)));
   if (latestHigh) {
-    const highlight = latestHigh.data.highlights.find((item) => item.topic && resolveTopicSlug(item.topic) === canonical
+    const highlight = latestHigh.data.highlights.find((item) => resolveTopicSlug(item.topic) === canonical
       && signalWeight[item.signal] >= signalWeight.high);
     steps.push({ stage: '近期信号', date: latestHigh.data.date, title: highlight?.title ?? latestHigh.data.title,
-      href: `/radar/${radarKey(latestHigh)}/`, source: radarName[latestHigh.data.radar] });
+      href: `/radar/${radarKey(latestHigh)}/${highlight ? `#${highlight.id}` : ''}`,
+      source: highlight ? `${channelShortName[highlight.radar]} 信号` : '每日晨报' });
   }
 
   const deepDive = research[0];

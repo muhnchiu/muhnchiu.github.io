@@ -1,0 +1,123 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import RadarFrame from './RadarFrame.astro';
+import RadarViewNav from './RadarViewNav.astro';
+import ContextNavigation from './ContextNavigation.astro';
+import { displayRadarDate, formatRadarDate, radarCatalog } from '../data/radar';
+import { getTopicLabel, isCanonicalTopic, resolveTopicSlug, topicSlugsForRadar } from '../data/topics';
+import { getRelatedResearch, getRelatedTopics, loadRelationContext } from '../lib/relations';
+
+interface PagerLink {
+  date: string;
+  title: string;
+  href: string;
+}
+
+interface Props {
+  entry: CollectionEntry<'radar'>;
+  prevReport: PagerLink | null;
+  nextReport: PagerLink | null;
+}
+
+const { entry, prevReport, nextReport } = Astro.props;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const dateKey = formatRadarDate(entry.data.date);
+const actionLabels = { action: '需处理', test: '建议试用', watch: '观察', read: '阅读', explore: '探索', ignore: '略过' };
+const channelName = (id: string) => radarCatalog.find((c) => c.id === id)?.name ?? id;
+
+const canonicalTopics = [...new Set(topicSlugsForRadar(entry).map(resolveTopicSlug))].filter(isCanonicalTopic);
+const relatedResearch = getRelatedResearch(entry, await loadRelationContext());
+const relatedTopics = getRelatedTopics(entry);
+const health = entry.data.sourceHealth;
+---
+
+<Base title={`${entry.data.title} — Meridian Chart`} description={entry.data.verdict}>
+  <RadarFrame>
+    <article class="radar-report dispatch-report container">
+      <RadarViewNav />
+      <header class="report-header">
+        <a class="report-back" href="/radar/">← 返回全部晨报</a>
+        <p class="eyebrow">MERIDIAN DISPATCH　/　{displayRadarDate(entry.data.date)}</p>
+        <h1>{entry.data.title}</h1>
+        <p class="dispatch-verdict">{entry.data.verdict}</p>
+        {canonicalTopics.length > 0 && (
+          <nav class="topic-tags" aria-label="关联议题">
+            {canonicalTopics.slice(0, 4).map((slug) => <a href={`/topics/${slug}/`}>{getTopicLabel(slug)}</a>)}
+          </nav>
+        )}
+        <dl class="metrics dispatch-metrics">
+          <div><dt>核心信号</dt><dd>{entry.data.signalCount}</dd></div>
+          <div><dt>重点</dt><dd>{entry.data.highSignalCount}</dd></div>
+          <div><dt>需处理 / 试用</dt><dd>{entry.data.actionableCount}</dd></div>
+          <div><dt>覆盖视角</dt><dd>{entry.data.channels.length}</dd></div>
+        </dl>
+      </header>
+
+      <section class="dispatch-digest" aria-label="今日信号速览">
+        <p class="section-label">SIGNAL INDEX · 点击跳转正文</p>
+        <div class="dispatch-digest-grid">
+          {entry.data.highlights.map((item, idx) => (
+            <div class="dispatch-digest-card">
+              <div class="digest-card-top">
+                <span class="digest-index">0{idx + 1}</span>
+                <em class={`signal-${item.action}`}>{actionLabels[item.action]}</em>
+                <a class="digest-channel" href={`/radar/${item.radar}/`}>{channelName(item.radar)}</a>
+                <a class="digest-ext" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.sourceName} ↗</a>
+              </div>
+              <a class="digest-title" href={`#${item.id}`}>{item.title}</a>
+              <p class="digest-summary">{item.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div class:list={['report-reading-layout', { 'has-directory': sections.length > 0 }]}>
+        {sections.length > 0 && (
+          <details class="report-contents" open>
+            <summary>本期目录</summary>
+            <nav aria-label="晨报目录">
+              {sections.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+            </nav>
+          </details>
+        )}
+        <div class="prose dispatch-prose"><Content /></div>
+      </div>
+
+      {health && (
+        <footer class="source-health-bar" aria-label="数据源状态">
+          <span>SOURCE HEALTH · {health.ok}/{health.total} 正常</span>
+          {health.failed.length > 0 && (
+            <span class="source-health-note">异常/跳过：{health.failed.join(' · ')}</span>
+          )}
+        </footer>
+      )}
+
+      {(prevReport || nextReport) && (
+        <nav class="report-pager" aria-label="相邻晨报">
+          {prevReport ? (
+            <a class="pager-link pager-prev" href={prevReport.href}>
+              <span class="pager-label">← 上一期</span>
+              <time datetime={prevReport.date}>{prevReport.date.replaceAll('-', '.')}</time>
+              <strong>{prevReport.title}</strong>
+            </a>
+          ) : <span class="pager-empty" aria-hidden="true"></span>}
+          {nextReport ? (
+            <a class="pager-link pager-next" href={nextReport.href}>
+              <span class="pager-label">下一期 →</span>
+              <time datetime={nextReport.date}>{nextReport.date.replaceAll('-', '.')}</time>
+              <strong>{nextReport.title}</strong>
+            </a>
+          ) : <span class="pager-empty" aria-hidden="true"></span>}
+        </nav>
+      )}
+      <ContextNavigation kind="radar" topics={relatedTopics} research={relatedResearch} />
+    </article>
+  </RadarFrame>
+</Base>
+
+<script>
+  const directory = document.querySelector<HTMLDetailsElement>('.report-contents');
+  if (directory && window.matchMedia('(max-width: 900px)').matches) directory.open = false;
+</script>

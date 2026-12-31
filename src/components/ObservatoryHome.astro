@@ -52,7 +52,7 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
   </section>
   <section id="brief" class="field-section container">
     <header class="field-heading"><div><span class="small-label">01 / DAILY SIGNALS</span><h2>今日值得看</h2></div><a href="/radar/">全部雷达 ↗</a></header>
-    <div class="field-signals">{home.briefs.length ? home.briefs.map((brief, i) => <a class="field-signal" href={brief.href}><span class="signal-index">0{i + 1}</span><div><span class:list={['signal-action',brief.action]}>{actions[brief.action]}</span><h3>{brief.title}</h3><p>{brief.topic ? getTopicLabel(brief.topic) : brief.radarName} · {brief.sourceName ?? brief.radarName}</p></div><span class="signal-arrow" aria-hidden="true">↗</span></a>) : <p>今日暂无公开信号。</p>}</div>
+    <div class="field-signals">{home.briefs.length ? home.briefs.map((brief, i) => <a class="field-signal" href={brief.href}><span class="signal-index">0{i + 1}</span><div><span class:list={['signal-action',brief.action]}>{actions[brief.action]}</span><h3>{brief.title}</h3><p>{brief.summary || `${brief.topic ? getTopicLabel(brief.topic) : brief.radarName} · ${brief.sourceName ?? brief.radarName}`}</p><small>{brief.radarName} · {brief.sourceName ?? ''}</small></div><span class="signal-arrow" aria-hidden="true">↗</span></a>) : <p>今日暂无公开信号。</p>}</div>
   </section>
   <section id="research" class="field-section container">
     <header class="field-heading"><div><span class="small-label">02 / RESEARCH FILES</span><h2>把信号读深一点</h2></div><a href="/research/">研究档案 ↗</a></header>
