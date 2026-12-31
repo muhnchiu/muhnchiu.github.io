@@ -72,8 +72,11 @@ function convertPreservingTerms(value) {
 }
 
 function convertVisibleText(node, inheritedSkip = false) {
+  const isMermaidSource = node.tagName === 'pre'
+    && (getAttr(node, 'data-mermaid-source') !== undefined
+      || (getAttr(node, 'class') ?? '').split(/\s+/).includes('mermaid-source'));
   const skipped = inheritedSkip
-    || skipTags.has(node.tagName)
+    || (!isMermaidSource && skipTags.has(node.tagName))
     || getAttr(node, 'translate') === 'no'
     || node.attrs?.some((attr) => attr.name === 'data-no-convert');
 

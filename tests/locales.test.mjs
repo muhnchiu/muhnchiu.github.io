@@ -35,3 +35,19 @@ test('Astro may send HTML headers before its final chunk', () => {
   localeMiddleware(req,res,()=>{res.write(source.slice(0,70));res.end(source.slice(70));});
   assert.match(output,/<h1>開發者效率雷達日報<\/h1>/);
 });
+
+test('mermaid-source pre converts Chinese labels to Traditional while code/pre blocks stay untouched', () => {
+  const html = '<!doctype html><html lang="zh-CN"><head><title>研究</title></head><body>'
+    + '<figure class="horizon-mermaid"><pre class="mermaid-source" data-mermaid-source="">flowchart LR\n  A["磁盘与权重层"] -->|"前缀命中"| B["缓存"]</pre></figure>'
+    + '<code>开发</code><pre><code>开发</code></pre>'
+    + '</body></html>';
+  const traditional = localizeHtml(html, '/research/demo/', 'traditional');
+  const simplified = localizeHtml(html, '/research/demo/', 'simplified');
+
+  assert.match(traditional, /flowchart LR/);
+  assert.match(traditional, /A\["磁盤與權重層"\] --(?:>|&gt;)\|"前綴命中"\| B\["緩存"\]/);
+  assert.match(traditional, /<code>开发<\/code>/);
+  assert.match(traditional, /<pre><code>开发<\/code><\/pre>/);
+
+  assert.match(simplified, /A\["磁盘与权重层"\] --(?:>|&gt;)\|"前缀命中"\| B\["缓存"\]/);
+});

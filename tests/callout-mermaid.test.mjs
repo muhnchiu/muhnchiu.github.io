@@ -23,6 +23,10 @@ test('transforms both callout shapes and mermaid fenced code blocks', async () =
     'flowchart LR',
     '  A["开始 (Start)"] --> B["结束"]',
     '```',
+    '',
+    '| A | B |',
+    '| --- | --- |',
+    '| 1 | 2 |',
   ].join('\n');
 
   const { code } = await processor.render(md);
@@ -40,4 +44,5 @@ test('transforms both callout shapes and mermaid fenced code blocks', async () =
 
   assert.match(code, /<figure class="horizon-mermaid"><pre class="mermaid-source" data-mermaid-source=""/);
   assert.match(code, /flowchart LR/);
+  assert.match(code, /<div class="horizon-table-wrap"><table data-horizon-table="">[\s\S]*?<\/table><\/div>/);
 });

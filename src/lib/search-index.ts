@@ -61,8 +61,15 @@ function researchHeadings(body: string): string[] {
 
 function researchExcerpt(body: string): string {
   const tldr = body.match(/^##\s+TL;DR\s*$([\s\S]*?)(?=^##\s|$(?![\s\S]))/m)?.[1] ?? '';
-  const firstPoint = tldr.split('\n').map((line) => line.trim()).find((line) => line.startsWith('- '));
-  return plainText(firstPoint?.slice(2) ?? '').slice(0, 240);
+  if (tldr) {
+    const firstPoint = tldr.split('\n').map((line) => line.trim()).find((line) => line.startsWith('- '));
+    return plainText(firstPoint?.slice(2) ?? '').slice(0, 240);
+  }
+  const callout = body.match(/^>\s*\[!(?:abstract|summary|tldr)\][^\n]*\n((?:>[^\n]*(?:\n|$))+)/im)?.[1] ?? '';
+  if (!callout) return '';
+  const lines = callout.split('\n').map((line) => line.replace(/^>\s?/, '').trim()).filter(Boolean);
+  const bullet = lines.find((line) => line.startsWith('- '));
+  return plainText(bullet ? bullet.slice(2) : (lines[0] ?? '')).slice(0, 240);
 }
 
 export async function buildSearchIndex(): Promise<SearchDocument[]> {

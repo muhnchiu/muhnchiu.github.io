@@ -184,5 +184,5 @@ flowchart LR
 
 | 时机 | 具体行动 | 目标与验收标准 |
 | --- | --- | --- |
-| 条件触发（硬件匹配） | 若在 Apple Silicon 本地环境确需离线运行 35B–95B MoE，且目标机型已确认无对应未解阻塞 Issue（先核查 `#43`/`#53`/`#58`/`#66` 状态），从源码 `cargo build --release --locked` 编译并仅绑定 `127.0.0.1`，在**同模型、同提示词、同上下文长度（含 16K+）**下对照现有 MLX / `llama.cpp` 引擎实测 TTFT、decode 速度、Mach `phys_footprint` 与 swap | 获取本机真实可比数据，验证有界 SLRU 与 SSD 前缀缓存在自有硬件上的净收益，而非依赖 M5 Max 自述数字 |
+| 条件触发（硬件匹配） | 若在 Apple Silicon 本地环境确需离线运行 35B–95B MoE，且目标机型已确认无对应未解阻塞 Issue（先核查 `#43`/`#53`/`#58`/`#66` 状态），从源码 `cargo build --release --locked` 编译并仅绑定 `127.0.0.1`，在 **同模型、同提示词、同上下文长度（含 16K+）** 下对照现有 MLX / `llama.cpp` 引擎实测 TTFT、decode 速度、Mach `phys_footprint` 与 swap | 获取本机真实可比数据，验证有界 SLRU 与 SSD 前缀缓存在自有硬件上的净收益，而非依赖 M5 Max 自述数字 |
 | 条件触发（稳定性门禁） | 待 Inferrax 满足「`#43`/`#44`/`#53`/`#58`/`#66` 关键缺陷关闭 + CI 落地 `cargo-audit`/fuzz 门禁 + 至少 2 份 pre-M5 第三方独立复现报告」后，再评估是否将其作为 Claude Code / Codex 本地兜底后端纳入日常工具链 | 避免在项目创建初期（< 1 个月）过早承担未收敛引擎的排障与集成成本 |

@@ -124,6 +124,15 @@ const activePath = Astro.url.pathname.replace(/^\/zh-hans(?=\/)/, '').replace(/\
     if (input) input.focus();
     else window.location.assign(document.documentElement.lang === 'zh-Hans' ? '/zh-hans/search/' : '/search/');
   });
+
+  document.querySelectorAll<HTMLAnchorElement>('.language-switch a[data-language]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      if (!window.location.search && !window.location.hash) return;
+      event.preventDefault();
+      window.location.assign(`${link.pathname}${window.location.search}${window.location.hash}`);
+    });
+  });
 </script>
 
 <style>

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import RadarFrame from '../../../components/RadarFrame.astro';
+import RadarViewNav from '../../../components/RadarViewNav.astro';
 import Base from '../../../layouts/Base.astro';
 import ContextNavigation from '../../../components/ContextNavigation.astro';
 import { getTopicLabel, isCanonicalTopic, topicSlugsForRadar } from '../../../data/topics';
@@ -8,19 +9,41 @@ import { getRelatedResearch, getRelatedTopics, loadRelationContext } from '../..
 
 export async function getStaticPaths() {
   const entries = await getCollection('radar', ({ data }) => data.publish);
-  return entries.map((entry) => ({
-    params: { radar: entry.data.radar, date: entry.data.date.toISOString().slice(0, 10) },
-    props: { entry },
-  }));
+  const byRadar = new Map<string, typeof entries>();
+  for (const entry of entries) {
+    const list = byRadar.get(entry.data.radar) ?? [];
+    list.push(entry);
+    byRadar.set(entry.data.radar, list);
+  }
+  const paths = [];
+  for (const list of byRadar.values()) {
+    list.sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+    for (let i = 0; i < list.length; i += 1) {
+      const entry = list[i];
+      const prev = i > 0 ? list[i - 1] : null;
+      const next = i < list.length - 1 ? list[i + 1] : null;
+      const toLink = (e: typeof entry | null) => {
+        if (!e) return null;
+        const d = e.data.date.toISOString().slice(0, 10);
+        return { date: d, title: e.data.title, href: `/radar/${e.data.radar}/${d}/` };
+      };
+      paths.push({
+        params: { radar: entry.data.radar, date: entry.data.date.toISOString().slice(0, 10) },
+        props: { entry, prevReport: toLink(prev), nextReport: toLink(next) },
+      });
+    }
+  }
+  return paths;
 }
 
-const { entry } = Astro.props;
+const { entry, prevReport, nextReport } = Astro.props;
 const { Content, headings } = await render(entry);
 const sections = headings.filter(h => h.depth === 2);
 const date = entry.data.date.toISOString().slice(0, 10);
 const topicSlugs = topicSlugsForRadar(entry);
 const canonicalTopics = topicSlugs.filter(isCanonicalTopic);
 const historicalTopics = topicSlugs.filter((slug) => !isCanonicalTopic(slug));
+const hasSecondaryMetadata = historicalTopics.length > 0 || (entry.data.tags?.length ?? 0) > 0 || (entry.data.events?.length ?? 0) > 0;
 const relatedResearch = getRelatedResearch(entry, await loadRelationContext());
 const relatedTopics = getRelatedTopics(entry);
 ---
@@ -28,6 +51,7 @@ const relatedTopics = getRelatedTopics(entry);
 <Base title={`${entry.data.title} — Horizon`} description={entry.data.description ?? entry.data.verdict}>
   <RadarFrame>
   <article class="radar-report container">
+    <RadarViewNav />
     <header class="report-header">
       <a class="report-back" href={`/radar/${entry.data.radar}/`}>← 返回分类雷达</a>
       <p class="eyebrow">{entry.data.radar.toUpperCase()} RADAR　/　DAILY</p>
@@ -39,21 +63,39 @@ const relatedTopics = getRelatedTopics(entry);
           {canonicalTopics.slice(0, 2).map((slug) => <a href={`/topics/${slug}/`}>{getTopicLabel(slug)}</a>)}
         </nav>
       )}
-      <details class="article-info"><summary>内容标签与事件标记</summary>
-      {(historicalTopics.length > 0 || (entry.data.tags?.length ?? 0) > 0 || (entry.data.events?.length ?? 0) > 0) && (
-        <div class="secondary-metadata" aria-label="内容标记">
-          {historicalTopics.map((slug) => <a href={`/topics/${slug}/`} title="历史主题标记">{slug}</a>)}
-          {entry.data.tags?.map((tag) => <span>{tag}</span>)}
-          {entry.data.events?.map((event) => <code>{event}</code>)}
-        </div>
+      {hasSecondaryMetadata && (
+        <details class="article-info"><summary>内容标签与事件标记</summary>
+          <div class="secondary-metadata" aria-label="内容标记">
+            {historicalTopics.map((slug) => <a href={`/topics/${slug}/`} title="历史主题标记">{slug}</a>)}
+            {entry.data.tags?.map((tag) => <span>{tag}</span>)}
+            {entry.data.events?.map((event) => <code>{event}</code>)}
+          </div>
+        </details>
       )}
-      </details>
       <dl class="metrics"><div><dt>信号</dt><dd>{entry.data.signalCount}</dd></div><div><dt>重点</dt><dd>{entry.data.highSignalCount}</dd></div><div><dt>需处理</dt><dd>{entry.data.actionRequired}</dd></div></dl>
     </header>
     <div class:list={["report-reading-layout", { "has-directory": sections.length > 0 }]} >
     {sections.length > 0 && <details class="report-contents" open><summary>本期目录</summary><nav aria-label="日报目录">{sections.map(h => <a href={`#${h.slug}`}>{h.text} <span aria-hidden="true">↓</span></a>)}</nav></details>}
     <div class="prose"><Content /></div>
     </div>
+    {(prevReport || nextReport) && (
+      <nav class="report-pager" aria-label="相邻日报">
+        {prevReport ? (
+          <a class="pager-link pager-prev" href={prevReport.href}>
+            <span class="pager-label">← 上一期</span>
+            <time datetime={prevReport.date}>{prevReport.date.replaceAll('-', '.')}</time>
+            <strong>{prevReport.title}</strong>
+          </a>
+        ) : <span class="pager-empty" aria-hidden="true"></span>}
+        {nextReport ? (
+          <a class="pager-link pager-next" href={nextReport.href}>
+            <span class="pager-label">下一期 →</span>
+            <time datetime={nextReport.date}>{nextReport.date.replaceAll('-', '.')}</time>
+            <strong>{nextReport.title}</strong>
+          </a>
+        ) : <span class="pager-empty" aria-hidden="true"></span>}
+      </nav>
+    )}
     <ContextNavigation kind="radar" topics={relatedTopics} research={relatedResearch} />
   </article>
   </RadarFrame>
@@ -75,6 +117,7 @@ const relatedTopics = getRelatedTopics(entry);
 .prose { min-width: 0; overflow-wrap: anywhere; }
 .prose :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .prose :global(th), .prose :global(td) { padding: 7px 10px; border-bottom: 1px solid var(--border-subtle); text-align: left; white-space: nowrap; }
+.prose :global(.horizon-table-wrap > table) { display: table; width: max-content; min-width: 100%; max-width: none; margin: 0; }
 .highlight-level.level-critical { color: var(--signal-critical); }
 .highlight-level.level-high { color: var(--signal-high); }
 .highlight-level.level-medium { color: var(--signal-medium); }

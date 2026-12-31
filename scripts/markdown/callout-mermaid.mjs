@@ -81,8 +81,23 @@ export default function calloutAndMermaid() {
   return {
     name: 'callout-and-mermaid',
     element: {
-      filter: ['blockquote', 'pre'],
+      filter: ['blockquote', 'pre', 'table'],
       visit(node, ctx) {
+        if (node.tagName === 'table') {
+          if (node.properties?.['data-horizon-table'] !== undefined || node.properties?.dataHorizonTable !== undefined) return;
+          return {
+            type: 'element',
+            tagName: 'div',
+            properties: { className: ['horizon-table-wrap'] },
+            children: [
+              {
+                ...node,
+                properties: { ...(node.properties ?? {}), 'data-horizon-table': '' },
+              },
+            ],
+          };
+        }
+
         if (node.tagName === 'pre') {
           const preClasses = classList(node.properties);
           if (preClasses.includes('mermaid-source')) return;

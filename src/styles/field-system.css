@@ -20,7 +20,7 @@ html body details > summary { list-style:none; display:flex; align-items:center;
 @keyframes field-arrive { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 @keyframes field-scan { 0%,15% { transform:translateY(-95px); opacity:0; } 25%,70% { opacity:.45; } 85%,100% { transform:translateY(95px); opacity:0; } }
 @keyframes field-signal { 0%,100% { opacity:.4; } 50% { opacity:1; } }
-@media(prefers-reduced-motion:no-preference) { .field-reveal { opacity:0; transform:translateY(6px); }.field-reveal.is-visible { animation:field-arrive 440ms ease-out both; }.about-emblem svg { animation:field-arrive 650ms ease-out both; }.observation-art .scan-line { animation:field-scan 9s linear infinite; }.observation-art .signal-point { animation:field-signal 5s ease-in-out infinite; } }
+@media(prefers-reduced-motion:no-preference) { .about-emblem svg { animation:field-arrive 650ms ease-out both; }.observation-art .scan-line { animation:field-scan 9s linear infinite; }.observation-art .signal-point { animation:field-signal 5s ease-in-out infinite; } }
 @media(max-width:720px) { .search-masthead > span { display:none; }.search-masthead a span { font-size:.65rem; }.search-field-frame .search-page { padding-top:28px; }.observation-art .scan-line,.observation-art .signal-point { animation:none; }.observation-art .scan-line { opacity:.15; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto!important; } html body *,html body *::before,html body *::after { animation:none!important; transition:none!important; }.field-reveal { opacity:1; transform:none; } }
 /* Journal finishing: common section rhythm, quieter labels and distinct surfaces. */

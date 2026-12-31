@@ -45,7 +45,7 @@ html[lang='zh-Hans'] .radar-field { --radar-serif:'Fraunces','Noto Serif SC','No
 .radar-field .category-page .eyebrow { color:var(--obs-gold); }
 /* Daily report: an editorial reading column and a quiet, persistent index. */
 html body .radar-field .radar-report { max-width:1120px; }
-html body .radar-field .radar-report .report-header { max-width:780px; padding-bottom:28px; border-bottom:1px solid var(--obs-line); }
+html body .radar-field .radar-report .report-header { max-width:780px; margin-top:24px; padding-bottom:28px; border-bottom:1px solid var(--obs-line); }
 html body .radar-field .radar-report .report-back { margin-bottom:24px; }
 html body .radar-field .radar-report .report-date { margin-top:10px; font-size:.85rem; }
 html body .radar-field .radar-report h1 { margin:14px 0 0; font:600 clamp(1.9rem,3.5vw,2.65rem)/1.6 var(--radar-serif); letter-spacing:.01em; }
@@ -104,4 +104,18 @@ html body .radar-field .category-page .archive-list strong { font:600 1.05rem/1.
 @media(max-width:720px) { .category-latest { grid-template-columns:1fr; gap:24px; }html body .radar-field .category-page .category-latest .metrics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }html body .radar-field .category-page .verdict { padding:20px; }html body .radar-field .category-page .highlights a { grid-template-columns:24px minmax(0,1fr) 16px; gap:8px 12px; }html body .radar-field .category-page .highlights em { grid-column:2; grid-row:1; justify-self:start; }html body .radar-field .category-page .highlights a > div { grid-column:2; }.category-page .highlights i { grid-column:3; grid-row:1 / span 2; }html body .radar-field .category-page .archive-list a { grid-template-columns:minmax(0,1fr) 18px; gap:8px; padding:20px 0; }.category-page .archive-list time,.archive-copy { grid-column:1; }.category-page .archive-list a > span { grid-column:1; }.category-page .archive-list i { grid-column:2; grid-row:1 / span 3; } }
 html body .radar-field .category-page .section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; }
 @media(max-width:560px) { html body .radar-field .category-page .archive .section-heading { flex-direction:column; align-items:start; gap:10px; } }
+html body .radar-field .radar-report .prose .horizon-table-wrap { width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:24px 0; border:1px solid var(--obs-line); background:var(--obs-bg); }
+html body .radar-field .radar-report .prose .horizon-table-wrap > table { display:table; width:max-content; min-width:100%; max-width:none; margin:0; border-collapse:collapse; font-size:.86rem; line-height:1.75; overflow-wrap:break-word; word-break:normal; }
+html body .radar-field .radar-report .prose .horizon-table-wrap th { white-space:nowrap; min-width:100px; padding:10px 14px; background:var(--obs-panel); vertical-align:top; }
+html body .radar-field .radar-report .prose .horizon-table-wrap td { min-width:120px; max-width:300px; padding:10px 14px; vertical-align:top; white-space:normal; overflow-wrap:break-word; word-break:normal; }
+html body .radar-field .radar-report .prose .horizon-table-wrap td code { white-space:normal; overflow-wrap:break-word; word-break:normal; }
+html body .radar-field .radar-report .prose .horizon-table-wrap td a { overflow-wrap:anywhere; }
+html body .radar-field .radar-report .report-pager { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:48px; padding-top:28px; border-top:1px solid var(--obs-line); }
+html body .radar-field .radar-report .pager-link { display:flex; flex-direction:column; gap:6px; padding:16px 18px; border:1px solid var(--obs-line); background:var(--obs-panel); color:var(--obs-text); transition:background-color 180ms ease,border-color 180ms ease; }
+html body .radar-field .radar-report .pager-link:hover { background:var(--obs-hover); border-color:var(--obs-gold); }
+html body .radar-field .radar-report .pager-next { text-align:right; align-items:flex-end; }
+html body .radar-field .radar-report .pager-label { font-family:var(--font-mono); font-size:.72rem; color:var(--obs-gold); }
+html body .radar-field .radar-report .pager-link time { font-family:var(--font-mono); font-size:.74rem; color:var(--obs-muted); }
+html body .radar-field .radar-report .pager-link strong { font:600 .98rem/1.55 var(--radar-serif); }
+@media(max-width:640px) { html body .radar-field .radar-report .report-pager { grid-template-columns:1fr; } html body .radar-field .radar-report .pager-next { text-align:left; align-items:flex-start; } html body .radar-field .radar-report .pager-empty { display:none; } }
 @media(max-width:720px) { .radar-field .radar-dashboard .radar-grid { grid-template-columns:minmax(0,1fr); }.radar-field .radar-dashboard .radar-card { min-width:0; }.radar-field .radar-dashboard .radar-card small { overflow-wrap:anywhere; } }

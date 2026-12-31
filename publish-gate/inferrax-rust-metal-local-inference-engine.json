@@ -1,7 +1,7 @@
 {
   "article": "inferrax-rust-metal-local-inference-engine",
-  "checked_at": "2026-12-31T03:18:27.730Z",
-  "content_sha256": "f46108e5f38fd3646e3bc37ec43afbe31510e5fa3b00cd51fcd5b193bcd7c946",
+  "checked_at": "2026-12-31T03:34:59.172Z",
+  "content_sha256": "66e31ec30fa15456ae42b7dcfc4693231a5135e9cda827243495539455d04150",
   "status": "PASSED",
   "checks": {
     "G1": "PASS",
