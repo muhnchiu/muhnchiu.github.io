@@ -927,6 +927,7 @@ html[data-theme='dark'] .research-field .dossier-art::after {
 
 /* Mermaid diagrams & fullscreen lightbox */
 .research-field .prose .horizon-mermaid {
+  position: relative;
   margin: 28px 0;
   background: var(--obs-panel);
   border: 1px solid var(--obs-line);
@@ -974,15 +975,24 @@ html[data-theme='dark'] .research-field .dossier-art::after {
   padding: 20px;
   background: var(--obs-bg);
 }
+.research-field .prose .horizon-mermaid.is-scrollable:not(.is-scroll-end) .mermaid-scroll {
+  box-shadow: inset -18px 0 14px -14px rgba(15, 23, 42, 0.16);
+}
+html[data-theme='dark'] .research-field .prose .horizon-mermaid.is-scrollable:not(.is-scroll-end) .mermaid-scroll {
+  box-shadow: inset -18px 0 14px -14px rgba(0, 0, 0, 0.45);
+}
 .research-field .prose .horizon-mermaid .mermaid-rendered {
-  display: flex;
-  justify-content: center;
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+.research-field .prose .horizon-mermaid .mermaid-rendered.is-fit {
   width: 100%;
-  margin: 0 auto;
 }
 .research-field .prose .horizon-mermaid .mermaid-rendered svg {
   height: auto;
   display: block;
+  margin: 0 auto;
 }
 .research-field .prose .horizon-mermaid .mermaid-source {
   margin: 0;

@@ -21,7 +21,7 @@ html[data-theme]:is(:has(.observatory-home), :has(.radar-field), :has(.research-
   --bg-base: var(--obs-bg);
   --bg-surface: var(--obs-panel);
   --bg-elevated: var(--obs-panel);
-  --bg-glass: rgba(250, 250, 249, 0.97);
+  --bg-glass: var(--obs-bg);
   --bg-surface-hover: var(--obs-hover);
   --text-primary: var(--obs-text);
   --text-body: var(--obs-ink-2);
@@ -61,7 +61,7 @@ html[data-theme='dark']:is(:has(.observatory-home), :has(.radar-field), :has(.re
   --obs-green: #34D399;
   --obs-red: #F87171;
   --obs-amber: #FBBF24;
-  --bg-glass: rgba(14, 17, 22, 0.96);
+  --bg-glass: var(--obs-bg);
   --accent-tech-soft: rgba(96, 165, 250, 0.14);
   --status-live: #34D399;
   --action: #F87171;

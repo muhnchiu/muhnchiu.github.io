@@ -5,7 +5,7 @@
   --bg-base: #FAFAF9;
   --bg-surface: #FFFFFF;
   --bg-surface-alt: #F3F4F6;
-  --bg-glass: rgba(250, 250, 249, 0.97);
+  --bg-glass: #FAFAF9;
   --bg-tint-blue: #EFF6FF;
   --bg-surface-hover: #F1F5F9;
   --bg-elevated: #FFFFFF;
@@ -123,7 +123,7 @@ html[data-theme='dark'] {
   --bg-base: #0E1116;
   --bg-surface: #161B22;
   --bg-surface-alt: #1F2630;
-  --bg-glass: rgba(14, 17, 22, 0.96);
+  --bg-glass: #0E1116;
   --bg-tint-blue: #162338;
   --bg-surface-hover: #1C2430;
   --bg-elevated: #1C2330;

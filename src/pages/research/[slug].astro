@@ -150,7 +150,8 @@ const ogUrl = researchOgUrl(entry.data.slug);
   const figures = [...document.querySelectorAll<HTMLElement>('.horizon-mermaid')];
   if (figures.length > 0) {
     const labels = {
-      diagramHint: '架构图 · 可左右滑动',
+      diagramFitHint: '架构图 · 点击放大查看',
+      diagramWideHint: '宽幅架构图 · 左右滑动或放大查看',
       zoomOpen: '放大查看 ⤢',
       lightboxTitle: 'Meridian Chart · 架构图高清视图',
       fit: '适配',
@@ -261,6 +262,17 @@ const ogUrl = researchOgUrl(entry.data.slug);
         applyLightboxZoom();
       };
 
+      const syncScrollState = (item: typeof items[number]) => {
+        const scrollEl = item.fig.querySelector<HTMLElement>('.mermaid-scroll');
+        const hintEl = item.fig.querySelector<HTMLElement>('.mermaid-hint');
+        if (!scrollEl) return;
+        const scrollable = scrollEl.scrollWidth > scrollEl.clientWidth + 2;
+        const atEnd = scrollEl.scrollLeft + scrollEl.clientWidth >= scrollEl.scrollWidth - 4;
+        item.fig.classList.toggle('is-scrollable', scrollable);
+        item.fig.classList.toggle('is-scroll-end', !scrollable || atEnd);
+        if (hintEl) hintEl.textContent = scrollable ? labels.diagramWideHint : labels.diagramFitHint;
+      };
+
       items.forEach((item, idx) => {
         let toolbar = item.fig.querySelector<HTMLElement>('.mermaid-toolbar');
         if (!toolbar) {
@@ -268,7 +280,7 @@ const ogUrl = researchOgUrl(entry.data.slug);
           toolbar.className = 'mermaid-toolbar';
           const hint = document.createElement('span');
           hint.className = 'mermaid-hint';
-          hint.textContent = labels.diagramHint;
+          hint.textContent = labels.diagramFitHint;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'mermaid-zoom-btn';
@@ -277,15 +289,18 @@ const ogUrl = researchOgUrl(entry.data.slug);
           toolbar.append(hint, btn);
           item.fig.prepend(toolbar);
         }
-        if (!item.fig.querySelector('.mermaid-scroll')) {
-          const scroll = document.createElement('div');
+        let scroll = item.fig.querySelector<HTMLElement>('.mermaid-scroll');
+        if (!scroll) {
+          scroll = document.createElement('div');
           scroll.className = 'mermaid-scroll';
           const host = document.createElement('div');
           host.className = 'mermaid-rendered';
           scroll.appendChild(host);
           item.fig.appendChild(scroll);
         }
+        scroll.addEventListener('scroll', () => syncScrollState(item), { passive: true });
       });
+      window.addEventListener('resize', () => items.forEach(syncScrollState), { passive: true });
 
       const renderAll = async () => {
         const isDark = document.documentElement.dataset.theme === 'dark';
@@ -293,7 +308,7 @@ const ogUrl = researchOgUrl(entry.data.slug);
           startOnLoad: false,
           securityLevel: 'strict',
           theme: 'base',
-          flowchart: { curve: 'basis', htmlLabels: true, nodeSpacing: 40, rankSpacing: 50, padding: 18 },
+          flowchart: { curve: 'basis', htmlLabels: true, nodeSpacing: 28, rankSpacing: 46, padding: 16 },
           themeVariables: isDark
             ? {
                 background: '#0E1116',
@@ -354,20 +369,23 @@ const ogUrl = researchOgUrl(entry.data.slug);
               item.vbH = vbH;
               item.origId = svgEl.id || svgId;
               svgEl.style.maxWidth = 'none';
-              if (Number.isFinite(vbW) && vbW > 960) {
-                const displayW = Math.round(Math.min(vbW, Math.max(760, vbW * 0.75)));
+              if (Number.isFinite(vbW) && vbW > 980) {
+                host.classList.remove('is-fit');
+                const displayW = Math.round(Math.min(vbW, Math.max(780, vbW * 0.74)));
                 svgEl.style.width = `${displayW}px`;
                 svgEl.style.minWidth = `${displayW}px`;
                 svgEl.style.height = 'auto';
               } else if (Number.isFinite(vbW) && vbW > 0) {
+                host.classList.add('is-fit');
                 svgEl.style.width = '100%';
                 svgEl.style.maxWidth = `${Math.round(vbW)}px`;
-                svgEl.style.minWidth = `${Math.min(540, Math.round(vbW))}px`;
+                svgEl.style.minWidth = `${Math.min(520, Math.round(vbW))}px`;
                 svgEl.style.height = 'auto';
               }
               item.svgHtml = svgEl.outerHTML;
             }
             item.fig.dataset.mermaidRendered = 'true';
+            requestAnimationFrame(() => syncScrollState(item));
             if (dialog?.open && activeIndex === i) renderLightboxSvg(i);
           } catch {
             item.fig.dataset.mermaidRendered = 'false';
