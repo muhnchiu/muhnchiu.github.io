@@ -85,7 +85,7 @@ export interface TopicAggregate {
 }
 
 const channelShortLabels: Record<RadarChannel, string> = {
-  ai: 'AI', dev: '开发', security: '安全', app: '软件', skill: 'Skills',
+  model: '模型', agent: '智能体', dev: '工程', security: '安全',
 };
 
 export function aggregateTopics(radarEntries: RadarEntry[], researchEntries: ResearchEntry[]): TopicAggregate[] {

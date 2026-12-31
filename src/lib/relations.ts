@@ -30,11 +30,10 @@ export interface TopicFlowStep {
 }
 
 const channelShortName: Record<RadarChannel, string> = {
-  ai: 'AI',
-  dev: '开发',
-  app: '软件',
+  model: '模型',
+  agent: '智能体',
+  dev: '工程',
   security: '安全',
-  skill: 'Skills',
 };
 
 const dayKey = (date: Date) => date.toISOString().slice(0, 10);

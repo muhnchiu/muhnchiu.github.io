@@ -1,9 +1,8 @@
 export const radarCatalog = [
-  { id: 'ai', name: 'AI', label: 'AI 雷达', description: '模型 · API · 开源生态 · 智能体' },
-  { id: 'dev', name: '开发', label: '开发雷达', description: '工具 · 平台 · 基础设施 · 工程流' },
-  { id: 'security', name: '安全', label: '安全雷达', description: '漏洞 · 威胁 · 供应链 · 防御实践' },
-  { id: 'app', name: '软件', label: '软件雷达', description: '桌面应用 · 效率工具 · 个人计算' },
-  { id: 'skill', name: 'Skills', label: 'Skills 雷达', description: '智能体技能 · MCP · 能力包' },
+  { id: 'model', name: '模型', label: '模型雷达', description: '前沿模型 · 开放权重 · 推理引擎 · 本地算力' },
+  { id: 'agent', name: '智能体', label: '智能体雷达', description: '智能体运行时 · MCP 协议 · 编程代理 · 技能与记忆' },
+  { id: 'dev', name: '工程', label: '工程雷达', description: '开发工具 · 基础设施 · 效率软件 · 工程工作流' },
+  { id: 'security', name: '安全', label: '安全雷达', description: '高危漏洞 · 供应链安全 · 模型与智能体边界' },
 ] as const;
 
 export const signalPriority = { critical: 0, high: 1, medium: 2, low: 3 } as const;

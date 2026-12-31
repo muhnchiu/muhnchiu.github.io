@@ -15,7 +15,7 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
       <div class="cover-copy">
         <p class="small-label">子午图谱</p>
         <h1>看见变化，<br />校准方向。</h1>
-        <p class="cover-description">每日扫描五类技术信号，<br />把瞬时动态沉淀为可核验的图谱、架构与长期判断。</p>
+        <p class="cover-description">每日扫描四类技术信号，<br />把瞬时动态沉淀为可核验的图谱、架构与长期判断。</p>
         <div class="cover-actions"><a class="primary-link" href="#brief">阅读今日精选 <span aria-hidden="true">↗</span></a><a class="text-link" href="#research">进入研究档案 →</a></div>
       </div>
       <figure data-motion-instrument class="observation-art" aria-label="子午线坐标观测图">
@@ -48,7 +48,7 @@ const totalAction = home.radarCards.reduce((sum, r) => sum + (r.actionRequired ?
         <figcaption><span class="live-mark"></span>每日晨报已更新 · 覆盖 {home.hero.activeRadarCount} 视角<span>信号 → 知识</span></figcaption>
       </figure>
     </div>
-    <nav class="radar-strip" aria-label="五类雷达">{home.radarCards.map((radar, i) => <a href={`/radar/${radar.id}/`}><span class="radar-index">0{i + 1}</span><strong>{radar.name}</strong><span class="radar-total">{radar.signalCount ?? '—'} <small>信号</small></span><span aria-hidden="true">↗</span></a>)}</nav>
+    <nav class="radar-strip" aria-label="四类雷达">{home.radarCards.map((radar, i) => <a href={`/radar/${radar.id}/`}><span class="radar-index">0{i + 1}</span><strong>{radar.name}</strong><span class="radar-total">{radar.signalCount ?? '—'} <small>信号</small></span><span aria-hidden="true">↗</span></a>)}</nav>
   </section>
   <section id="brief" class="field-section container">
     <header class="field-heading"><div><span class="small-label">01 · 每日信号</span><h2>今日值得看</h2></div><a href="/radar/">全部晨报 ↗</a></header>

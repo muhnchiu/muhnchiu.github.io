@@ -17,7 +17,7 @@ interface Props {
 const { radar, dispatches } = Astro.props;
 const actionLabels = { action: '需处理', test: '建议试用', watch: '观察', read: '阅读', explore: '探索', ignore: '略过' };
 
-const channelTotals: Record<string, number> = { ai: 0, dev: 0, security: 0, app: 0, skill: 0 };
+const channelTotals: Record<string, number> = Object.fromEntries(radarCatalog.map((r) => [r.id, 0]));
 for (const d of dispatches) {
   for (const r of radarCatalog) channelTotals[r.id] += d.data.channelCounts[r.id];
 }

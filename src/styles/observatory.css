@@ -100,7 +100,7 @@ html[data-theme='dark']:is(:has(.observatory-home), :has(.radar-field), :has(.re
 .observation-art figcaption { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--obs-line); padding-top: 12px; margin-top: 8px; font-size: 0.78rem; color: var(--obs-muted); }
 .observation-art figcaption > span:last-child { margin-left: auto; font: 500 0.74rem var(--font-sans); }
 .live-mark { width: 7px; height: 7px; background: var(--status-live); border-radius: 50%; flex-shrink: 0; }
-.radar-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--obs-line-strong); border-bottom: 1px solid var(--obs-line); }
+.radar-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--obs-line-strong); border-bottom: 1px solid var(--obs-line); }
 .radar-strip a { display: flex; align-items: center; gap: 10px; padding: 20px 16px; border-right: 1px solid var(--obs-line); font-size: 0.95rem; color: var(--obs-text); transition: background-color 160ms ease; }
 .radar-strip a:first-child { padding-left: 8px; }
 .radar-strip a:last-child { border-right: 0; }

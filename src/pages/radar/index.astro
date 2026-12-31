@@ -13,7 +13,7 @@ const latest = dispatches.at(0);
 const latestKey = latest && formatRadarDate(latest.data.date);
 const channelName = (id: string) => radarCatalog.find((c) => c.id === id)?.name ?? id;
 
-const channelTotals: Record<string, number> = { ai: 0, dev: 0, security: 0, app: 0, skill: 0 };
+const channelTotals: Record<string, number> = Object.fromEntries(radarCatalog.map((r) => [r.id, 0]));
 for (const d of dispatches) {
   for (const r of radarCatalog) channelTotals[r.id] += d.data.channelCounts[r.id];
 }
@@ -42,10 +42,10 @@ const sevenDayActivity = latest && dispatches.length >= 2
 const activityMax = Math.max(...sevenDayActivity.map((d) => d.count), 1);
 ---
 
-<Base title="雷达｜每日晨报 — Meridian Chart" description="五路采集、跨日去重、一手精抓后的每日技术情报晨报。">
+<Base title="雷达｜每日晨报 — Meridian Chart" description="四路采集、跨日去重、一手精抓后的每日技术情报晨报。">
   <RadarFrame>
     <section class="radar-dashboard collection-index container">
-      <ColumnCover title="雷达" eyebrow="每日晨报" description="五路采集、跨日去重、一手精抓，每日合成为一份高密度技术晨报。" instrument="radar" />
+      <ColumnCover title="雷达" eyebrow="每日晨报" description="四路采集、跨日去重、一手精抓，每日合成为一份高密度技术晨报。" instrument="radar" />
       <RadarViewNav active="" counts={channelTotals} total={totalSignals} />
 
       <div class="dispatch-broadsheet">

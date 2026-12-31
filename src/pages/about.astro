@@ -21,7 +21,7 @@ const metrics = [
 
 const contrastRows = [
   {
-    is: '五路采集、跨日去重、抓取一手正文后的高密度晨报与深度研究。',
+    is: '四路采集、跨日去重、抓取一手正文后的高密度晨报与深度研究。',
     not: '按时间堆砌链接的 RSS 聚合站或标题党快讯流。',
   },
   {
@@ -35,7 +35,7 @@ const contrastRows = [
 ];
 
 const flowNodes = [
-  { num: '01', title: '五路信源', line1: 'AI · 开发 · 安全', line2: '软件与 Skills 采集' },
+  { num: '01', title: '四路信源', line1: '模型 · 智能体', line2: '工程与安全采集' },
   { num: '02', title: '去重富化', line1: '14 天跨日去重', line2: '并发抓取一手正文' },
   { num: '03', title: '合成深研', line1: '每日唯一晨报', line2: '长期课题核验深研' },
   { num: '04', title: '知识沉淀', line1: 'Obsidian 双链关联', line2: '4 大主域 × 8 议题' },
@@ -46,8 +46,8 @@ const runStages = [
   {
     time: '08:05',
     label: '每日晨报',
-    title: '五路采集与合成',
-    description: '扫描 AI、开发、安全、软件、Skills 五个视角，经 14 天跨日去重与一手正文抓取，过滤低信号噪声，合成当日唯一晨报。',
+    title: '四路采集与合成',
+    description: '扫描模型、智能体、工程、安全四个视角，经 14 天跨日去重与一手正文抓取，过滤低信号噪声，合成当日唯一晨报。',
   },
   {
     time: '08:40',
@@ -96,7 +96,7 @@ const statusLegend = [
 ];
 
 const exploreCards = [
-  { href: '/radar/', kicker: '每日观测', title: '雷达', desc: '查看当日合成晨报与五路信号切片。' },
+  { href: '/radar/', kicker: '每日观测', title: '雷达', desc: '查看当日合成晨报与四路信号切片。' },
   { href: '/research/', kicker: '深度分析', title: '研究', desc: '阅读经过一手源核验的长篇专题笔记。' },
   { href: '/topics/', kicker: '长期脉络', title: '议题', desc: '按 4 大主域追踪 8 个核心议题演进。' },
   { href: '/stack/', kicker: '环境即代码', title: '工具', desc: '浏览主力工作栈与可重建软件清单。' },
@@ -161,7 +161,7 @@ const exploreCards = [
 
         <figure class="arch-diagram" aria-label="Meridian Chart 数据流架构图">
           <div class="arch-diagram-scroll">
-            <svg viewBox="0 0 960 168" role="img" aria-label="从五路信源、去重富化、合成深研、知识沉淀到门禁发布的数据流">
+            <svg viewBox="0 0 960 168" role="img" aria-label="从四路信源、去重富化、合成深研、知识沉淀到门禁发布的数据流">
               {flowNodes.map((node, index) => {
                 const x = 16 + index * 190;
                 const arrowX1 = x + 168;

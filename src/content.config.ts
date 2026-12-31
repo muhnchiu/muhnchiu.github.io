@@ -6,7 +6,7 @@ const confidence = z.enum(['high', 'medium', 'low']);
 const signalLevel = z.enum(['critical', 'high', 'medium', 'low']);
 const signalAction = z.enum(['action', 'test', 'watch', 'read', 'explore', 'ignore']);
 
-const radarChannel = z.enum(['ai', 'dev', 'app', 'security', 'skill']);
+const radarChannel = z.enum(['model', 'agent', 'dev', 'security']);
 
 const dailyDispatch = z.object({
   title: z.string().min(1),
@@ -20,11 +20,10 @@ const dailyDispatch = z.object({
   actionRequired: z.number().int().nonnegative(),
   channels: z.array(radarChannel),
   channelCounts: z.object({
-    ai: z.number().int().nonnegative(),
+    model: z.number().int().nonnegative(),
+    agent: z.number().int().nonnegative(),
     dev: z.number().int().nonnegative(),
     security: z.number().int().nonnegative(),
-    app: z.number().int().nonnegative(),
-    skill: z.number().int().nonnegative(),
   }).strict(),
   highlights: z.array(z.object({
     id: z.string().regex(/^sig-\d+$/),
@@ -74,7 +73,7 @@ const research = defineCollection({
     confidence,
     featured: z.boolean(),
     publish: z.boolean(),
-    radar: z.array(z.enum(['ai', 'dev', 'app', 'security', 'skill'])).optional(),
+    radar: z.array(z.enum(['model', 'agent', 'dev', 'security', 'ai', 'app', 'skill'])).optional(),
     related: z.array(z.string().min(1)).optional(),
   }).strict(),
 });

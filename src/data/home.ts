@@ -16,7 +16,7 @@ export async function loadHomeData() {
 
   const radarCards = radarCatalog.map((radar, index) => ({
     ...radar,
-    accent: ['blue', 'green', 'red', 'purple', 'orange'][index],
+    accent: ['blue', 'purple', 'green', 'red'][index],
     signalCount: latestDispatch ? latestDispatch.data.channelCounts[radar.id] : 0,
     highSignalCount: latestDispatch
       ? latestDispatch.data.highlights.filter((h) => h.radar === radar.id && (h.signal === 'critical' || h.signal === 'high')).length

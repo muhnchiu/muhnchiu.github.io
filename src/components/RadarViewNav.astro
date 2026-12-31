@@ -1,4 +1,6 @@
 ---
+import { radarCatalog } from '../data/radar';
+
 interface Props {
   active?: string;
   counts?: Record<string, number>;
@@ -6,11 +8,7 @@ interface Props {
 }
 const views = [
   { id: '', label: '全部晨报' },
-  { id: 'ai', label: 'AI' },
-  { id: 'dev', label: '开发' },
-  { id: 'security', label: '安全' },
-  { id: 'app', label: '软件' },
-  { id: 'skill', label: 'Skills' },
+  ...radarCatalog.map((radar) => ({ id: radar.id, label: radar.name })),
 ];
 const { active = '', counts, total } = Astro.props;
 ---
