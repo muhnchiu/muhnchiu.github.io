@@ -1,0 +1,14 @@
+{
+  "article": "graphiti-temporal-knowledge-graph-mcp-v2",
+  "checked_at": "2027-01-01T10:35:00.000Z",
+  "content_sha256": "1da523be05f619f24fcc0bf160c807ec2113005e8833cca63e15eb764f7f3647",
+  "status": "PASSED",
+  "checks": { "G1": "PASS", "G2": "PASS", "G3": "PASS", "G4": "PASS", "G5": "PASS" },
+  "evidence": {
+    "G1": "核心架构（三层双时态子图、仓储命名空间、MCP 2.0 强制显式 group 隔离、orjson→meteorjson 供应链替换）、依赖版本（pyproject.toml 1.0.1 与 mcp_server/pyproject.toml）、MIGRATION.md、近期 Releases/Commits/Open Issues 均锚定 getzep/graphiti 一手 GitHub 来源及 arXiv:2501.13956，未仅凭单一二手来源下定论；HN 社区正反反馈单独归入 05 节线索。",
+    "G2": "frontmatter 与正文均标注快照时间点（建仓 2024-08-08、Star 34,086 / Fork 3,554 / Open Issues 624 截至 2027-01-01）、关键版本日期（v0.32.0 2026-11-23..24、v1.0.1 2026-12-17、mcp-v2.0.0 2026-12-27、39a85ff/3d9af70 等 2026-12-30 提交），以及 [tool.uv] 排除 orjson 的 2026-12-10 公告时间点。",
+    "G3": "论文 DMR/LongMemEval 指标（94.8% vs MemGPT 93.4%、+18.5%/−90%）已在 05 节边界告警中明确标注为 2025-01-20 Zep 作者自测、缺少针对 1.0 版本的第三方复测；「<200ms 大规模检索」已归入商业版 Zep/Konig 边界，自托管版不默认承诺；falkordblite 的 redis<9 锁定口径已按「锁定上界避免破坏嵌入式启动」表述并在 05 节边界说明中标注待回查上游 pyproject.toml 确认实际破坏版本区间。",
+    "G4": "本地试用路径明确限定为 127.0.0.1 回环绑定或 stdio 传输，严禁经 Nginx/反代暴露至内网或公网；若需团队共享须前置鉴权网关并强制由网关而非 LLM 注入 group_id；升级触发条件（50+ 条跨会话事件无静默丢弃、架构演进查询优于 Markdown/FTS5、多 Agent 状态冲突需结构化图谱）均为可观测、可验证条件。",
+    "G5": "（2027-01-01）跨章节口径一致性核验：① 02 节路径 A 已拆分为 A1（纯 Python 库线，graphiti-core[relate]，尚未原生接入 mcp_server）与 A2（MCP 协议线，mcp_server+FalkorDB 容器，MCP 2.0 显式 group 隔离验收仅落在 A2）两条独立验证线，消除原文「嵌入式 Relate 环境可直接验证 MCP 2.0 group_id 隔离」的能力边界矛盾；② 1.2 节 falkordblite 的 redis<9 锁定与「redis-py 8.x 会破坏嵌入式服务启动」的注释自相矛盾已在正文中显式标注待核，不再作为已确认事实陈述；③ TL;DR 中嵌入式 Relate 的引入时间已修正为 v0.32.0（2026-11-23..24），不再归入 1.0.1/mcp-v2.0.0（2026-12 月）成果；④ 06 节验收标准中 search_memory_facts 的参数名已修正为复数 group_ids，与 1.3 节口径一致。"
+  }
+}

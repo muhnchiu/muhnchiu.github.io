@@ -233,3 +233,11 @@ flowchart TD
 | 近期（隔离验证，1–2 小时） | 在 Docker 容器内拉起 `NousResearch/hermes-agent` `v1.1.2`（绝不在宿主机运行 `curl \| bash` 安装脚本，不使用 `local` 后端），仅配置一枚带额度的独立测试 API Key 并预先审查 `cli-config.yaml.example` 禁用所有默认外联搜索与未授权网关端口；实测一次多步工程任务，观察其自动生成 `SKILL.md` 的质量与 `execute_code` RPC 工具折叠行为 | 产出可量化的对比结论：记录生成的 `SKILL.md` 是否可直接复用于现有支持 `agentskills.io` 的主力工作流，以及 RPC 折叠对比普通多轮工具调用的轮次与 Token 差异 |
 | 近期（机制迁移） | 复盘现有本地自动化脚本与 Agent Skills 仓库，参照 Hermes 的两项硬化实践做轻量化落地：① 对自研长期运行脚本的核心依赖落实严格 lockfile 与显式升级；② 对任何自动沉淀到 Obsidian 或 `SKILL.md` 的内容增加人工 diff 审阅步骤 | 在不引入重型新守护进程的前提下，吸收其高确定性的供应链防御与技能治理思路 |
 | 条件触发（版本门禁） | 持续追踪 `NousResearch/hermes-agent` 至 `v1.2.0` 发布；当 `#143547`（统一网关主干缺陷）与 `#143379`（压缩溯源治理）核心问题收敛，且实际工作流出现明确「跨端异步常驻 + 多模型热切」硬需求时，再评估是否部署独立的非宿主机常驻实例 | 避免在统一网关后置排障高峰期承担额外运维与安全暴露成本 |
+
+## 关联知识
+
+- [[2026-09-24-SkillOpt-Agent技能训练化|SkillOpt——将 Agent 技能从手写提示词变为可训练参数]]（对比 SkillOpt 的离线文本空间优化器与 Hermes Agent 的在线任务后 `SKILL.md` 自主沉淀，二者分别代表 Agent 技能演化的「训练态」与「运行态」两条路径）
+- [[2026-10-07-Leviathan-Agent深度记忆与索引检索|Leviathan：Agent 深度记忆与索引检索]]（同以 SQLite FTS5 作为恒定上下文成本的检索底座，可与 Hermes 的磁盘优先声明式记忆、FTS5 会话召回及 `#24770` 单一记忆后端护栏对照阅读）
+- [[2026-10-13-Agent-CLI常驻化与自更新守护进程|Agent CLI 的常驻化：自更新守护进程成为新的供应链审计面]]（深入剖析了常驻后台守护进程与自更新通道带来的供应链风险，与 Hermes 的统一网关进程架构、精确锁版本及 `pm/lock.json` 防御策略直接呼应）
+- [[2026-09-30-OpenAI-Dots-Always-On-Agent范式|OpenAI Dots 与 Always-On Agent 范式的产品化]]（从商业云端 Always-On Agent 的产品形态出发，与 Hermes 自托管单网关 + Serverless 休眠后端的开源实现构成镜像对照）
+- [[2026-10-07-自托管Agent沙箱隔离执行环境的兴起|自托管 Agent 沙箱：隔离执行环境的兴起]]（梳理了 Agent 执行环境隔离的演进路线，是评估 Hermes 六类终端后端安全边界与 `SECURITY.md` 单租户前提的重要参考）
